@@ -573,6 +573,48 @@ body[data-bg]:not([data-bg="solid"]){background-color:#0b0d14;background-size:co
 body[data-bg]:not([data-bg="solid"]) .page{background-color:rgba(247,235,215,.92)}
 body.simple[data-bg]{background-attachment:scroll}
 @media print{body[data-bg]{background:#fff!important;background-image:none!important}}
+
+/* ===== Diario esteso ===== */
+.dj-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:6px 0}
+@media(max-width:900px){.dj-grid{grid-template-columns:1fr 1fr}}
+.dj-card{border:1px solid var(--line);background:rgba(255,248,230,.85);border-radius:4px;padding:6px 9px;position:relative;min-width:0}
+.dj-hd{display:flex;align-items:center;gap:6px}
+.dj-hd b{font-family:MedievalSharp,serif;color:var(--red);font-size:15px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dj-hd .ib{margin-left:auto}
+.dj-sum{font-size:12.5px;color:#3d2e1c;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dj-card.open .dj-sum{display:none}
+.dj-ed{margin-top:6px;display:grid;gap:5px}
+.dj-ed label{font-size:11.5px;color:#5a4630;display:block}
+.dj-ed input,.dj-ed textarea,.dj-ed select{width:100%}
+.dj-ed .r2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.dj-ed .acts{display:flex;justify-content:flex-end}
+.dj-tag{display:inline-block;font-size:11px;padding:0 7px;border-radius:9px;border:1px solid}
+.dj-tag.alleato{color:#2f6b2f;background:#e3f0d6}.dj-tag.neutrale{color:#6b5a2f;background:#f0e8c8}.dj-tag.nemico{color:#8a1d12;background:#f6d9d3}
+.dj-fl{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.dj-fl button{font:12px inherit;padding:1px 9px;border:1px solid var(--red);border-radius:10px;color:var(--red);background:#fff8e6;cursor:pointer}
+.dj-fl button.on{background:var(--red);color:#f7ebd7}
+.dj-empty{font-size:12.5px;color:#6b4a22;font-style:italic;padding:4px 0}
+.dj-dash{border:2px solid var(--red);background:linear-gradient(#fbf1dc,#f1e2c2);border-radius:5px;padding:8px 12px;margin:6px 0}
+.dj-dash .top{display:flex;align-items:center;gap:14px}
+.dj-bar{flex:1;height:10px;border-radius:5px;background:#d9c9a3;overflow:hidden}.dj-bar i{display:block;height:100%;background:linear-gradient(90deg,#7a2416,var(--orange))}
+.dj-cnt{font-family:MedievalSharp,serif;font-size:22px;color:var(--red)}
+.dj-th{display:flex;align-items:center;gap:8px;padding:4px 0;border-top:1px dotted var(--line);font-size:13.5px}
+.dj-th input[type=text]{flex:1;min-width:0;background:transparent;border:0;border-bottom:1px dotted transparent;font:inherit}
+.dj-th input[type=text]:focus{border-bottom-color:var(--red);outline:none}
+.dj-th.done input[type=text]{text-decoration:line-through;color:#7a6a52}
+.dj-th input[type=checkbox]{width:18px;height:18px;flex:none}
+.dj-th .sr{font-size:11.5px;color:#6b4a22;white-space:nowrap}.dj-th .sr input{width:42px}
+.dj-ses{border:1px solid var(--line);background:rgba(255,248,230,.85);border-radius:4px;margin:6px 0}
+.dj-ses .h{display:flex;gap:10px;align-items:center;padding:6px 10px;background:linear-gradient(90deg,#58180d,#7a2416);color:#f7ebd7;font-family:MedievalSharp,serif;border-radius:3px}
+.dj-ses.open .h{border-radius:3px 3px 0 0}
+.dj-ses .h em{font:12px Palatino,serif;opacity:.85;margin-left:auto;font-style:normal}
+.dj-ses .h .ib{margin:0 0 0 6px;background:#fbf3e0}
+.dj-ses .bd{padding:6px 10px;display:grid;gap:6px}
+.dj-ses .bd label{font-size:11.5px;color:#5a4630;display:block}
+.dj-ses .bd input[type=text],.dj-ses .bd input[type=number],.dj-ses .bd textarea{width:100%}
+.dj-ses .r4{display:grid;grid-template-columns:70px 1fr 1fr 90px;gap:6px}
+.dj-ses .r2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+@media print{.dj-card,.dj-ses,.dj-dash{display:none!important}}
 </style></head>
 <body><div id="app"></div>
 <script>/* ===== DATI DI REGOLA (D&D 5e 2014, riassunti propri; tabelle numeriche dal SRD 5.1) ===== */
@@ -828,7 +870,8 @@ const HIST_INIT=[{lv:1,take:"W",date:"",cls:"Warlock 1",hp:"",ch:"Patrono Immond
 {lv:9,take:"S",date:"",cls:"Warlock 5 / Stregone 4",hp:"",ch:"Stregone 4: talento Adepto di metamagia (+2 punti stregoneria), trucchetto in più.",note:"Ricostruito: vedi livello 7."},
 {lv:10,take:"S",date:"",cls:"Warlock 5 / Stregone 5",hp:"",ch:"Stregone 5: slot da stregone di 3°, un incantesimo in più. Stato riportato in Alastor_scheda_liv10 (PF 73, CAR 20, CD 18).",note:"Punto di partenza dell'app."}];
 const TREASURE_TYPES=["Gemma","Gioiello","Opera d'arte","Oggetto di valore","Altro"];
-const DEFAULT={app:"alastor-tracker",v:13,
+const DEFAULT={app:"alastor-tracker",v:14,
+dj:{patto:[{t:"Il patto",txt:"Patrono: Haborym, Arcidiavolo."}],luoghi:[],png:[{n:"Septh",rel:"nemico",where:"",txt:"Il Bastone dell'Eterna Notte apparteneva a Septh."}],sess:[],fili:[]},
 info:{name:"Alastor",player:"Giuseppe",race:"Drow (elfo oscuro)",align:"Legale Malvagio",background:"Sapiente / Ricercatore",xp:"",patron:"Haborym, Arcidiavolo",origin:"Diabolista (homebrew)",age:"90",sex:"M",height:"1,80 m",weight:"65 kg",eyes:"Oro/rame",hair:"Bianco/rame",skin:"Ebano"},
 levels:{warlock:5,sorcerer:5},
 abilities:{str:8,dex:17,con:17,int:15,wis:9,cha:20},
@@ -970,7 +1013,7 @@ function migrate(o){const sp=o.spells||(o.spells=[]),rs=o.resources||(o.resource
  (o.staff&&o.staff.spells||[]).forEach(s=>{if(/Evoca elementale della terra/i.test(s.name))s.name='Evoca elementale della sabbia'});
  (o.items||[]).forEach(i=>{if(/Evoca elementale della terra/i.test(i.notes||''))i.notes=i.notes.replace(/Evoca elementale della terra/gi,'Evoca elementale della sabbia')});
  if(o.staff&&!o.staff.v8){o.staff.v8=true;o.staff.max=8;o.staff.spells=o.staff.spells||[];if(!o.staff.spells.some(s=>/Orrido avvizzimento/i.test(s.name)))o.staff.spells.push({name:'Orrido avvizzimento',cost:8,notes:''});if(!o.staff.spells.some(s=>/Eterna notte/i.test(s.name)))o.staff.spells.push({name:'Eterna notte',cost:8,notes:'Raggio 10 km, 10 minuti, concentrazione'});const L="Il bastone apparteneva a Septh. Solo quando lo sconfiggerò e mi riconoscerà come vero padrone sbloccherà tutto il suo potere, diventando un artefatto. Per ora si sono rivelati solo i poteri elencati qui (dal terzo pezzo: 8 cariche, Orrido avvizzimento, Eterna notte).";if(!/Septh/.test(o.staff.lore||''))o.staff.lore=((o.staff.lore||'')?(o.staff.lore+'\n\n'):'')+L;const p3=(o.staff.pieces||[])[2];(o.items||[]).forEach(i=>{if(/^Bastone dell'Eterna Notte/.test(i.name)&&/6 cariche/.test(i.notes||''))i.notes=i.notes.replace('6 cariche','8 cariche').replace('Cerchio di morte (6).','Cerchio di morte (6), Orrido avvizzimento (8), Eterna notte (8).')});if(p3&&/da annotare/.test(p3.notes||''))p3.notes='Trovato il 13/12/2026: porta le cariche a 8 e rivela Orrido avvizzimento ed Eterna notte.'}
- o.v=13;return o}
+ if((o.v||1)<14){if(!o.dj)o.dj={patto:[{t:"Il patto",txt:"Patrono: Haborym, Arcidiavolo."}],luoghi:[],png:[{n:"Septh",rel:"nemico",where:"",txt:"Il Bastone dell'Eterna Notte apparteneva a Septh."}],sess:[],fili:[]};o.v=14}return o}
 function load(){try{const r=localStorage.getItem(KEY);if(r)return merge(clone(DEFAULT),migrate(JSON.parse(r)))}catch(e){}return clone(DEFAULT)}
 let savedAt='';const CL={mode:'local',db:null,ready:false,dirty:false,busy:false,err:false,lastState:'',lastPrint:'',empty:false,dl:null};
 function statTxt(){if(CL.mode==='cloud'){if(CL.err)return'☁ Errore cloud: riprovo';if(!CL.ready)return'☁ Caricamento…';if(CL.dirty||CL.busy)return'☁ Salvataggio…';return savedAt?'☁ Salvato '+savedAt:'☁ Cloud collegato'}return savedAt?'Salvato '+savedAt:''}
@@ -1289,8 +1332,37 @@ function viewGuida(){if(isSimple())ui.editRef=false;const tabs=[['S','Stregone']
   <div class="box"><h3>Compromessi da ricordare</h3><div class="feat">Gli Arcanum mistici (6°–9°) richiedono Warlock 11, 13, 15 e 17. Slot di livello 6°+ da stregone richiedono Stregone 11+. Deflagrazione occulta guadagna raggi al livello totale 5, 11 e 17.</div></div></div>`}
  return h}
 
+
+const DJ_REL=[['alleato','Alleato'],['neutrale','Neutrale'],['nemico','Nemico']];
+const DJ_TYPE=[['Luogo','Luogo'],['Fazione','Fazione']];
+const djOpen=k=>!!(ui.dj&&ui.dj[k]);
+const djBtn=k=>`<button class="ib" data-act="djt" data-k="${k}" aria-label="Dettagli e modifica" title="Dettagli e modifica">i</button>`;
+const djCardHead=(k,name,tag)=>`<div class="dj-hd"><b>${esc(name||'(senza nome)')}</b>${tag||''}${djBtn(k)}</div>`;
+const djTag=r=>r?`<span class="dj-tag ${esc(r)}">${esc((DJ_REL.find(x=>x[0]===r)||[0,r])[1].toLowerCase())}</span>`:'';
+const djF=(l,inner)=>`<div><label>${l}</label>${inner}</div>`;
+const djDel=(sec,i)=>`<div class="acts"><button class="x" data-act="del" data-k="dj.${sec}:${i}" title="Elimina">✕</button></div>`;
+function djSec(title,sec,addLbl,filters,cards,emptyTxt){
+ const f=ui.djf&&ui.djf[sec]||'all';
+ return`<h2 style="display:flex;justify-content:space-between;align-items:center"><span>${title}</span><button class="b alt sm noprint" data-act="djadd" data-k="${sec}">+ ${addLbl}</button></h2>${filters?`<div class="dj-fl">${filters.map(([v,l])=>`<button data-act="djflt" data-k="${sec}:${v}" class="${f===v?'on':''}">${l}</button>`).join('')}</div>`:''}${cards.length?`<div class="dj-grid">${cards.join('')}</div>`:`<div class="dj-empty">${emptyTxt}</div>`}`}
+function djPatto(){return djSec('Patto con Haborym','patto','Voce',null,S.dj.patto.map((x,i)=>{const k='pa'+i,o=djOpen(k);return`<div class="dj-card${o?' open':''}">${djCardHead(k,x.t)}${o?`<div class="dj-ed">${djF('Titolo',I('dj.patto.'+i+'.t'))}${djF('Dettagli',T('dj.patto.'+i+'.txt',4))}${djDel('patto',i)}</div>`:`<div class="dj-sum">${esc(x.txt)}</div>`}</div>`}),'Cosa ti ha chiesto il patrono, debiti e favori, momenti chiave del patto.')}
+function djLuoghi(){const f=ui.djf&&ui.djf.luoghi||'all';const idx=S.dj.luoghi.map((x,i)=>i).filter(i=>f==='all'||S.dj.luoghi[i].type===f);
+ return djSec('Luoghi e fazioni','luoghi','Voce',[['all','Tutti'],['Luogo','Luoghi'],['Fazione','Fazioni']],idx.map(i=>{const x=S.dj.luoghi[i],k='lu'+i,o=djOpen(k);return`<div class="dj-card${o?' open':''}">${djCardHead(k,x.n,x.type==='Fazione'?djTag(x.rel):'')}${o?`<div class="dj-ed"><div class="r2">${djF('Nome',I('dj.luoghi.'+i+'.n'))}${djF('Tipo',Sel('dj.luoghi.'+i+'.type',DJ_TYPE,{rr:1}))}</div>${x.type==='Fazione'?djF('Rapporto',Sel('dj.luoghi.'+i+'.rel',[['','—'],...DJ_REL],{rr:1})):''}${djF('Nota',T('dj.luoghi.'+i+'.txt',3))}${djDel('luoghi',i)}</div>`:`<div class="dj-sum">${esc(x.type)}${x.txt?' · '+esc(x.txt):''}</div>`}</div>`}),'Luoghi e fazioni del Wildemount che avete toccato, con una riga ciascuno.')}
+function djPng(){const f=ui.djf&&ui.djf.png||'all';const idx=S.dj.png.map((x,i)=>i).filter(i=>f==='all'||S.dj.png[i].rel===f);
+ return djSec('PNG incontrati','png','PNG',[['all','Tutti'],['alleato','Alleati'],['neutrale','Neutrali'],['nemico','Nemici']],idx.map(i=>{const x=S.dj.png[i],k='pn'+i,o=djOpen(k);return`<div class="dj-card${o?' open':''}">${djCardHead(k,x.n,djTag(x.rel))}${o?`<div class="dj-ed"><div class="r2">${djF('Nome',I('dj.png.'+i+'.n'))}${djF('Rapporto',Sel('dj.png.'+i+'.rel',DJ_REL,{rr:1}))}</div>${djF('Dove l\'hai conosciuto',I('dj.png.'+i+'.where'))}${djF('Nota',T('dj.png.'+i+'.txt',3))}${djDel('png',i)}</div>`:`<div class="dj-sum">${x.where?'Dove: '+esc(x.where)+' · ':''}${esc(x.txt)}</div>`}</div>`}),'Nome, dove li hai conosciuti, rapporto e una nota.')}
+const djN=()=>Math.max(0,...S.dj.sess.map(x=>Number(x.n)||0));
+function djDash(){const F=S.dj.fili,done=F.filter(x=>x.done).length,f=ui.djf&&ui.djf.fili||'all';
+ const idx=F.map((x,i)=>i).filter(i=>f==='all'||(f==='open'?!F[i].done:F[i].done));
+ return`<div class="dj-dash"><div class="top"><b class="hd" style="font-size:17px">Fili aperti</b><span class="dj-cnt">${done} / ${F.length}</span><div class="dj-bar"><i style="width:${F.length?Math.round(done/F.length*100):0}%"></i></div><span class="mini">completati</span></div>
+ <div class="dj-fl"><button data-act="djflt" data-k="fili:all" class="${f==='all'?'on':''}">Tutti</button><button data-act="djflt" data-k="fili:open" class="${f==='open'?'on':''}">Aperti (${F.length-done})</button><button data-act="djflt" data-k="fili:done" class="${f==='done'?'on':''}">Completati (${done})</button><button data-act="djfadd" data-k="">+ Filo</button></div>
+ ${idx.length?idx.map(i=>{const x=F[i];return`<div class="dj-th${x.done?' done':''}"><input type="checkbox" data-act="djck" data-k="${i}" ${x.done?'checked':''} aria-label="Completato"><input type="text" data-b="dj.fili.${i}.t" value="${esc(x.t)}" placeholder="Nuovo filo">${x.done?`<span class="sr">chiuso sess. <input data-b="dj.fili.${i}.cl" value="${esc(x.cl)}"></span>`:''}<span class="sr">sess. <input data-b="dj.fili.${i}.sess" value="${esc(x.sess)}"></span><button class="x" data-act="del" data-k="dj.fili:${i}" title="Elimina">✕</button></div>`}).join(''):`<div class="dj-empty">${F.length?'Nessun filo in questo filtro.':'Nessun filo: aggiungine uno con «+ Filo» o dentro una sessione.'}</div>`}</div>`}
+function djSess(){const ord=S.dj.sess.map((x,i)=>i).sort((a,b)=>(Number(S.dj.sess[b].n)||0)-(Number(S.dj.sess[a].n)||0));
+ return ord.map(i=>{const x=S.dj.sess[i],k='se'+i,o=djOpen(k);const fl=S.dj.fili.map((f,j)=>j).filter(j=>String(S.dj.fili[j].sess)===String(x.n)&&x.n!=='');
+ return`<div class="dj-ses${o?' open':''}"><div class="h"><span>Sessione ${esc(x.n)}</span><span>${esc(x.place)}</span><em>${esc(x.date)}${x.xp!==''&&x.xp!=null?' · +'+esc(x.xp)+' PE':''}</em>${djBtn(k)}</div>${o?`<div class="bd"><div class="r4">${djF('N.',I('dj.sess.'+i+'.n',{rr:1}))}${djF('Data',I('dj.sess.'+i+'.date',{ph:'es. 13 dic 2026'}))}${djF('Luogo',I('dj.sess.'+i+'.place'))}${djF('PE',I('dj.sess.'+i+'.xp',{t:'number'}))}</div>${djF('Riassunto',T('dj.sess.'+i+'.sum',3))}<div class="r2">${djF('Bottino',I('dj.sess.'+i+'.loot'))}${djF('PNG incontrati',I('dj.sess.'+i+'.png'))}</div>
+ <div><label>Fili di questa sessione</label>${fl.length?fl.map(j=>{const f=S.dj.fili[j];return`<div class="dj-th${f.done?' done':''}"><input type="checkbox" data-act="djck" data-k="${j}" ${f.done?'checked':''}><input type="text" data-b="dj.fili.${j}.t" value="${esc(f.t)}" placeholder="Nuovo filo"><button class="x" data-act="del" data-k="dj.fili:${j}">✕</button></div>`}).join(''):'<div class="dj-empty">Nessun filo.</div>'}<button class="b alt sm noprint" data-act="djfadd" data-k="${esc(x.n)}">+ Filo</button></div>${djDel('sess',i)}</div>`:''}</div>`}).join('')}
+function djReg(){return`<h2 style="display:flex;justify-content:space-between;align-items:center"><span>Registro delle sessioni</span><button class="b alt sm noprint" data-act="djadd" data-k="sess">+ Sessione</button></h2><details class="sd" data-sec="djreg" ${ui.open.djreg!==false?'open':''} style="padding:2px 6px"><summary><b>Fili aperti e sessioni (${S.dj.sess.length})</b></summary>${djDash()}${S.dj.sess.length?djSess():'<div class="dj-empty">Nessuna sessione: aggiungila con «+ Sessione» (data, luogo, riassunto, bottino, PE e fili).</div>'}</details>`}
+function djView(){return djPatto()+djLuoghi()+djPng()+djReg()}
 function viewDiario(){const rows=S.history.map((e,i)=>`<tr${e.lv===tot()?' class="cur"':''}>${td('Liv.',`<input type="number" data-b="history.${i}.lv" data-num="1" value="${esc(e.lv)}" style="width:60px">`)}${td('Classe presa',Sel('history.'+i+'.take',[['','—'],['W','Warlock'],['S','Stregone']]))}${td('Classi',`<input data-b="history.${i}.cls" value="${esc(e.cls)}">`)}${td('PF',`<input type="number" data-b="history.${i}.hp" data-num="1" value="${esc(e.hp)}" style="width:56px" title="PF guadagnati in questo livello">`)}${td('Scelte',`<textarea data-b="history.${i}.ch" rows="4">${esc(e.ch)}</textarea>`)}${td('Data',`<input data-b="history.${i}.date" value="${esc(e.date)}" style="width:100px" placeholder="data">`)}${td('Note',`<textarea data-b="history.${i}.note" rows="3">${esc(e.note)}</textarea>`)}${td('',`<button class="x" data-act="del" data-k="history:${i}">✕</button>`)}</tr>`);
- return`<h1>Diario</h1><details class="sd story" open><summary><b>Storia di Alastor</b></summary><div class="sdb"><div class="mini">Dal file Alastor_background (Drive): la arricchirai col tempo. Modificabile.</div><textarea data-b="story" rows="14" style="width:100%">${esc(S.story)}</textarea></div></details><h2>Storico progressione per livello</h2><div class="mini">Una riga per ogni livello da 1 a oggi: classe presa, PF guadagnati, scelte (incantesimi, suppliche, talenti) e note. Si aggiunge da sola una riga quando usi «Sali ora» nella Progressione; tutto è modificabile. I livelli 1–10 sono ricostruiti dal tuo foglio warlock.xlsx (livelli 7–9 dedotti).</div>`+table(['Liv.','Classe presa','Classi','PF','Scelte','Data','Note',''],rows)+`<button class="b alt sm noprint" data-act="add" data-k="history">+ Voce</button>`}
+ return`<h1>Diario</h1><details class="sd story" open><summary><b>Storia di Alastor</b></summary><div class="sdb"><div class="mini">Dal file Alastor_background (Drive): la arricchirai col tempo. Modificabile.</div><textarea data-b="story" rows="14" style="width:100%">${esc(S.story)}</textarea></div></details><h2>Storico progressione per livello</h2><div class="mini">Una riga per ogni livello da 1 a oggi: classe presa, PF guadagnati, scelte (incantesimi, suppliche, talenti) e note. Si aggiunge da sola una riga quando usi «Sali ora» nella Progressione; tutto è modificabile. I livelli 1–10 sono ricostruiti dal tuo foglio warlock.xlsx (livelli 7–9 dedotti).</div>`+table(['Liv.','Classe presa','Classi','PF','Scelte','Data','Note',''],rows)+`<button class="b alt sm noprint" data-act="add" data-k="history">+ Voce</button>`+djView()}
 function viewDati(){return`<h1>Dati e configurazione</h1><div class="dcols">
 <div>${isSimple()?'':`<div class="box"><h3>Configurazione (JSON)</h3><p class="mini">Esporta tutta la scheda in un file per backup o per passare da un dispositivo all'altro; importandolo sostituisce i dati attuali.</p><div class="row"><button class="b w0" data-act="exp" data-k="json">Esporta configurazione</button><label class="btn b alt w0" style="cursor:pointer">Importa configurazione<input type="file" id="imp" accept=".json,application/json" style="display:none"></label></div>
  <p class="mini" style="margin-top:8px">Se il download o la scelta del file non funzionano: «Mostra JSON» riempie il riquadro (copia/incolla), «Importa dal riquadro» lo carica.</p><textarea id="jtxt" rows="3" style="width:100%;font:11px monospace" placeholder="JSON della configurazione"></textarea><div class="row" style="margin-top:6px"><button class="b alt w0" data-act="exp" data-k="cload">Mostra JSON</button><button class="b alt w0" data-act="exp" data-k="cimp">Importa dal riquadro</button></div></div>
@@ -1483,12 +1555,17 @@ document.addEventListener('click',e=>{if(calloutFor&&!e.target.closest('#callout
  else if(a==='rest'){doRest(k)}
  else if(a==='closetoast'){hideToast()}
  else if(a==='undorest'){if(ui.undo){S=ui.undo;ui.undo=null;save();hideToast();render()}}
+ else if(a==='djt'){ui.dj=ui.dj||{};ui.dj[k]=!ui.dj[k];render()}
+ else if(a==='djflt'){const[sc,v]=k.split(':');ui.djf=ui.djf||{};ui.djf[sc]=v;render()}
+ else if(a==='djadd'){const m={patto:{t:'',txt:''},luoghi:{n:'',type:'Luogo',rel:'',txt:''},png:{n:'',rel:'neutrale',where:'',txt:''},sess:{n:djN()+1,date:'',place:'',xp:'',sum:'',loot:'',png:''}};const arr=S.dj[k];arr.push(clone(m[k]));ui.dj=ui.dj||{};ui.dj[({patto:'pa',luoghi:'lu',png:'pn',sess:'se'})[k]+(arr.length-1)]=true;save();render()}
+ else if(a==='djfadd'){S.dj.fili.push({t:'',sess:k||'',done:false,cl:''});save();render()}
+ else if(a==='djck'){const f=S.dj.fili[+k];if(f){f.done=!f.done;f.cl=f.done?String(djN()||''):'';save();render()}}
  else if(a==='add'&&(k==='gems'||k==='party.items')){getP(k).push(k==='gems'?{type:'Gemma',name:'',qty:1,value:0,notes:''}:{name:'',qty:1,value:0,notes:''});save();render()}
  else if(a==='add'&&(k==='sens.moves'||k==='sens.senses')){getP(k).push({name:'',val:'',notes:''});save();render()}
  else if(a==='add'&&k==='ring'){S.ring.spells.push({name:'',level:1,charged:ringFits(-1,1),notes:''});save();render()}
  else if(a==='add'&&k==='staff'){S.staff.spells.push({name:'',cost:1,notes:''});save();render()}
  else if(a==='add'){const m={resources:{name:ui.resF&&ui.resF!=='all'?'Nuova '+(RES_TYPES.find(t=>t[0]===ui.resF)||[0,'risorsa'])[1].toLowerCase():'Nuova risorsa',type:ui.resF&&ui.resF!=='all'?ui.resF:'alt',max:1,used:0,reset:'long'},attacks:{name:'',hit:'',dmg:'',notes:''},spells:{name:'',level:1,cls:'Warlock',notes:''},items:{name:'',req:false,att:false,where:'',notes:'',lore:''},invocations:'',metamagic:'',summons:{name:'Nuova creatura',src:'',item:'',ac:10,hp:1,hpMax:1,speed:'9 m',ab:{str:10,dex:10,con:10,int:10,wis:10,cha:10},defs:'',senses:'',traits:'',actions:'',notes:''},history:{lv:tot()+1,take:'',date:today(),cls:'',hp:'',ch:'',note:''}};S[k].push(clone(m[k]));save();render()}
- else if(a==='del'){const[p,i]=k.split(':');if(p==='items'){const dit=S.items[+i];if(dit)S.resources=S.resources.filter(r=>r.item!==dit.id)}getP(p).splice(+i,1);save();render()}
+ else if(a==='del'){const[p,i]=k.split(':');if(/^dj\./.test(p))ui.dj={};if(p==='items'){const dit=S.items[+i];if(dit)S.resources=S.resources.filter(r=>r.item!==dit.id)}getP(p).splice(+i,1);save();render()}
  else if(a==='sort'){S.spells.sort((x,y)=>x.level-y.level||x.name.localeCompare(y.name));save();render()}
  else if(a==='plan'){const[lv,c]=k.split(':');S.scen[S.scenSel][lv]=c;save();render()}
  else if(a==='levelup')levelUp(k);
@@ -1540,7 +1617,7 @@ function buildSheets(){const H=a=>a.map(v=>({v,s:1})),B=v=>({v,s:2}),Sx=v=>({v,s
  const fin=k=>{const q=seq(k);return q.length?q[q.length-1].st:c};
  const frow=(l,f)=>[B(l),...['A','B','C'].map(k=>f(fin(k),k))];
  const cmpRows=[H(['Al livello 20',...['A','B','C'].map(k=>SCEN_LABEL[k])]),frow('Warlock / Stregone',x=>x.W+' / '+x.S),frow('Slot del Patto',x=>x.pn?x.pn+'×'+x.pl+'°':'-'),frow('Slot da stregone',x=>x.sl.map((n,i)=>n?ORD[i+1]+'×'+n:'').filter(Boolean).join(' ')||'-'),frow('Punti stregoneria',x=>x.sp),frow('Arcanum mistico',x=>x.arc.map(a=>a+'°').join(' ')||'-'),frow('Suppliche',x=>x.inv),frow('Metamagie (privilegio)',x=>x.mm),frow('Trucchetti W / S',x=>x.cW+' / '+x.cS),frow('Incantesimi W / S',x=>x.kW+' / '+x.kS),[B('Motivazione'),...['A','B','C'].map(k=>S.scenNotes[k]||'')]];
- return[{name:'Riepilogo',rows:sum,widths:[32,60]},{name:'Confronto ipotesi',rows:cmpRows,widths:[26,55,55,55],freeze:1},...scs,{name:'Incantesimi',rows:spl,widths:[12,30,10,10,18,34,90],freeze:1},{name:'Risorse',rows:res,widths:[40,12,10,8,14],freeze:1},{name:'Anello',rows:rg,widths:[30,10,10,40],freeze:1},{name:'Bastone',rows:bs,widths:[34,14,40],freeze:1},{name:'Equipaggiamento',rows:eq,widths:[32,16,20,14,70],freeze:1},{name:'Tesoro',rows:tes,widths:[34,16,8,16,14,40]},{name:'Storia',rows:sto,widths:[120]},{name:'Diario',rows:di,widths:[8,12,24,8,70,12,40],freeze:1}]}
+ return[{name:'Riepilogo',rows:sum,widths:[32,60]},{name:'Confronto ipotesi',rows:cmpRows,widths:[26,55,55,55],freeze:1},...scs,{name:'Incantesimi',rows:spl,widths:[12,30,10,10,18,34,90],freeze:1},{name:'Risorse',rows:res,widths:[40,12,10,8,14],freeze:1},{name:'Anello',rows:rg,widths:[30,10,10,40],freeze:1},{name:'Bastone',rows:bs,widths:[34,14,40],freeze:1},{name:'Equipaggiamento',rows:eq,widths:[32,16,20,14,70],freeze:1},{name:'Tesoro',rows:tes,widths:[34,16,8,16,14,40]},{name:'Storia',rows:sto,widths:[120]},{name:'Diario',rows:di,widths:[8,12,24,8,70,12,40],freeze:1},{name:'Patto',rows:[H(['Titolo','Dettagli'])].concat(S.dj.patto.map(x=>[x.t,x.txt])),widths:[34,90],freeze:1},{name:'Luoghi e fazioni',rows:[H(['Nome','Tipo','Rapporto','Nota'])].concat(S.dj.luoghi.map(x=>[x.n,x.type,x.rel,x.txt])),widths:[30,12,12,80],freeze:1},{name:'PNG',rows:[H(['Nome','Rapporto','Dove','Nota'])].concat(S.dj.png.map(x=>[x.n,x.rel,x.where,x.txt])),widths:[28,12,28,80],freeze:1},{name:'Sessioni',rows:[H(['N.','Data','Luogo','PE','Riassunto','Bottino','PNG'])].concat(S.dj.sess.map(x=>[x.n,x.date,x.place,x.xp,x.sum,x.loot,x.png])),widths:[6,14,22,8,80,30,30],freeze:1},{name:'Fili aperti',rows:[H(['Filo','Sessione','Completato','Chiuso in sess.'])].concat(S.dj.fili.map(x=>[x.t,x.sess,x.done?'Sì':'No',x.cl])),widths:[60,10,12,14],freeze:1}]}
 function exportXlsx(){const u8=XLSX_LIB.build(buildSheets());download(`alastor-progressione-${stamp()}.xlsx`,new Blob([u8],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}))}
 window.__alastor={get state(){return S},buildSheets,stats,seq,render};
 render();
@@ -1776,7 +1853,7 @@ function chipify(h){const W=/^(Suppliche|Evocazioni)/,S=/^Metamagia/;
   const chip=k==='W'?'<span class="cp cw">War</span>':k==='S'?'<span class="cp cs">Str</span>':'<span class="cp cw">War</span><span class="cp cs">Str</span>';
   return'<div class="pt">'+t+'<span class="cps">'+chip+'</span></div>'})}
 </script>
-<script id="appver-js">window.APP_VERSION='2026.12.16-0211 beta'</script><script>(function(){var V=window.APP_VERSION;
+<script id="appver-js">window.APP_VERSION='2026.12.16-0330 beta'</script><script>(function(){var V=window.APP_VERSION;
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',function(){navigator.serviceWorker.register('sw.js')});
 // barra fissa in alto quando c'è una versione più recente
 function bar(){if(document.getElementById('updbar'))return;var d=document.createElement('div');d.id='updbar';d.setAttribute('style','position:fixed;top:0;left:0;right:0;z-index:99999;background:#5b3a8c;color:#fff;padding:10px 12px;display:flex;gap:10px;align-items:center;justify-content:center;font:600 15px system-ui;box-shadow:0 2px 8px #0008;padding-top:max(10px,env(safe-area-inset-top))');d.innerHTML='<span>Nuova versione disponibile</span><button style="font:inherit;padding:6px 14px;border-radius:8px;border:0;background:#fff;color:#2a1450">Ricarica</button>';d.querySelector('button').onclick=function(){location.reload()};document.body.appendChild(d)}

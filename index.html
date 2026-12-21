@@ -1727,7 +1727,7 @@ document.addEventListener('pointerdown',e=>{const h=e.target.closest&&e.target.c
  document.addEventListener('pointermove',mv);document.addEventListener('pointerup',up);document.addEventListener('pointercancel',up)});
 function addNavFab(){if(typeof NAVLAB==='undefined')return;$$('.nvf').forEach(e=>e.parentNode.removeChild(e));if(ui.tab!=='scheda')return;
  const w=document.createElement('div');w.className='nvf noprint';
- w.innerHTML='<div class="nvp" hidden>'+ordList(ordMode()).map(k=>NAVLAB.find(x=>x[0]===k)).filter(x=>x&&document.querySelector('details.sec[data-sec="'+x[0]+'"]')).map(([k,l])=>'<button type="button" data-nv="'+k+'">'+navSvg(k,22)+'<span>'+l+'</span></button>').join('')+fsCtl()+'</div><button type="button" class="nvb" data-nvt="1" aria-label="Sezioni" title="Vai a una sezione">'+navSvg('abil',28)+'</button>';
+ w.innerHTML='<div class="nvp" hidden>'+['pf'].concat(ordList(ordMode())).map(k=>NAVLAB.find(x=>x[0]===k)).filter(x=>x&&document.querySelector('details.sec[data-sec="'+x[0]+'"]')).map(([k,l])=>'<button type="button" data-nv="'+k+'">'+navSvg(k,22)+'<span>'+l+'</span></button>').join('')+fsCtl()+'</div><button type="button" class="nvb" data-nvt="1" aria-label="Sezioni" title="Vai a una sezione">'+navSvg('abil',28)+'</button>';
  document.body.appendChild(w);navMark()}
 function navMark(){const w=document.querySelector('.nvf');if(!w)return;let cur=null;for(const d of document.querySelectorAll('details.sec[data-sec]')){const r=d.getBoundingClientRect();if(r.bottom>((document.querySelector('.mkt')||{}).offsetHeight||0)+90){cur=d.dataset.sec;break}}
  w.querySelectorAll('.nvp button').forEach(b=>b.classList.toggle('on',b.dataset.nv===cur));const b=w.querySelector('.nvb');if(b&&cur&&NAVIC[cur])b.innerHTML=navSvg(cur,28)}
@@ -1884,7 +1884,7 @@ function chipify(h){const W=/^(Suppliche|Evocazioni)/,S=/^Metamagia/;
   const chip=k==='W'?'<span class="cp cw">War</span>':k==='S'?'<span class="cp cs">Str</span>':'<span class="cp cw">War</span><span class="cp cs">Str</span>';
   return'<div class="pt">'+t+'<span class="cps">'+chip+'</span></div>'})}
 </script>
-<script id="appver-js">window.APP_VERSION='2026.12.21-1601 beta'</script><script>(function(){var V=window.APP_VERSION;
+<script id="appver-js">window.APP_VERSION='2026.12.21-1613 beta'</script><script>(function(){var V=window.APP_VERSION;
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',function(){navigator.serviceWorker.register('sw.js')});
 // barra fissa in alto quando c'è una versione più recente
 function bar(){if(document.getElementById('updbar'))return;var d=document.createElement('div');d.id='updbar';d.setAttribute('style','position:fixed;top:0;left:0;right:0;z-index:99999;background:#5b3a8c;color:#fff;padding:10px 12px;display:flex;gap:10px;align-items:center;justify-content:center;font:600 15px system-ui;box-shadow:0 2px 8px #0008;padding-top:max(10px,env(safe-area-inset-top))');d.innerHTML='<span>Nuova versione disponibile</span><button style="font:inherit;padding:6px 14px;border-radius:8px;border:0;background:#fff;color:#2a1450">Ricarica</button>';d.querySelector('button').onclick=function(){location.reload()};document.body.appendChild(d)}

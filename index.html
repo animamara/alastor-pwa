@@ -353,7 +353,7 @@ body.simple nav.top .xbw{display:none}
 body.simple .xbar{display:flex;position:fixed;top:0;left:0;right:0;z-index:20;justify-content:flex-end;gap:10px;padding:4px 10px;background:linear-gradient(#7a2416,#58180d);border-bottom:3px solid var(--orange)}
 body.simple .xbar .xb{min-height:44px;min-width:56px;background:rgba(0,0,0,.25);border:1px solid #c9ad6a;border-radius:6px;color:#f7ebd7;display:flex;align-items:center;justify-content:center}
 body.simple .xbar .xb svg{width:26px;height:26px}
-body.simple .xbar,.mkt.mkmin{height:59px;box-sizing:border-box;display:flex;align-items:center;gap:10px}.mkt.mkmin{padding:5px 10px}.mkt.mkmin .r1{flex:1;align-items:center;justify-content:space-between}.mkt.mkmin .nm{font-size:32px;line-height:1}.xbar .xnm{font-family:MedievalSharp,serif;font-size:32px;line-height:1;color:#f7ebd7;flex:1;margin-left:2px}
+body.simple .xbar,.mkt.mkmin{height:59px;box-sizing:border-box;display:flex;align-items:center;gap:10px}.mkt.mkmin{padding:5px 10px}.mkt.mkmin .r1{flex:1;align-items:center;justify-content:space-between}.mkt.mkmin .nm{font-size:32px;line-height:1}.xbar .xnm{font-family:MedievalSharp,serif;font-size:32px;line-height:1;color:#f7ebd7;flex:1}.mkt:not(.mkmin) .r1{padding-left:2px}
 body.simple .page{padding-top:62px}
 .secbar{display:none!important}}
 @media print{.xbar,.xbw{display:none!important}}
@@ -1886,7 +1886,7 @@ function chipify(h){const W=/^(Suppliche|Evocazioni)/,S=/^Metamagia/;
   const chip=k==='W'?'<span class="cp cw">War</span>':k==='S'?'<span class="cp cs">Str</span>':'<span class="cp cw">War</span><span class="cp cs">Str</span>';
   return'<div class="pt">'+t+'<span class="cps">'+chip+'</span></div>'})}
 </script>
-<script id="appver-js">window.APP_VERSION='2026.12.21-1910 beta'</script><script>(function(){var V=window.APP_VERSION;
+<script id="appver-js">window.APP_VERSION='2026.12.21-1916 beta'</script><script>(function(){var V=window.APP_VERSION;
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',function(){navigator.serviceWorker.register('sw.js')});
 // barra fissa in alto quando c'è una versione più recente
 function bar(){if(document.getElementById('updbar'))return;var d=document.createElement('div');d.id='updbar';d.setAttribute('style','position:fixed;top:0;left:0;right:0;z-index:99999;background:#5b3a8c;color:#fff;padding:10px 12px;display:flex;gap:10px;align-items:center;justify-content:center;font:600 15px system-ui;box-shadow:0 2px 8px #0008;padding-top:max(10px,env(safe-area-inset-top))');d.innerHTML='<span>Nuova versione disponibile</span><button style="font:inherit;padding:6px 14px;border-radius:8px;border:0;background:#fff;color:#2a1450">Ricarica</button>';d.querySelector('button').onclick=function(){location.reload()};document.body.appendChild(d)}

@@ -76,6 +76,9 @@ table.t td input,table.t td select{padding:1px 3px;font-size:13px}
 .sub button.on{background:var(--red);color:#fff}
 .warn{background:#fff0d0;border:1px solid var(--orange);padding:6px 10px;margin:6px 0}
 .mini{font-size:12px;color:#5a4630}
+.src{display:inline-block;font-size:10px;line-height:1;padding:2px 5px;margin-left:4px;border-radius:8px;border:1px solid #8a7a5a;color:#5a4630;background:#f4ecd8;vertical-align:middle;font-weight:400;white-space:nowrap}
+.src.s-homebrew{border-color:#8a2a1a;color:#8a2a1a;background:#f6e4df}.src.s-official,.src.s-official-expansion{border-color:#2a4f8a;color:#2a4f8a;background:#e1e9f5}
+.en{font-size:11px;color:#6a5a3a;margin:0 2px}.srcl{margin:1px 0 2px}@media print{.src{display:none}}
 .hide-m{}
 .show-m{display:none}
 /* ===== layout semplificato / mobile ===== */
@@ -626,6 +629,106 @@ body.simple[data-bg]{background-attachment:scroll}
 @media print{.dj-card,.dj-ses,.dj-dash{display:none!important}}
 </style></head>
 <body><div id="app"></div>
+<script>/* Dati congelati per le migrazioni v1->v16. Generato da tools/dump_frozen.mjs dal file baseline: NON modificare a mano.
+   Le migrazioni leggono solo da qui, mai dalle costanti vive dell'app. */
+const SCHEMA_FROZEN={"EXTRA_RES":[{"name":"Magia drow: Luminescenza","type":"razza","max":1,"used":0,"reset":"long"},{"name":"Contaminazione fatata: Passo velato","type":"razza","max":1,"used":0,"reset":"long"},{"name":"Contaminazione fatata: Sortilegio","type":"razza","max":1,"used":0,"reset":"long"}],"OLD_SPELL_KEYS":["Deflagrazione occulta|Warlock","Mano magica|Warlock","Scudo|Stregone","Armatura di Agathys|Warlock","Corona di follia|Warlock","Oscurità|Warlock","Luci danzanti|Razza","Fuoco fatuo|Razza","Oscurità|Razza","Passo velato|Talento","(da scegliere) 1° livello, divinazione o ammaliamento|Talento"],"EXTRA_SPELLS":[{"name":"Deflagrazione occulta","level":0,"cls":"Warlock","notes":""},{"name":"Interdizione alle lame","level":0,"cls":"Warlock","notes":""},{"name":"Scheggia della mente","level":0,"cls":"Warlock","notes":"Tasha"},{"name":"Tocco gelido","level":0,"cls":"Tomo","notes":"Libro delle Ombre"},{"name":"Illusione minore","level":0,"cls":"Tomo","notes":"Libro delle Ombre"},{"name":"Mano magica","level":0,"cls":"Tomo","notes":"Libro delle Ombre"},{"name":"Creare falò","level":0,"cls":"Stregone","notes":"Xanathar"},{"name":"Colpo accurato","level":0,"cls":"Stregone","notes":""},{"name":"Messaggio","level":0,"cls":"Stregone","notes":""},{"name":"Prestidigitazione","level":0,"cls":"Stregone","notes":""},{"name":"Dardo di fuoco","level":0,"cls":"Stregone","notes":"Anche lista Immondo"},{"name":"Luci danzanti","level":0,"cls":"Razza","notes":"Magia drow, a volontà (CAR)"},{"name":"Intimorire infernale","level":1,"cls":"Warlock","notes":"Reazione"},{"name":"Braccia di Hadar","level":1,"cls":"Warlock","notes":""},{"name":"Assorbire elementi","level":1,"cls":"Stregone","notes":"Xanathar"},{"name":"Scudo","level":1,"cls":"Stregone","notes":"Reazione"},{"name":"Sonno","level":1,"cls":"Stregone","notes":""},{"name":"Luminescenza","level":1,"cls":"Razza","notes":"Magia drow, 1/riposo lungo (CAR)"},{"name":"Sortilegio","level":1,"cls":"Talento","notes":"Contaminazione fatata (Tasha): 1/riposo lungo gratis o con uno slot"},{"name":"Trova famiglio","level":1,"cls":"Tomo","notes":"Rituale (Libro degli Antichi Segreti)"},{"name":"Comprensione dei linguaggi","level":1,"cls":"Tomo","notes":"Rituale (Libro)"},{"name":"Individuazione del magico","level":1,"cls":"Tomo","notes":"Rituale (Libro)"},{"name":"Allarme","level":1,"cls":"Tomo","notes":"Rituale (Libro)"},{"name":"Disco fluttuante di Tenser","level":1,"cls":"Tomo","notes":"Rituale (Libro)"},{"name":"Identificare","level":1,"cls":"Tomo","notes":"Rituale (Libro)"},{"name":"Raggio rovente","level":2,"cls":"Warlock","notes":"Lista ampliata Immondo"},{"name":"Immagine speculare","level":2,"cls":"Warlock","notes":"Anche nell'Anello accumula incantesimi"},{"name":"Suggestione","level":2,"cls":"Warlock","notes":""},{"name":"Movimenti del ragno","level":2,"cls":"Stregone","notes":""},{"name":"Invisibilità","level":2,"cls":"Stregone","notes":""},{"name":"Oscurità","level":2,"cls":"Razza","notes":"Magia drow, 1/riposo lungo (CAR)"},{"name":"Passo velato","level":2,"cls":"Talento","notes":"Contaminazione fatata (Tasha): 1/riposo lungo gratis o con uno slot"},{"name":"Silenzio","level":2,"cls":"Tomo","notes":"Rituale (Libro)"},{"name":"Palla di fuoco","level":3,"cls":"Warlock","notes":"Lista ampliata Immondo; anche nell'Anello"},{"name":"Forma gassosa","level":3,"cls":"Stregone","notes":""},{"name":"Capanna di Leomund","level":3,"cls":"Tomo","notes":"Rituale (Libro)"},{"name":"Fondersi con la pietra","level":3,"cls":"Tomo","notes":"Rituale (Libro)"}],"CONSUM":[{"name":"Pozione di guarigione (2d4+2)","type":"poz","max":1,"used":0,"reset":"manual"},{"name":"Pozione di guarigione maggiore (4d4+4)","type":"poz","max":1,"used":0,"reset":"manual"},{"name":"Pozione di respirare sott'acqua","type":"poz","max":1,"used":0,"reset":"manual"},{"name":"Pergamena: Freccia acida di Melf (2°)","type":"perg","max":1,"used":0,"reset":"manual"},{"name":"Pergamena: Onda tonante (1°)","type":"perg","max":1,"used":0,"reset":"manual"}],"HIST_INIT":[{"lv":1,"take":"W","date":"","cls":"Warlock 1","hp":"","ch":"Patrono Immondo (Haborym), Magia del patto, Benedizione dell'Oscuro. Trucchetti: Deflagrazione occulta, Interdizione alle lame. Incantesimi: Charme su persone, Intimorire infernale. Razza: Luci danzanti.","note":""},{"lv":2,"take":"W","date":"","cls":"Warlock 2","hp":"","ch":"Suppliche occulte: Deflagrazione agonizzante, Vista del diavolo. Nuovo incantesimo: Mani brucianti.","note":""},{"lv":3,"take":"W","date":"","cls":"Warlock 3","hp":"","ch":"Patto del Tomo: Tocco gelido, Creare falò, Raggio di gelo. Nuovi incantesimi: Immagine speculare; Charme su persone sostituito da Suggestione. Slot del Patto di 2°. Razza: Luminescenza.","note":""},{"lv":4,"take":"W","date":"","cls":"Warlock 4","hp":"","ch":"Talento Contaminazione fatata (+1 Carisma): Passo velato e Sortilegio. Trucchetti: Scheggia della mente (al posto di Raggio di gelo), Illusione minore. Incantesimi: Braccia di Hadar (al posto di Mani brucianti), Raggio rovente.","note":""},{"lv":5,"take":"W","date":"","cls":"Warlock 5","hp":"","ch":"Competenza +3. Slot del Patto di 3°. Supplica Libro degli antichi segreti (rituali: Identificare, Comprensione dei linguaggi). Nuovi incantesimi: Blocca persone, Palla di fuoco. Razza: Oscurità.","note":""},{"lv":6,"take":"S","date":"","cls":"Warlock 5 / Stregone 1","hp":"","ch":"Multiclasse: Stregone 1, origine Diabolista (Difese infernali). Trucchetti e incantesimi da stregone iniziali.","note":"Ricostruito dal foglio warlock.xlsx."},{"lv":7,"take":"S","date":"","cls":"Warlock 5 / Stregone 2","hp":"","ch":"Stregone 2: Fonte di magia (punti stregoneria), Incantesimi flessibili.","note":"Ricostruito: il foglio warlock.xlsx raggruppa i livelli 7-9 come «Stregone fino al 4°»."},{"lv":8,"take":"S","date":"","cls":"Warlock 5 / Stregone 3","hp":"","ch":"Stregone 3: Metamagia (prime opzioni), slot da stregone di 2°.","note":"Ricostruito: vedi livello 7."},{"lv":9,"take":"S","date":"","cls":"Warlock 5 / Stregone 4","hp":"","ch":"Stregone 4: talento Adepto di metamagia (+2 punti stregoneria), trucchetto in più.","note":"Ricostruito: vedi livello 7."},{"lv":10,"take":"S","date":"","cls":"Warlock 5 / Stregone 5","hp":"","ch":"Stregone 5: slot da stregone di 3°, un incantesimo in più. Stato riportato in Alastor_scheda_liv10 (PF 73, CAR 20, CD 18).","note":"Punto di partenza dell'app."}],"DEFAULT":{"features_other":"Famiglio: Xoras (gufo), CA 11, PF 1, volo 18 m. Cavalcatura: Grog, auroch (CA 14, PF 42, vel. 15 m). Zombie evocato: CA 8, PF 22, vel. 6 m. Elementale della sabbia (bastone): CA 17, PF 126.","scen":{"A":{"11":"W","12":"W","13":"W","14":"W","15":"W","16":"W","17":"W","18":"W","19":"W","20":"W"},"B":{"11":"S","12":"S","13":"S","14":"S","15":"S","16":"S","17":"S","18":"S","19":"S","20":"S"},"C":{"11":"W","12":"W","13":"S","14":"W","15":"W","16":"W","17":"W","18":"S","19":"S","20":"S"}},"scenNotes":{"A":"Warlock fino a 15 (Stregone resta a 5). Pro: slot del Patto di 5° (3 slot dal W11, ricarica con riposo breve), Arcanum mistico 6°, 7° e 8°, Scagliare all'inferno (W14), 7 suppliche. Contro: slot da stregone fermi al 3° e solo 7 punti stregoneria.","B":"Stregone fino a 15 (Warlock resta a 5, quindi niente Fortuna dell'Oscuro che arriva con W6). Pro: slot fino all'8°, 17 punti stregoneria (+2 del talento), 3 metamagie, Preparazione a Dite (S14). Contro: solo 2 slot del Patto di 3°, nessun Arcanum e poche suppliche.","C":"Warlock fino a 11, Stregone fino a 9. Ordine: prima i traguardi più forti del Warlock (W6 Fortuna, W7 slot Patto 4°), un livello da stregone per Brace e tormento (S6), poi W8 (talento), W9 (slot Patto 5°), W10 (Resilienza immonda), W11 (Arcanum 6° e terzo slot del Patto), infine S7, S8 (talento) e S9 (slot da stregone di 5°). Compromesso: niente Scagliare all'inferno (W14) né Preparazione a Dite (S14)."},"items":[{"name":"Bastone dell'Eterna Notte","req":true},{"name":"Anello accumula incantesimi","req":true},{"name":"Perla del potere","req":true},{"name":"Armatura del cacciatore","req":false},{"name":"Cappello del camuffamento","req":true},{"name":"Evocatore Notturno","req":false},{"name":"Specchio Eco del passato","req":true},{"name":"Medaglione del Labirinto","req":false},{"name":"Medaglione della Tartaruga","req":false},{"name":"Scimitarra ruidium","req":false},{"name":"Borsa conservante","req":false},{"name":"Sfera elastica di Otiluke","req":false}],"summons":[{"name":"Elementale della sabbia","src":"Bastone dell'Eterna Notte · Evoca elementale della sabbia (4 cariche)","item":"bastone","ac":17,"hp":126,"hpMax":126,"speed":"9 m, scavare 9 m","ab":{"str":20,"dex":8,"con":20,"int":5,"wis":10,"cha":5},"defs":"Segue le regole dell'Elementale della terra (SRD): Grande, neutrale, GS 5. Vulnerabilità: tuono. Resistenze: contundente, perforante e tagliente da attacchi non magici. Immunità: veleno; avvelenato, indebolimento, paralizzato, pietrificato, privo di sensi.","senses":"Percezione tellurica 18 m, scurovisione 18 m, Percezione passiva 10. Linguaggi: Terran.","traits":"Mostro da assedio: danni doppi a oggetti e strutture. Scivolare nella terra: scava terra e pietra non magiche e non lavorate senza disturbarle.","actions":"Multiattacco: due attacchi di Schianto. Schianto: mischia +8, portata 3 m, 14 (2d8+5) contundenti.","notes":"Scheda: statistiche dell'Elementale della terra dell'SRD (anche se qui lo chiami sempre Elementale della sabbia; CA, PF e attacchi verificati) (CA, PF e attacchi verificati). Durata e controllo, se come Evoca elementale (SRD): concentrazione fino a 1 ora, obbedisce ai tuoi comandi verbali senza azione, ha la propria iniziativa; se la concentrazione viene meno non scompare ma diventa ostile. DA CONFERMARE con la descrizione del bastone."},{"name":"Zombie","src":"Fischietto «Evocatore Notturno» · 1 a settimana, da un cadavere (zombie o scheletro)","item":"evocatore","ac":8,"hp":22,"hpMax":22,"speed":"6 m","ab":{"str":13,"dex":6,"con":16,"int":3,"wis":6,"cha":5},"defs":"Immunità: veleno; avvelenato. TS Saggezza +0.","senses":"Scurovisione 18 m, Percezione passiva 8. Comprende le lingue conosciute in vita ma non parla.","traits":"Natura non morta: non ha bisogno di aria, cibo, bevande o sonno. Tempra dei non morti: se il danno lo porta a 0 PF, TS Costituzione CD 5 + danno subito (non per danno radiante o colpo critico); se riesce scende a 1 PF.","actions":"Schianto: mischia +3, 1d6+1 contundenti.","notes":""},{"name":"Xoras (gufo)","src":"Famiglio · Trova famiglio (rituale dal Libro degli Antichi Segreti)","item":"","ac":11,"hp":1,"hpMax":1,"speed":"1,5 m, volo 18 m","ab":{"str":3,"dex":13,"con":8,"int":2,"wis":12,"cha":7},"defs":"","senses":"Visione al buio 36 m, Percezione passiva 13. Abilità: Furtività +3, Percezione +3.","traits":"Sorvolare: non provoca attacchi di opportunità quando vola fuori portata. Udito e vista affinati: vantaggio alle prove di Percezione basate su udito o vista.","actions":"Non attacca. Consegna incantesimi a contatto con la tua reazione.","notes":"Telepatia entro 30 m; con un'azione vedi e senti attraverso i suoi sensi; puoi rimandarlo in una tasca dimensionale (regole SRD di Trova famiglio)."}],"ring":{"cap":5,"spells":[{"name":"Palla di fuoco","level":3,"charged":true,"notes":""},{"name":"Immagine speculare","level":2,"charged":true,"notes":""}]},"staff":{"name":"Bastone dell'Eterna Notte","pieces":[{"name":"Primo pezzo","found":true,"notes":""},{"name":"Secondo pezzo","found":true,"notes":""},{"name":"Terzo pezzo","found":true,"notes":"Trovato il 13/12/2026: porta le cariche a 8 e rivela Orrido avvizzimento ed Eterna notte."}],"lore":"Il bastone apparteneva a Septh. Solo quando lo sconfiggerò e mi riconoscerà come vero padrone sbloccherà tutto il suo potere, diventando un artefatto. Per ora si sono rivelati solo i poteri elencati qui (dal terzo pezzo: 8 cariche, Orrido avvizzimento, Eterna notte).","max":8,"used":0,"v8":true,"regen":"+1d4+1 cariche per notte","spells":[{"name":"Infliggi ferite","cost":1,"notes":""},{"name":"Animare morti","cost":3,"notes":""},{"name":"Evoca elementale della sabbia","cost":4,"notes":""},{"name":"Muro di sabbia","cost":4,"notes":""},{"name":"Cerchio di morte","cost":6,"notes":""},{"name":"Orrido avvizzimento","cost":8,"notes":""},{"name":"Eterna notte","cost":8,"notes":"Raggio 10 km, 10 minuti, concentrazione"}]}},"DJ_SEED":{"patto":[{"t":"Origine: la caduta del casato","txt":"Famiglia aristocratica di Buiyrandyn. Un rito su Haborym finisce male: viene evocata la legione che rade al suolo il casato. Resti solo tu."},{"t":"Il responsabile","txt":"Scoprirai che è stato tuo padre, poi diventato a sua volta diavolo (da affrontare). Idea del giocatore, da confermare in gioco."},{"t":"Perché sei vivo","txt":"Haborym ti ha risparmiato: sei un ricettacolo utile per deporre parte del suo potere, anche per colpire i drow che hanno tradito la sua causa e istanziare un nuovo dominio. Non lo capisci subito."},{"t":"La seconda volontà","txt":"In te c'è una forza con volontà propria (una sorta di possessione) che ti avvicina a Haborym. Sei legale/neutrale, con sfumature legale/malvagie quando onori il legame. Rapporto amore/odio. Domanda aperta: ti liberi del secondo sé o ti fondi con lui?"},{"t":"Contratto, art. I: Sigillo e Fiamma","txt":"Puoi incidere il tuo nome al posto del suo sui contratti. Firma accettata volontariamente: effetto simile a Costrizione (CD incantesimi, senza slot). Chi viola il patto subisce 3d10 danni da fuoco psichico al giorno finché non rimedia. Regola proposta, da confermare col DM."},{"t":"Contratto, art. II: Raccolto delle anime","txt":"1 anima significativa: recuperi 1 slot da Warlock (1/giorno). 3 anime ingegnose: resistenza al fuoco 24 h. 5+ anime: vantaggio ai danni da fuoco per 1 giorno. Grande anima: Palla di fuoco senza slot (1 volta). Punizioni: nascondere un'anima = 4d10 fuoco e svantaggio ai tiri per colpire 1 giorno; tradimento grave = perdi gli slot per 1d4 giorni; recidiva = vulnerabilità al fuoco. Regola proposta, da confermare col DM."},{"t":"Contratto, art. III: Giuramento personale","txt":"Patto rispettato: Ispirazione e PF temporanei pari a livello Warlock ×2. Vantaggioso per Haborym: +1 ai danni da fuoco 24 h. Sacrificio significativo: recuperi tutti gli slot e vantaggio al prossimo TS. Fallimenti: minore = svantaggio alle prove di Carisma 24 h; grave = niente Invocazioni per 1d4 giorni; totale = effetto tipo Maledizione. Fiamma crescente: ogni 3 anime +1 ai danni da fuoco (max +3); ogni tradimento azzera il bonus e infligge 2d6 fuoco. Regola proposta, da confermare col DM."},{"t":"Debiti e favori","txt":""}],"luoghi":[{"n":"Ank'Harel","type":"Luogo","rel":"","txt":"La città, in Xhorhas. Distretti (nomi delle cartelle del DM, in inglese): The Ridge (Crinale), Suncut Bazaar, Sigil District, Circlet Walk, Alluvium, Sand-Herald, Guided, River.","ic":"citta"},{"n":"Il Netherdeep","type":"Luogo","rel":"","txt":"Collassato. In città si dice che «il mare sotto la città si è agitato». Dal portale si esce in un cimitero.","ic":"rovina"},{"n":"Il Passaggio (Piano di Leng)","type":"Luogo","rel":"","txt":"! Corridoio di lapidi fuse che consuma i nomi e i ricordi di chi lo attraversa: filtro d'assimilazione dei ghoul. Da confermare se Alastor l'ha attraversato.","ic":"altro"},{"n":"Padiglione di Selezione Privato","type":"Luogo","rel":"","txt":"! Distretto dell'Alluvium. Facciata di istituto medico; in realtà valuta le persone, con una selezione ufficiale e una segreta. Sala di osservazione con rune sul pavimento e area di contenimento.","ic":"covo"},{"n":"Magazzino sul porto sommerso","type":"Luogo","rel":"","txt":"Covo sotterraneo di contrabbando, mini-avventura di vendetta. Possibile via di fuga da Ank'Harel (rotta clandestina, nave).","ic":"covo"},{"n":"Yios","type":"Luogo","rel":"","txt":"! Meta del traffico di persone, oltre deserto e giungla; ufficialmente i combattenti sono volontari.","ic":"citta"},{"n":"Consortium of the Vermilion Dream","type":"Fazione","rel":"nemico","txt":"Ha affisso il manifesto «RICERCATI – TRADITORI» (disegno ancora approssimativo).","ic":"emblema"},{"n":"Gilda dei Ladri","type":"Fazione","rel":"nemico","txt":"Legata agli ex schiavisti e alle operazioni smantellate dal gruppo.","ic":"emblema"},{"n":"Figli della Mezzaluna Spezzata","type":"Fazione","rel":"nemico","txt":"Banda del porto sommerso, guidata da Nadir il Mercante.","ic":"emblema"}],"png":[{"n":"Piuma Nera","rel":"neutrale","where":"Padiglione (Alluvium)","txt":"Intermediario recente che ha sostituito i vecchi canali di traffico: valuta, non combatte. ! Vero nome Kael Theryn Voss, doppelgänger. Non serve Vraxis per fede ma per opportunità; decide chi entra nella selezione segreta e viene destinato a Yios."},{"n":"Vraxis","rel":"nemico","where":"","txt":"! Nagpa. Offre a Kael un metodo per leggere il mondo come sistemi destinati a collassare. Non è benevolo."},{"n":"Nadir «il Mercante»","rel":"nemico","where":"Porto sommerso","txt":"Capobanda dei Figli della Mezzaluna Spezzata, incantatore (Car 18). Comanda dalla pedana e tenta la fuga con la barca."},{"n":"Sera Nalim","rel":"neutrale","where":"Padiglione","txt":"! Responsabile amministrativa: registri, contratti e coperture legali. Crede in un'organizzazione riservata ma legittima. Da confermare se incontrata."},{"n":"Dhorak Vel","rel":"neutrale","where":"Padiglione","txt":"! Mezzorco, veterano, capo della sicurezza. Sa che alcuni trattenuti non sono volontari. Da confermare se incontrato."},{"n":"Ithra Sen","rel":"neutrale","where":"Padiglione","txt":"! Tiefling con formazione arcana, test sulle resistenze. Ha notato risultati inspiegabili. Da confermare se incontrata."},{"n":"Marek Sol","rel":"neutrale","where":"Padiglione","txt":"! Operatore di contenimento. Ha visto un «morto» riattivarsi e da allora è più cauto. Da confermare se incontrato."}],"sess":[{"n":"1","date":"15 feb 2026","place":"","xp":"","sum":"","loot":"","png":""},{"n":"2","date":"22 feb 2026","place":"","xp":"","sum":"","loot":"","png":""},{"n":"3","date":"7 apr 2026","place":"","xp":"","sum":"","loot":"","png":""},{"n":"4","date":"3 mag 2026","place":"","xp":"","sum":"","loot":"","png":""}],"fili":[{"t":"Scoprire chi è Piuma Nera e cosa cerca il Padiglione","sess":"","done":false,"cl":""},{"t":"Fuggire da Ank'Harel (barca e rotta clandestina)","sess":"","done":false,"cl":""},{"t":"Il Consortium cerca i «traditori»","sess":"","done":false,"cl":""},{"t":"Usare il registro delle vendite (compratori e basi criminali)","sess":"","done":false,"cl":""},{"t":"Il Bastone di Septh: si sblocca quando lo sconfiggi","sess":"","done":false,"cl":""},{"t":"Il secondo sé di Haborym: liberarsi o fondersi?","sess":"","done":false,"cl":""},{"t":"Il padre diventato diavolo","sess":"","done":false,"cl":""}]}};
+</script>
+<script>/* Migrazioni dello schema della scheda, un passo per salto di versione (v1->v2 ... v16->v17).
+   Ogni passo e' autonomo: legge solo da SCHEMA_FROZEN (dati congelati) e da funzioni locali, mai da DEFAULT
+   o da altre costanti vive dell'app. I passi 2-16 sono il vecchio migrate() spezzato senza cambiare la logica;
+   i blocchi che prima giravano a ogni caricamento (rinomine, applyL11, swapHadar, bastone v8...) ora girano
+   una sola volta, nel passo 13. Il passo 17 assegna gli id stabili. */
+(function(){
+const F=SCHEMA_FROZEN;
+const CURRENT=17;
+const clone=o=>JSON.parse(JSON.stringify(o));
+function swapHadar(o){const sp=o.spells||[];const i=sp.findIndex(s=>/^Braccia di Hadar$/i.test(s.name)&&s.cls==="Warlock");if(i<0||sp.some(s=>/^Trama ipnotica$/i.test(s.name)))return false;sp[i]={name:"Trama ipnotica",level:3,cls:"Warlock",notes:"Concentrazione; sostituisce Braccia di Hadar al liv. 11"};(o.history||[]).forEach(e=>{if(Number(e.lv)===11&&!/Trama ipnotica/.test(e.ch||""))e.ch=(e.ch||"")+" Sostituito Braccia di Hadar con Trama ipnotica (3°)."});return true}
+function applyL11(o){if(!o.levels||o.levels.warlock!==5||o.levels.sorcerer!==5||(o.history||[]).some(e=>Number(e.lv)===11))return;
+ o.levels.warlock=6;o.hp.max=(Number(o.hp.max)||0)+8;o.hp.cur=(Number(o.hp.cur)||0)+8;
+ if(!o.resources.some(r=>/Fortuna/.test(r.name)))o.resources.splice(1,0,{name:"Fortuna dell'Oscuro (+1d10)",type:"priv",max:1,used:0,reset:"short"});
+ if(!o.spells.some(s=>/Controincantesimo/i.test(s.name)))o.spells.push({name:"Controincantesimo",level:3,cls:"Warlock",notes:"Reazione; usa uno slot del Patto di 3°"});
+ o.history=(o.history||[]).concat([{lv:11,take:"W",date:"2026-12-13",cls:"Warlock 6 / Stregone 5",hp:8,ch:"Warlock 6: Fortuna dell'Oscuro (+1d10, 1 per riposo breve); terzo raggio di Deflagrazione occulta (livello totale 11); 7° incantesimo da warlock: Controincantesimo (3°). Suppliche e trucchetti invariati.",note:"PF: media (+8). Slot del Patto ancora 2 di 3°: i 4° arrivano al Warlock 7."}]);swapHadar(o)}
+function djSeed(dj){const key={patto:'t',luoghi:'n',png:'n',sess:'date',fili:'t'};Object.keys(F.DJ_SEED).forEach(k=>{dj[k]=dj[k]||[];F.DJ_SEED[k].forEach(x=>{if(!dj[k].some(y=>y[key[k]]===x[key[k]]))dj[k].push(JSON.parse(JSON.stringify(x)))})})}
+
+const STEPS=[
+{to:2,run(o){const sp=o.spells,rs=o.resources;
+ {F.EXTRA_RES.forEach(x=>{if(!rs.some(r=>r.name===x.name))rs.push(clone(x))});if(o.spBonus==null)o.spBonus=2}
+}},
+{to:3,run(o){const sp=o.spells,rs=o.resources;
+ {const old=new Set(F.OLD_SPELL_KEYS);o.spells=sp.filter(s=>!old.has(s.name+'|'+s.cls));F.EXTRA_SPELLS.forEach(x=>o.spells.push(clone(x)));
+  rs.forEach(r=>{if(r.name==='Magia drow: Fuoco fatuo')r.name='Magia drow: Luminescenza';if(r.name==='Contaminazione fatata: incantesimo scelto')r.name='Contaminazione fatata: Sortilegio'});
+  if(o.features&&!o.features.other)o.features.other=F.DEFAULT.features_other}
+}},
+{to:4,run(o){const sp=o.spells,rs=o.resources;
+ {['Anello: Palla di fuoco (3°)','Anello: Immagine speculare (2°)'].forEach(n=>{if(!rs.some(r=>r.name===n))rs.push({name:n,max:1,used:0,reset:'manual'})})}
+}},
+{to:5,run(o){
+ {const sc=clone(F.DEFAULT.scen);if(o.plan)for(const k in o.plan)sc.A[k]=o.plan[k];o.scen=sc;o.scenSel='A';o.scenNotes=clone(F.DEFAULT.scenNotes);delete o.plan}
+}},
+{to:6,run(o){
+ if(o.items){const dflt={};F.DEFAULT.items.forEach(i=>dflt[i.name]=i.req);let n=0;o.items.forEach(i=>{if(i.req==null)i.req=(dflt[i.name]!=null?dflt[i.name]:!!i.att);if(!i.req)i.att=false;if(i.att){n++;if(n>3)i.att=false}})}
+}},
+{to:7,run(o){
+ if(!o.summons)o.summons=clone(F.DEFAULT.summons);
+}},
+{to:8,run(o){const sp=o.spells,rs=o.resources;
+ {const typeOf=n=>/pozion/i.test(n)?'poz':/pergamen/i.test(n)?'perg':/drow|fatata|razz/i.test(n)?'razza':/stregoneria|Fortuna|Hex/i.test(n)?'priv':'ogg';
+  if(!o.ring){const rg=clone(F.DEFAULT.ring);const an=rs.filter(r=>/^Anello:/.test(r.name));if(an.length){rg.spells=an.map(r=>{const m=r.name.match(/^Anello:\s*(.*?)\s*\((\d)°\)/);return{name:m?m[1]:r.name.replace(/^Anello:\s*/,''),level:m?+m[2]:1,charged:!(Number(r.used)>0),notes:''}})}o.ring=rg}
+  if(!o.staff){const st=clone(F.DEFAULT.staff);const b=rs.find(r=>/^Bastone dell'Eterna Notte/.test(r.name));if(b){st.max=Number(b.max)||6;st.used=Number(b.used)||0}o.staff=st}
+  o.resources=rs.filter(r=>!/^Anello:/.test(r.name)&&!/^Bastone dell'Eterna Notte \(cariche\)/.test(r.name));o.resources.forEach(r=>{if(!r.type)r.type=typeOf(r.name)})}
+}},
+{to:9,run(o){
+ {if(!o.resources.some(r=>r.type==='poz'||r.type==='perg'))F.CONSUM.forEach(c=>o.resources.push(clone(c)));if(o.items)o.items.forEach(i=>{if(i.name==='Pozioni di cura'&&/2d4/.test(i.notes))i.notes='Una riga per ciascuna in Risorse (filtro Pozione)';if(i.name==='Pergamene'&&/Melf/.test(i.notes))i.notes='Una riga per ciascuna in Risorse (filtro Pergamena)'})}
+}},
+{to:10,run(o){
+ {const h=o.history||[];const keep=h.filter(e=>!(e.lv===10&&/Stato di partenza/.test(e.ch||''))&&Number(e.lv)>10);o.history=F.HIST_INIT.map(x=>clone(x)).concat(keep.map(e=>Object.assign({take:'',hp:''},e)))}
+}},
+{to:12,run(o){
+ {(o.attacks||[]).forEach(t=>{if(t.n==null)t.n='1';if(/Deflagrazione occulta/i.test(t.name)){t.auto='beams';t.n='';if(/2 raggi al liv\. 10/.test(t.notes||''))t.notes='36 m; raggi: 2 dal livello totale 5, 3 dall\'11, 4 dal 17 (Deflagrazione agonizzante: +CAR a raggio)'}});(o.items||[]).forEach(i=>{if(i.lore==null)i.lore=''})}
+}},
+{to:13,run(o){
+ (o.resources||[]).forEach(r=>{if(r.name==='Pozione di guarigione superiore (8d4+8)')r.name='Pozione di guarigione maggiore (4d4+4)';if(/^Perla del potere/.test(r.name)&&r.reset==='manual')r.reset='dawn'});
+ applyL11(o);
+ o.items=(o.items||[]).filter(i=>!/^(Pozioni di cura|Pergamene)$/.test(i.name||'')||!/Una riga per ciascuna/.test(i.notes||''));
+ [['Medaglione del Labirinto (vantaggio TS SAG, 1 ora)','Medaglione del Labirinto'],['Medaglione della Tartaruga (+5 CA, 1 round)','Medaglione della Tartaruga']].forEach(([n,k])=>{if(!(o.resources||[]).some(r=>r.name.indexOf(k)===0))o.resources.push({name:n,type:'ogg',max:1,used:0,reset:'manual'})});
+ if(o.levels&&o.levels.warlock>=6)swapHadar(o);
+ (o.summons||[]).forEach(m=>{if(m.name==='Elementale della sabbia'||m.name==='Elementale della terra'){const n=(F.DEFAULT.summons||[]).find(x=>x.name==='Elementale della sabbia');m.name='Elementale della sabbia';m.src=String(m.src||'').replace(/della terra/,'della sabbia');if(n&&!/Segue le regole dell'Elementale della terra/.test(m.defs||'')&&!m.__edited){m.defs=n.defs;m.traits=n.traits;m.notes=n.notes}}});
+ (o.staff&&o.staff.spells||[]).forEach(s=>{if(/Evoca elementale della terra/i.test(s.name))s.name='Evoca elementale della sabbia'});
+ (o.items||[]).forEach(i=>{if(/Evoca elementale della terra/i.test(i.notes||''))i.notes=i.notes.replace(/Evoca elementale della terra/gi,'Evoca elementale della sabbia')});
+ if(o.staff&&!o.staff.v8){o.staff.v8=true;o.staff.max=8;o.staff.spells=o.staff.spells||[];if(!o.staff.spells.some(s=>/Orrido avvizzimento/i.test(s.name)))o.staff.spells.push({name:'Orrido avvizzimento',cost:8,notes:''});if(!o.staff.spells.some(s=>/Eterna notte/i.test(s.name)))o.staff.spells.push({name:'Eterna notte',cost:8,notes:'Raggio 10 km, 10 minuti, concentrazione'});const L="Il bastone apparteneva a Septh. Solo quando lo sconfiggerò e mi riconoscerà come vero padrone sbloccherà tutto il suo potere, diventando un artefatto. Per ora si sono rivelati solo i poteri elencati qui (dal terzo pezzo: 8 cariche, Orrido avvizzimento, Eterna notte).";if(!/Septh/.test(o.staff.lore||''))o.staff.lore=((o.staff.lore||'')?(o.staff.lore+'\n\n'):'')+L;const p3=(o.staff.pieces||[])[2];(o.items||[]).forEach(i=>{if(/^Bastone dell'Eterna Notte/.test(i.name)&&/6 cariche/.test(i.notes||''))i.notes=i.notes.replace('6 cariche','8 cariche').replace('Cerchio di morte (6).','Cerchio di morte (6), Orrido avvizzimento (8), Eterna notte (8).')});if(p3&&/da annotare/.test(p3.notes||''))p3.notes='Trovato il 13/12/2026: porta le cariche a 8 e rivela Orrido avvizzimento ed Eterna notte.'}
+}},
+{to:14,run(o){if(!o.dj)o.dj={patto:[{t:"Il patto",txt:"Patrono: Haborym, Arcidiavolo."}],luoghi:[],png:[{n:"Septh",rel:"nemico",where:"",txt:"Il Bastone dell'Eterna Notte apparteneva a Septh."}],sess:[],fili:[]};}},
+{to:15,run(o){if(!o.dj)o.dj={patto:[],luoghi:[],png:[],sess:[],fili:[]};djSeed(o.dj);}},
+{to:16,run(o){F.DJ_SEED.luoghi.forEach(q=>{const x=(o.dj.luoghi||[]).find(y=>y.n===q.n);if(x&&!x.ic)x.ic=q.ic});}},
+{to:17,run(o){assignIds(o)}}
+];
+
+/* L'esportazione JSON aggiunge una busta meta {appVersion, exportedAt}: non fa parte dello stato, migrate() la scarta. */
+/* ---------- id stabili (v17) ---------- */
+const slug=s=>String(s==null?'':s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+const newId=()=>'x'+Math.random().toString(36).slice(2,9);
+// id deterministico dal nome (uguale su ogni dispositivo) per le voci che hanno un nome; casuale per le righe vuote.
+// Una volta assegnato l'id non cambia piu': rinominare la voce non lo tocca.
+function assignIds(o){
+  const sets={};
+  const take=(pre,base)=>{const s=sets[pre]||(sets[pre]=new Set());let id=base?pre+'.'+base:newId(),n=2;while(s.has(id))id=pre+'.'+base+'-'+(n++);s.add(id);return id};
+  const seed=(pre,arr)=>(arr||[]).forEach(e=>{if(e&&e.id)(sets[pre]||(sets[pre]=new Set())).add(e.id)});
+  const run=(pre,arr,key)=>{seed(pre,arr);(arr||[]).forEach(e=>{if(e&&typeof e==='object'&&!e.id){const b=key(e);e.id=take(pre,b)}})};
+  run('sp',o.spells,e=>e.name?slug(e.cls)+'.'+slug(e.name):'');
+  run('rs',o.resources,e=>slug(e.name));
+  run('at',o.attacks,e=>slug(e.name));
+  run('su',o.summons,e=>slug(e.name));
+  run('rg',o.ring&&o.ring.spells,e=>slug(e.name));
+  run('sf',o.staff&&o.staff.spells,e=>slug(e.name));
+  (o.items||[]).forEach(i=>{if(i&&!i.id)i.id='i'+Math.random().toString(36).slice(2,9)});
+  return o}
+
+function migrate(o,opts){delete o.meta;const to=(opts&&opts.to)||CURRENT;o.spells=o.spells||[];o.resources=o.resources||[];const v0=o.v||1;
+  for(const st of STEPS){if(v0<st.to&&st.to<=to){st.run(o);o.v=st.to}}return o}
+
+window.SCHEMA={CURRENT,migrate,assignIds,newId,slug,steps:STEPS.map(s=>s.to)};
+})();
+</script>
 <script>/* ===== DATI DI REGOLA (D&D 5e 2014, riassunti propri; tabelle numeriche dal SRD 5.1) ===== */
 const SORC_SLOTS=[null,
 [2,0,0,0,0,0,0,0,0],[3,0,0,0,0,0,0,0,0],[4,2,0,0,0,0,0,0,0],[4,3,0,0,0,0,0,0,0],[4,3,2,0,0,0,0,0,0],
@@ -641,6 +744,13 @@ const CANT_S=[0,4,4,4,5,5,5,5,5,5,6,6,6,6,6,6,6,6,6,6,6];
 const INV=[0,0,2,2,2,3,3,4,4,5,5,5,6,6,6,7,7,7,8,8,8];
 const ASI=[4,8,12,16,19];
 const ORD=["","1°","2°","3°","4°","5°","6°","7°","8°","9°"];
+
+const SKILLS=[["atl","Atletica","str"],["acr","Acrobazia","dex"],["fur","Furtività","dex"],["rdm","Rapidità di mano","dex"],["arc","Arcano","int"],["ind","Indagare","int"],["nat","Natura","int"],["rel","Religione","int"],["sto","Storia","int"],["add","Addestrare animali","wis"],["itu","Intuizione","wis"],["med","Medicina","wis"],["per","Percezione","wis"],["sop","Sopravvivenza","wis"],["ing","Inganno","cha"],["inti","Intimidire","cha"],["intr","Intrattenere","cha"],["pers","Persuasione","cha"]];
+const ABIL=[["str","Forza"],["dex","Destrezza"],["con","Costituzione"],["int","Intelligenza"],["wis","Saggezza"],["cha","Carisma"]];
+const SCEN_LABEL={A:"A · Cresce il Warlock (piano attuale)",B:"B · Cresce lo Stregone",C:"C · Bilanciato: il meglio dei due"};
+const RES_TYPES=[["priv","Privilegio"],["razza","Razza/talento"],["ogg","Oggetto"],["poz","Pozione"],["perg","Pergamena"],["mun","Munizioni"],["alt","Altro"]];
+const TREASURE_TYPES=["Gemma","Gioiello","Opera d'arte","Oggetto di valore","Altro"];
+const BG_LIST=[["solid", "Tinta unita (classico)"], ["netherdeep", "Netherdeep: abisso con cristalli"], ["xhorhas", "Xhorhas: foresta e falò"], ["sigillo", "Sigillo di Haborym"], ["drow", "Sottosuolo drow"], ["mappa", "Mappa di Wildemount"]];
 
 /* Privilegi: [nome, descrizione riassunta]. Chiave = livello di classe. */
 const FEAT_W={
@@ -664,40 +774,7 @@ const FEAT_W={
 18:[["Ottava supplica",""]],
 19:[["Aumento punteggi / Talento","Come al 4° livello."]],
 20:[["Maestro occulto","Supplicando il patrono per 1 minuto recuperi tutti gli slot del Patto spesi. Una volta per riposo lungo."]]};
-const FEAT_S={
-1:[["Incantesimi","Incanti con Carisma. Conosci un numero fisso di incantesimi, e usi slot da stregone (tabella a parte) che si recuperano con riposo lungo."],["Origine stregonesca: Diabolista (homebrew)","Difese infernali: senza armatura CA = 10 + mod. DES + mod. CAR; vantaggio ai tiri salvezza contro la morte (dal tuo foglio)."]],
-2:[["Fonte di magia","Hai punti stregoneria pari al tuo livello da stregone (riposo lungo). Incantesimi flessibili: converti slot in punti e viceversa."]],
-3:[["Metamagia","Scegli 2 opzioni di metamagia da spendere coi punti stregoneria."]],
-4:[["Aumento punteggi / Talento","+2 a un punteggio (o +1/+1) oppure un talento."],["Quinto trucchetto",""]],
-5:[["Slot di 3° livello","Accesso agli incantesimi di 3° livello come stregone."]],
-6:[["Origine: Brace e tormento (homebrew)","Azione bonus: infliggi a te stesso 1d4 necrotici per ottenere 1 punto stregoneria; una volta per bonus di competenza (dal tuo foglio)."]],
-7:[["Slot di 4° livello",""]],
-8:[["Aumento punteggi / Talento","Come al 4° livello."]],
-9:[["Slot di 5° livello",""]],
-10:[["Metamagia aggiuntiva","Una terza opzione di metamagia."],["Sesto trucchetto",""]],
-11:[["Slot di 6° livello",""]],
-12:[["Aumento punteggi / Talento","Come al 4° livello."]],
-13:[["Slot di 7° livello",""]],
-14:[["Origine: Preparazione a Dite (homebrew)","Azione bonus: 1 punto stregoneria per immunità al fuoco per 1 ora; quando vieni colpito puoi usare la reazione per bersagliare l'aggressore (dal tuo foglio)."]],
-15:[["Slot di 8° livello",""]],
-16:[["Aumento punteggi / Talento","Come al 4° livello."]],
-17:[["Metamagia aggiuntiva","Una quarta opzione di metamagia."],["Slot di 9° livello",""]],
-18:[["Origine: privilegio al 18° (da definire)","Nel foglio non è descritto: compilalo tu in modalità modifica."]],
-19:[["Aumento punteggi / Talento","Come al 4° livello."]],
-20:[["Restaurazione stregonesca","A ogni riposo breve recuperi 4 punti stregoneria."]]};
-
 /* Suppliche SRD: [nome, requisiti, sintesi] */
-const RACE_FEATS=[
-["Scurovisione superiore (36 m)","Entro 36 m vedi nella penombra come se fosse luce intensa e nel buio come se fosse penombra, ma in sola scala di grigi."],
-["Antenati fatati","Hai vantaggio ai tiri salvezza contro l'essere affascinato e la magia non può addormentarti."],
-["Trance","Non dormi: meditando 4 ore ottieni lo stesso beneficio di 8 ore di sonno."],
-["Sensi acuti","Sei competente nella prova di Percezione."],
-["Sensibilità alla luce solare","Hai svantaggio ai tiri per colpire e alle prove di Percezione basate sulla vista quando tu o il bersaglio (o ciò che vuoi percepire) siete alla luce solare diretta."],
-["Magia drow","Conosci il trucchetto Luci danzanti. Dal 3° livello puoi lanciare Fuoco fatuo una volta per riposo lungo, dal 5° Oscurità una volta per riposo lungo, senza slot. Caratteristica da incantatore: Carisma."],
-["Addestramento con le armi drow","Competenza in rapiere, spade corte e balestre a mano (da verificare sul manuale)."]];
-const TALENTS=[
-["Adepto di metamagia (Tasha)","Impari 2 opzioni di Metamagia a tua scelta e ottieni 2 punti stregoneria extra, che si recuperano con il riposo lungo e si spendono solo per la Metamagia. Quando sali di livello puoi sostituire una delle opzioni scelte con questo talento."],
-["Contaminazione fatata (Tasha)","+1 a Intelligenza, Saggezza o Carisma. Impari Passo velato e un incantesimo di 1° livello di divinazione o ammaliamento a tua scelta (per Alastor: Sortilegio). Ciascuno può essere lanciato una volta per riposo lungo senza slot, oppure con uno slot normale."]];
 const INVOCS=[
 ["Deflagrazione agonizzante (Agonizing Blast)","trucchetto Deflagrazione occulta","Aggiungi il mod. di Carisma al danno di ogni raggio."],
 ["Armatura d'ombra (Armor of Shadows)","—","Armatura magica su te stesso a volontà."],
@@ -730,6 +807,29 @@ const INVOCS=[
 ["Maestro delle mille forme (Master of Myriad Forms)","Warlock 15","Alterare se stesso a volontà."],
 ["Visioni di regni lontani (Visions of Distant Realms)","Warlock 15","Occhio arcano a volontà."],
 ["Vista della strega (Witch Sight)","Warlock 15","Vedi la vera forma di mutaforma e illusi entro 9 m."]];
+const FIEND_SPELLS=[["1°","Mani brucianti, Comando"],["2°","Cecità/Sordità, Raggio rovente"],["3°","Palla di fuoco, Nube maleodorante"],["4°","Scudo di fuoco, Muro di fuoco"],["5°","Colpo infuocato, Santificare"]];
+const FEAT_S={
+1:[["Incantesimi","Incanti con Carisma. Conosci un numero fisso di incantesimi, e usi slot da stregone (tabella a parte) che si recuperano con riposo lungo."],["Origine stregonesca: Diabolista (homebrew)","Difese infernali: senza armatura CA = 10 + mod. DES + mod. CAR; vantaggio ai tiri salvezza contro la morte (dal tuo foglio)."]],
+2:[["Fonte di magia","Hai punti stregoneria pari al tuo livello da stregone (riposo lungo). Incantesimi flessibili: converti slot in punti e viceversa."]],
+3:[["Metamagia","Scegli 2 opzioni di metamagia da spendere coi punti stregoneria."]],
+4:[["Aumento punteggi / Talento","+2 a un punteggio (o +1/+1) oppure un talento."],["Quinto trucchetto",""]],
+5:[["Slot di 3° livello","Accesso agli incantesimi di 3° livello come stregone."]],
+6:[["Origine: Brace e tormento (homebrew)","Azione bonus: infliggi a te stesso 1d4 necrotici per ottenere 1 punto stregoneria; una volta per bonus di competenza (dal tuo foglio)."]],
+7:[["Slot di 4° livello",""]],
+8:[["Aumento punteggi / Talento","Come al 4° livello."]],
+9:[["Slot di 5° livello",""]],
+10:[["Metamagia aggiuntiva","Una terza opzione di metamagia."],["Sesto trucchetto",""]],
+11:[["Slot di 6° livello",""]],
+12:[["Aumento punteggi / Talento","Come al 4° livello."]],
+13:[["Slot di 7° livello",""]],
+14:[["Origine: Preparazione a Dite (homebrew)","Azione bonus: 1 punto stregoneria per immunità al fuoco per 1 ora; quando vieni colpito puoi usare la reazione per bersagliare l'aggressore (dal tuo foglio)."]],
+15:[["Slot di 8° livello",""]],
+16:[["Aumento punteggi / Talento","Come al 4° livello."]],
+17:[["Metamagia aggiuntiva","Una quarta opzione di metamagia."],["Slot di 9° livello",""]],
+18:[["Origine: privilegio al 18° (da definire)","Nel foglio non è descritto: compilalo tu in modalità modifica."]],
+19:[["Aumento punteggi / Talento","Come al 4° livello."]],
+20:[["Restaurazione stregonesca","A ogni riposo breve recuperi 4 punti stregoneria."]]};
+
 const META=[
 ["Incantesimo celato (Subtle)",1,"Lanci senza componenti somatiche né verbali."],
 ["Incantesimo distante (Distant)",1,"Raddoppia la gittata; un incantesimo a contatto arriva a 9 m."],
@@ -739,8 +839,17 @@ const META=[
 ["Incantesimo potenziato (Empowered)",1,"Ritiri fino a CAR dadi di danno (usi i nuovi risultati)."],
 ["Incantesimo esteso (Extended)",1,"Durata raddoppiata (massimo 24 ore)."],
 ["Incantesimo gemellato (Twinned)","liv. inc. (min 1)","Un incantesimo a bersaglio singolo colpisce anche un secondo bersaglio."]];
-const FIEND_SPELLS=[["1°","Mani brucianti, Comando"],["2°","Cecità/Sordità, Raggio rovente"],["3°","Palla di fuoco, Nube maleodorante"],["4°","Scudo di fuoco, Muro di fuoco"],["5°","Colpo infuocato, Santificare"]];
-
+const RACE_FEATS=[
+["Scurovisione superiore (36 m)","Entro 36 m vedi nella penombra come se fosse luce intensa e nel buio come se fosse penombra, ma in sola scala di grigi."],
+["Antenati fatati","Hai vantaggio ai tiri salvezza contro l'essere affascinato e la magia non può addormentarti."],
+["Trance","Non dormi: meditando 4 ore ottieni lo stesso beneficio di 8 ore di sonno."],
+["Sensi acuti","Sei competente nella prova di Percezione."],
+["Sensibilità alla luce solare","Hai svantaggio ai tiri per colpire e alle prove di Percezione basate sulla vista quando tu o il bersaglio (o ciò che vuoi percepire) siete alla luce solare diretta."],
+["Magia drow","Conosci il trucchetto Luci danzanti. Dal 3° livello puoi lanciare Fuoco fatuo una volta per riposo lungo, dal 5° Oscurità una volta per riposo lungo, senza slot. Caratteristica da incantatore: Carisma."],
+["Addestramento con le armi drow","Competenza in rapiere, spade corte e balestre a mano (da verificare sul manuale)."]];
+const TALENTS=[
+["Adepto di metamagia (Tasha)","Impari 2 opzioni di Metamagia a tua scelta e ottieni 2 punti stregoneria extra, che si recuperano con il riposo lungo e si spendono solo per la Metamagia. Quando sali di livello puoi sostituire una delle opzioni scelte con questo talento."],
+["Contaminazione fatata (Tasha)","+1 a Intelligenza, Saggezza o Carisma. Impari Passo velato e un incantesimo di 1° livello di divinazione o ammaliamento a tua scelta (per Alastor: Sortilegio). Ciascuno può essere lanciato una volta per riposo lungo senza slot, oppure con uno slot normale."]];
 /* Incantesimi SRD per lista: [italiano, inglese] */
 const SP={W:{
 0:[["Tocco gelido","Chill Touch"],["Deflagrazione occulta","Eldritch Blast"],["Mano magica","Mage Hand"],["Illusione minore","Minor Illusion"],["Spruzzo velenoso","Poison Spray"],["Prestidigitazione","Prestidigitation"],["Colpo accurato","True Strike"]],
@@ -765,53 +874,6 @@ S:{
 8:[["Dominare mostri","Dominate Monster"],["Terremoto","Earthquake"],["Nube incendiaria","Incendiary Cloud"],["Parola del potere: stordire","Power Word Stun"],["Esplosione solare","Sunburst"]],
 9:[["Portale","Gate"],["Sciame di meteore","Meteor Swarm"],["Parola del potere: uccidere","Power Word Kill"],["Fermare il tempo","Time Stop"],["Desiderio","Wish"]]}};
 
-const SKILLS=[["atl","Atletica","str"],["acr","Acrobazia","dex"],["fur","Furtività","dex"],["rdm","Rapidità di mano","dex"],["arc","Arcano","int"],["ind","Indagare","int"],["nat","Natura","int"],["rel","Religione","int"],["sto","Storia","int"],["add","Addestrare animali","wis"],["itu","Intuizione","wis"],["med","Medicina","wis"],["per","Percezione","wis"],["sop","Sopravvivenza","wis"],["ing","Inganno","cha"],["inti","Intimidire","cha"],["intr","Intrattenere","cha"],["pers","Persuasione","cha"]];
-const ABIL=[["str","Forza"],["dex","Destrezza"],["con","Costituzione"],["int","Intelligenza"],["wis","Saggezza"],["cha","Carisma"]];
-
-const OLD_SPELL_KEYS=["Deflagrazione occulta|Warlock","Mano magica|Warlock","Scudo|Stregone","Armatura di Agathys|Warlock","Corona di follia|Warlock","Oscurità|Warlock","Luci danzanti|Razza","Fuoco fatuo|Razza","Oscurità|Razza","Passo velato|Talento","(da scegliere) 1° livello, divinazione o ammaliamento|Talento"];
-const EXTRA_SPELLS=[
-{name:"Deflagrazione occulta",level:0,cls:"Warlock",notes:""},
-{name:"Interdizione alle lame",level:0,cls:"Warlock",notes:""},
-{name:"Scheggia della mente",level:0,cls:"Warlock",notes:"Tasha"},
-{name:"Tocco gelido",level:0,cls:"Tomo",notes:"Libro delle Ombre"},
-{name:"Illusione minore",level:0,cls:"Tomo",notes:"Libro delle Ombre"},
-{name:"Mano magica",level:0,cls:"Tomo",notes:"Libro delle Ombre"},
-{name:"Creare falò",level:0,cls:"Stregone",notes:"Xanathar"},
-{name:"Colpo accurato",level:0,cls:"Stregone",notes:""},
-{name:"Messaggio",level:0,cls:"Stregone",notes:""},
-{name:"Prestidigitazione",level:0,cls:"Stregone",notes:""},
-{name:"Dardo di fuoco",level:0,cls:"Stregone",notes:"Anche lista Immondo"},
-{name:"Luci danzanti",level:0,cls:"Razza",notes:"Magia drow, a volontà (CAR)"},
-{name:"Intimorire infernale",level:1,cls:"Warlock",notes:"Reazione"},
-{name:"Braccia di Hadar",level:1,cls:"Warlock",notes:""},
-{name:"Assorbire elementi",level:1,cls:"Stregone",notes:"Xanathar"},
-{name:"Scudo",level:1,cls:"Stregone",notes:"Reazione"},
-{name:"Sonno",level:1,cls:"Stregone",notes:""},
-{name:"Luminescenza",level:1,cls:"Razza",notes:"Magia drow, 1/riposo lungo (CAR)"},
-{name:"Sortilegio",level:1,cls:"Talento",notes:"Contaminazione fatata (Tasha): 1/riposo lungo gratis o con uno slot"},
-{name:"Trova famiglio",level:1,cls:"Tomo",notes:"Rituale (Libro degli Antichi Segreti)"},
-{name:"Comprensione dei linguaggi",level:1,cls:"Tomo",notes:"Rituale (Libro)"},
-{name:"Individuazione del magico",level:1,cls:"Tomo",notes:"Rituale (Libro)"},
-{name:"Allarme",level:1,cls:"Tomo",notes:"Rituale (Libro)"},
-{name:"Disco fluttuante di Tenser",level:1,cls:"Tomo",notes:"Rituale (Libro)"},
-{name:"Identificare",level:1,cls:"Tomo",notes:"Rituale (Libro)"},
-{name:"Raggio rovente",level:2,cls:"Warlock",notes:"Lista ampliata Immondo"},
-{name:"Immagine speculare",level:2,cls:"Warlock",notes:"Anche nell'Anello accumula incantesimi"},
-{name:"Suggestione",level:2,cls:"Warlock",notes:""},
-{name:"Movimenti del ragno",level:2,cls:"Stregone",notes:""},
-{name:"Invisibilità",level:2,cls:"Stregone",notes:""},
-{name:"Oscurità",level:2,cls:"Razza",notes:"Magia drow, 1/riposo lungo (CAR)"},
-{name:"Passo velato",level:2,cls:"Talento",notes:"Contaminazione fatata (Tasha): 1/riposo lungo gratis o con uno slot"},
-{name:"Silenzio",level:2,cls:"Tomo",notes:"Rituale (Libro)"},
-{name:"Palla di fuoco",level:3,cls:"Warlock",notes:"Lista ampliata Immondo; anche nell'Anello"},
-{name:"Forma gassosa",level:3,cls:"Stregone",notes:""},
-{name:"Capanna di Leomund",level:3,cls:"Tomo",notes:"Rituale (Libro)"},
-{name:"Fondersi con la pietra",level:3,cls:"Tomo",notes:"Rituale (Libro)"}];
-const EXTRA_RES=[
-{name:"Magia drow: Luminescenza",type:"razza",max:1,used:0,reset:"long"},
-{name:"Contaminazione fatata: Passo velato",type:"razza",max:1,used:0,reset:"long"},
-{name:"Contaminazione fatata: Sortilegio",type:"razza",max:1,used:0,reset:"long"}];
-const SCEN_LABEL={A:"A · Cresce il Warlock (piano attuale)",B:"B · Cresce lo Stregone",C:"C · Bilanciato: il meglio dei due"};
 const SPELLINFO={
 "deflagrazione occulta":["Invoc.","1 azione · 36 m · istantaneo","Attacco a distanza con incantesimo: 1d10 forza per raggio. Raggi: 1, poi 2 (livello totale 5), 3 (11), 4 (17), anche contro bersagli diversi. Con Deflagrazione agonizzante ogni raggio aggiunge il mod. Carisma. Al tuo livello: 3 raggi da 1d10+5."],
 "interdizione alle lame":["Abiur.","1 azione · incantatore · 1 round","Fino alla fine del tuo prossimo turno hai resistenza ai danni contundenti, perforanti e taglienti delle armi."],
@@ -860,8 +922,511 @@ const SPELLINFO={
 "fondersi con la pietra":["Trasm.","1 azione (rituale) · contatto · 8 ore","Entri in un blocco di pietra abbastanza grande: vedi e senti all'esterno ma sei protetto."],
 "controincantesimo":["Abiur.","1 reazione (vedi una creatura entro 18 m lanciare un incantesimo) · 18 m · istantaneo","Incantesimo di 3° o inferiore: fallisce. Di livello superiore: prova di Carisma con CD 10 + livello. Uno slot più alto alza il livello bloccato in automatico."]
 };
-const SCHOOL_ORDER=0;
-const RES_TYPES=[["priv","Privilegio"],["razza","Razza/talento"],["ogg","Oggetto"],["poz","Pozione"],["perg","Pergamena"],["mun","Munizioni"],["alt","Altro"]];
+/* Fonti delle regole. Ogni voce di regola DEVE avere un tag (lo verifica tests/fonti.mjs).
+   Formato valore: "tipo:rif" con tipo = srd | official | official-expansion | homebrew;
+   rif = versione per srd (5.1) o manuale per official (PHB, Tasha, Xanathar).
+   Un "?" finale = da verificare sul testo. Chiavi: nome italiano esatto (incantesimi: minuscolo). */
+const SRC_LABEL={srd:"SRD",official:"Ufficiale WotC","official-expansion":"Espansione",homebrew:"Homebrew"};
+const FONTI={
+spell:{
+ "allarme":"srd:5.1",
+ "alterare se stesso":"srd:5.1",
+ "animare morti":"srd:5.1",
+ "animare oggetti":"srd:5.1",
+ "armatura magica":"srd:5.1",
+ "aspetto illusorio":"srd:5.1",
+ "assorbire elementi":"official:Xanathar",
+ "blocca mostri":"srd:5.1",
+ "blocca persone":"srd:5.1",
+ "braccia di hadar":"official:PHB",
+ "caduta morbida":"srd:5.1",
+ "camminare sull'acqua":"srd:5.1",
+ "camuffare se stesso":"srd:5.1",
+ "capanna di leomund":"srd:5.1",
+ "carne in pietra":"srd:5.1",
+ "catena di fulmini":"srd:5.1",
+ "cecità/sordità":"srd:5.1",
+ "cerchio di morte":"srd:5.1",
+ "cerchio di teletrasporto":"srd:5.1",
+ "cerchio magico":"srd:5.1",
+ "charme su persone":"srd:5.1",
+ "chiaroveggenza":"srd:5.1",
+ "colpo accurato":"srd:5.1",
+ "comprensione dei linguaggi":"srd:5.1",
+ "confusione":"srd:5.1",
+ "cono di freddo":"srd:5.1",
+ "contattare altro piano":"srd:5.1",
+ "controincantesimo":"srd:5.1",
+ "creare falò":"official:Xanathar",
+ "creare non morti":"srd:5.1",
+ "creazione":"srd:5.1",
+ "dardo di fuoco":"srd:5.1",
+ "dardo incantato":"srd:5.1",
+ "dardo stregato":"srd:5.1",
+ "deflagrazione occulta":"srd:5.1",
+ "desiderio":"srd:5.1",
+ "disco fluttuante di tenser":"srd:5.1",
+ "disintegrazione":"srd:5.1",
+ "dissolvi magie":"srd:5.1",
+ "dito della morte":"srd:5.1",
+ "dominare bestie":"srd:5.1",
+ "dominare mostri":"srd:5.1",
+ "dominare persone":"srd:5.1",
+ "esilio":"srd:5.1",
+ "esplosione solare":"srd:5.1",
+ "eterealità":"srd:5.1",
+ "eterna notte":"homebrew",
+ "evoca elementale della sabbia":"homebrew",
+ "evocare folletto":"srd:5.1",
+ "falsa vita":"srd:5.1",
+ "fermare il tempo":"srd:5.1",
+ "folata di vento":"srd:5.1",
+ "fondersi con la pietra":"srd:5.1",
+ "forma gassosa":"srd:5.1",
+ "frantumare":"srd:5.1",
+ "fulmine":"srd:5.1",
+ "gabbia di forza":"srd:5.1",
+ "globo di invulnerabilità":"srd:5.1",
+ "gravità inversa":"srd:5.1",
+ "identificare":"srd:5.1",
+ "illusione minore":"srd:5.1",
+ "immagine maggiore":"srd:5.1",
+ "immagine silenziosa":"srd:5.1",
+ "immagine speculare":"srd:5.1",
+ "imprigionamento":"srd:5.1",
+ "inaridire":"srd:5.1",
+ "indebolimento mentale":"srd:5.1",
+ "individuazione dei pensieri":"srd:5.1",
+ "individuazione del magico":"srd:5.1",
+ "infliggi ferite":"srd:5.1",
+ "ingrandire/ridurre":"srd:5.1",
+ "interdizione alle lame":"official:PHB?",
+ "intermittenza":"srd:5.1",
+ "intimorire infernale":"srd:5.1",
+ "invisibilità":"srd:5.1",
+ "invisibilità superiore":"srd:5.1",
+ "lentezza":"srd:5.1",
+ "levitazione":"srd:5.1",
+ "lingue":"srd:5.1",
+ "loquacità":"srd:5.1",
+ "luce":"srd:5.1",
+ "luce diurna":"srd:5.1",
+ "luci danzanti":"srd:5.1",
+ "luminescenza":"srd:5.1",
+ "mani brucianti":"srd:5.1",
+ "mano magica":"srd:5.1",
+ "messaggio":"srd:5.1",
+ "metamorfosi":"srd:5.1",
+ "morso dell'occhio":"srd:5.1",
+ "movimenti del ragno":"srd:5.1",
+ "muro di fuoco":"srd:5.1",
+ "muro di pietra":"srd:5.1",
+ "muro di sabbia":"official:Xanathar",
+ "nube di nebbia":"srd:5.1",
+ "nube incendiaria":"srd:5.1",
+ "nube maleodorante":"srd:5.1",
+ "nube mortale":"srd:5.1",
+ "offuscare":"srd:5.1",
+ "onda tonante":"srd:5.1",
+ "orrido avvizzimento":"srd:5.1",
+ "oscurità":"srd:5.1",
+ "palla di fuoco":"srd:5.1",
+ "palla di fuoco ritardata":"srd:5.1",
+ "parola del potere: stordire":"srd:5.1",
+ "parola del potere: uccidere":"srd:5.1",
+ "passo velato":"srd:5.1",
+ "paura":"srd:5.1",
+ "pelle di pietra":"srd:5.1",
+ "piaga di insetti":"srd:5.1",
+ "porta dimensionale":"srd:5.1",
+ "portale":"srd:5.1",
+ "portale arcano":"srd:5.1",
+ "potenziare caratteristica":"srd:5.1",
+ "presagio":"srd:5.1",
+ "prestidigitazione":"srd:5.1",
+ "proiezione astrale":"srd:5.1",
+ "protezione dal bene e dal male":"srd:5.1",
+ "protezione dall'energia":"srd:5.1",
+ "raggio di gelo":"srd:5.1",
+ "raggio di indebolimento":"srd:5.1",
+ "raggio di malattia":"srd:5.1",
+ "raggio di sole":"srd:5.1",
+ "raggio rovente":"srd:5.1",
+ "ragnatela":"srd:5.1",
+ "respirare sott'acqua":"srd:5.1",
+ "rimuovi maledizione":"srd:5.1",
+ "riparare":"srd:5.1",
+ "ritirata veloce":"srd:5.1",
+ "saltare":"srd:5.1",
+ "scassinare":"srd:5.1",
+ "scheggia della mente":"official:Tasha",
+ "sciame di meteore":"srd:5.1",
+ "scrittura illusoria":"srd:5.1",
+ "scrutare":"srd:5.1",
+ "scudo":"srd:5.1",
+ "scurovisione":"srd:5.1",
+ "semipiano":"srd:5.1",
+ "servitore inosservato":"srd:5.1",
+ "silenzio":"srd:5.1",
+ "sogno":"srd:5.1",
+ "sonno":"srd:5.1",
+ "sortilegio":"official:PHB",
+ "spostamento planare":"srd:5.1",
+ "spostare terreno":"srd:5.1",
+ "spruzzo acido":"srd:5.1",
+ "spruzzo colorato":"srd:5.1",
+ "spruzzo prismatico":"srd:5.1",
+ "spruzzo velenoso":"srd:5.1",
+ "stretta folgorante":"srd:5.1",
+ "suggestione":"srd:5.1",
+ "suggestione di massa":"srd:5.1",
+ "telecinesi":"srd:5.1",
+ "teletrasporto":"srd:5.1",
+ "tempesta di fuoco":"srd:5.1",
+ "tempesta di ghiaccio":"srd:5.1",
+ "tempesta di nevischio":"srd:5.1",
+ "terremoto":"srd:5.1",
+ "terreno illusorio":"srd:5.1",
+ "tocco gelido":"srd:5.1",
+ "tocco vampirico":"srd:5.1",
+ "trama ipnotica":"srd:5.1",
+ "trova famiglio":"srd:5.1",
+ "vedere invisibile":"srd:5.1",
+ "velocità":"srd:5.1",
+ "vera metamorfosi":"srd:5.1",
+ "visione del vero":"srd:5.1",
+ "volare":"srd:5.1"
+},
+featW:{
+ "Patrono ultraterreno":"srd:5.1",
+ "Magia del Patto":"srd:5.1",
+ "Benedizione dell'Oscuro (Immondo)":"srd:5.1",
+ "Suppliche occulte":"srd:5.1",
+ "Dono del Patto":"srd:5.1",
+ "Aumento punteggi / Talento":"srd:5.1",
+ "Terza supplica":"srd:5.1",
+ "Fortuna dell'Oscuro (Immondo)":"srd:5.1",
+ "Slot del Patto di 4° livello":"srd:5.1",
+ "Slot del Patto di 5° livello":"srd:5.1",
+ "Resilienza immonda (Immondo)":"srd:5.1",
+ "Quarto trucchetto":"srd:5.1",
+ "Arcanum mistico (6°)":"srd:5.1",
+ "Sesta supplica":"srd:5.1",
+ "Arcanum mistico (7°)":"srd:5.1",
+ "Scagliare all'inferno (Immondo)":"srd:5.1",
+ "Arcanum mistico (8°)":"srd:5.1",
+ "Settima supplica":"srd:5.1",
+ "Arcanum mistico (9°)":"srd:5.1",
+ "Ottava supplica":"srd:5.1",
+ "Maestro occulto":"srd:5.1"
+},
+featS:{
+ "Incantesimi":"srd:5.1",
+ "Origine stregonesca: Diabolista (homebrew)":"homebrew",
+ "Fonte di magia":"srd:5.1",
+ "Metamagia":"srd:5.1",
+ "Aumento punteggi / Talento":"srd:5.1",
+ "Quinto trucchetto":"srd:5.1",
+ "Slot di 3° livello":"srd:5.1",
+ "Origine: Brace e tormento (homebrew)":"homebrew",
+ "Slot di 4° livello":"srd:5.1",
+ "Slot di 5° livello":"srd:5.1",
+ "Metamagia aggiuntiva":"srd:5.1",
+ "Sesto trucchetto":"srd:5.1",
+ "Slot di 6° livello":"srd:5.1",
+ "Slot di 7° livello":"srd:5.1",
+ "Origine: Preparazione a Dite (homebrew)":"homebrew",
+ "Slot di 8° livello":"srd:5.1",
+ "Slot di 9° livello":"srd:5.1",
+ "Origine: privilegio al 18° (da definire)":"homebrew",
+ "Restaurazione stregonesca":"srd:5.1"
+},
+race:{
+ "Scurovisione superiore (36 m)":"official:PHB",
+ "Antenati fatati":"srd:5.1",
+ "Trance":"srd:5.1",
+ "Sensi acuti":"srd:5.1",
+ "Sensibilità alla luce solare":"official:PHB",
+ "Magia drow":"official:PHB",
+ "Addestramento con le armi drow":"official:PHB"
+},
+talent:{
+ "Adepto di metamagia (Tasha)":"official:Tasha",
+ "Contaminazione fatata (Tasha)":"official:Tasha"
+},
+invoc:{
+ "Deflagrazione agonizzante (Agonizing Blast)":"srd:5.1",
+ "Armatura d'ombra (Armor of Shadows)":"srd:5.1",
+ "Parlare con le bestie (Beast Speech)":"srd:5.1",
+ "Influenza ammaliante (Beguiling Influence)":"srd:5.1",
+ "Libro degli Antichi Segreti (Book of Ancient Secrets)":"srd:5.1",
+ "Vista del diavolo (Devil's Sight)":"srd:5.1",
+ "Vista occulta (Eldritch Sight)":"srd:5.1",
+ "Lancia occulta (Eldritch Spear)":"srd:5.1",
+ "Occhi del custode delle rune (Eyes of the Rune Keeper)":"srd:5.1",
+ "Vigore immondo (Fiendish Vigor)":"srd:5.1",
+ "Sguardo di due menti (Gaze of Two Minds)":"srd:5.1",
+ "Maschera dei mille volti (Mask of Many Faces)":"srd:5.1",
+ "Visioni nebbiose (Misty Visions)":"srd:5.1",
+ "Respingere (Repelling Blast)":"srd:5.1",
+ "Ladro dei cinque fati (Thief of Five Fates)":"srd:5.1",
+ "Mente fangosa (Mire the Mind)":"srd:5.1",
+ "Uno con le ombre (One with Shadows)":"srd:5.1",
+ "Segno di malaugurio (Sign of Ill Omen)":"srd:5.1",
+ "Lama assetata (Thirsting Blade)":"srd:5.1",
+ "Sussurri ammalianti (Bewitching Whispers)":"srd:5.1",
+ "Parola terribile (Dreadful Word)":"srd:5.1",
+ "Scultore di carne (Sculptor of Flesh)":"srd:5.1",
+ "Passo ascendente (Ascendant Step)":"srd:5.1",
+ "Servitori del caos (Minions of Chaos)":"srd:5.1",
+ "Balzo ultraterreno (Otherworldly Leap)":"srd:5.1",
+ "Sussurri della tomba (Whispers of the Grave)":"srd:5.1",
+ "Succhiavita (Lifedrinker)":"srd:5.1",
+ "Catene di Carceri (Chains of Carceri)":"srd:5.1",
+ "Maestro delle mille forme (Master of Myriad Forms)":"srd:5.1",
+ "Visioni di regni lontani (Visions of Distant Realms)":"srd:5.1",
+ "Vista della strega (Witch Sight)":"srd:5.1"
+},
+meta:{
+ "Incantesimo celato (Subtle)":"srd:5.1",
+ "Incantesimo distante (Distant)":"srd:5.1",
+ "Incantesimo rapido (Quickened)":"srd:5.1",
+ "Incantesimo intensificato (Heightened)":"srd:5.1",
+ "Incantesimo cauto (Careful)":"srd:5.1",
+ "Incantesimo potenziato (Empowered)":"srd:5.1",
+ "Incantesimo esteso (Extended)":"srd:5.1",
+ "Incantesimo gemellato (Twinned)":"srd:5.1"
+}};
+/* Nomi inglesi degli incantesimi (chiave = nome italiano minuscolo) */
+const SPELL_EN={
+ "allarme":"Alarm",
+ "alterare se stesso":"Alter Self",
+ "animare morti":"Animate Dead",
+ "animare oggetti":"Animate Objects",
+ "armatura magica":"Mage Armor",
+ "aspetto illusorio":"Seeming",
+ "assorbire elementi":"Absorb Elements",
+ "blocca mostri":"Hold Monster",
+ "blocca persone":"Hold Person",
+ "braccia di hadar":"Arms of Hadar",
+ "caduta morbida":"Feather Fall",
+ "camminare sull'acqua":"Water Walk",
+ "camuffare se stesso":"Disguise Self",
+ "capanna di leomund":"Leomund's Tiny Hut",
+ "carne in pietra":"Flesh to Stone",
+ "catena di fulmini":"Chain Lightning",
+ "cecità/sordità":"Blindness/Deafness",
+ "cerchio di morte":"Circle of Death",
+ "cerchio di teletrasporto":"Teleportation Circle",
+ "cerchio magico":"Magic Circle",
+ "charme su persone":"Charm Person",
+ "chiaroveggenza":"Clairvoyance",
+ "colpo accurato":"True Strike",
+ "comprensione dei linguaggi":"Comprehend Languages",
+ "confusione":"Confusion",
+ "cono di freddo":"Cone of Cold",
+ "contattare altro piano":"Contact Other Plane",
+ "controincantesimo":"Counterspell",
+ "creare falò":"Create Bonfire",
+ "creare non morti":"Create Undead",
+ "creazione":"Creation",
+ "dardo di fuoco":"Fire Bolt",
+ "dardo incantato":"Magic Missile",
+ "dardo stregato":"Witch Bolt",
+ "deflagrazione occulta":"Eldritch Blast",
+ "desiderio":"Wish",
+ "disco fluttuante di tenser":"Tenser's Floating Disk",
+ "disintegrazione":"Disintegrate",
+ "dissolvi magie":"Dispel Magic",
+ "dito della morte":"Finger of Death",
+ "dominare bestie":"Dominate Beast",
+ "dominare mostri":"Dominate Monster",
+ "dominare persone":"Dominate Person",
+ "esilio":"Banishment",
+ "esplosione solare":"Sunburst",
+ "eterealità":"Etherealness",
+ "eterna notte":"Eternal Night",
+ "evoca elementale della sabbia":"Summon Sand Elemental",
+ "evocare folletto":"Conjure Fey",
+ "falsa vita":"False Life",
+ "fermare il tempo":"Time Stop",
+ "folata di vento":"Gust of Wind",
+ "fondersi con la pietra":"Meld into Stone",
+ "forma gassosa":"Gaseous Form",
+ "frantumare":"Shatter",
+ "fulmine":"Lightning Bolt",
+ "gabbia di forza":"Forcecage",
+ "globo di invulnerabilità":"Globe of Invulnerability",
+ "gravità inversa":"Reverse Gravity",
+ "identificare":"Identify",
+ "illusione minore":"Minor Illusion",
+ "immagine maggiore":"Major Image",
+ "immagine silenziosa":"Silent Image",
+ "immagine speculare":"Mirror Image",
+ "imprigionamento":"Imprisonment",
+ "inaridire":"Blight",
+ "indebolimento mentale":"Feeblemind",
+ "individuazione dei pensieri":"Detect Thoughts",
+ "individuazione del magico":"Detect Magic",
+ "infliggi ferite":"Inflict Wounds",
+ "ingrandire/ridurre":"Enlarge/Reduce",
+ "interdizione alle lame":"Blade Ward",
+ "intermittenza":"Blink",
+ "intimorire infernale":"Hellish Rebuke",
+ "invisibilità":"Invisibility",
+ "invisibilità superiore":"Greater Invisibility",
+ "lentezza":"Slow",
+ "levitazione":"Levitate",
+ "lingue":"Tongues",
+ "loquacità":"Glibness",
+ "luce":"Light",
+ "luce diurna":"Daylight",
+ "luci danzanti":"Dancing Lights",
+ "luminescenza":"Faerie Fire",
+ "mani brucianti":"Burning Hands",
+ "mano magica":"Mage Hand",
+ "messaggio":"Message",
+ "metamorfosi":"Polymorph",
+ "morso dell'occhio":"Eyebite",
+ "movimenti del ragno":"Spider Climb",
+ "muro di fuoco":"Wall of Fire",
+ "muro di pietra":"Wall of Stone",
+ "muro di sabbia":"Wall of Sand",
+ "nube di nebbia":"Fog Cloud",
+ "nube incendiaria":"Incendiary Cloud",
+ "nube maleodorante":"Stinking Cloud",
+ "nube mortale":"Cloudkill",
+ "offuscare":"Blur",
+ "onda tonante":"Thunderwave",
+ "orrido avvizzimento":"Horrid Wilting",
+ "oscurità":"Darkness",
+ "palla di fuoco":"Fireball",
+ "palla di fuoco ritardata":"Delayed Blast Fireball",
+ "parola del potere: stordire":"Power Word Stun",
+ "parola del potere: uccidere":"Power Word Kill",
+ "passo velato":"Misty Step",
+ "paura":"Fear",
+ "pelle di pietra":"Stoneskin",
+ "piaga di insetti":"Insect Plague",
+ "porta dimensionale":"Dimension Door",
+ "portale":"Gate",
+ "portale arcano":"Arcane Gate",
+ "potenziare caratteristica":"Enhance Ability",
+ "presagio":"Foresight",
+ "prestidigitazione":"Prestidigitation",
+ "proiezione astrale":"Astral Projection",
+ "protezione dal bene e dal male":"Protection from Evil and Good",
+ "protezione dall'energia":"Protection from Energy",
+ "raggio di gelo":"Ray of Frost",
+ "raggio di indebolimento":"Ray of Enfeeblement",
+ "raggio di malattia":"Ray of Sickness",
+ "raggio di sole":"Sunbeam",
+ "raggio rovente":"Scorching Ray",
+ "ragnatela":"Web",
+ "respirare sott'acqua":"Water Breathing",
+ "rimuovi maledizione":"Remove Curse",
+ "riparare":"Mending",
+ "ritirata veloce":"Expeditious Retreat",
+ "saltare":"Jump",
+ "scassinare":"Knock",
+ "scheggia della mente":"Mind Sliver",
+ "sciame di meteore":"Meteor Swarm",
+ "scrittura illusoria":"Illusory Script",
+ "scrutare":"Scrying",
+ "scudo":"Shield",
+ "scurovisione":"Darkvision",
+ "semipiano":"Demiplane",
+ "servitore inosservato":"Unseen Servant",
+ "silenzio":"Silence",
+ "sogno":"Dream",
+ "sonno":"Sleep",
+ "sortilegio":"Hex",
+ "spostamento planare":"Plane Shift",
+ "spostare terreno":"Move Earth",
+ "spruzzo acido":"Acid Splash",
+ "spruzzo colorato":"Color Spray",
+ "spruzzo prismatico":"Prismatic Spray",
+ "spruzzo velenoso":"Poison Spray",
+ "stretta folgorante":"Shocking Grasp",
+ "suggestione":"Suggestion",
+ "suggestione di massa":"Mass Suggestion",
+ "telecinesi":"Telekinesis",
+ "teletrasporto":"Teleport",
+ "tempesta di fuoco":"Fire Storm",
+ "tempesta di ghiaccio":"Ice Storm",
+ "tempesta di nevischio":"Sleet Storm",
+ "terremoto":"Earthquake",
+ "terreno illusorio":"Hallucinatory Terrain",
+ "tocco gelido":"Chill Touch",
+ "tocco vampirico":"Vampiric Touch",
+ "trama ipnotica":"Hypnotic Pattern",
+ "trova famiglio":"Find Familiar",
+ "vedere invisibile":"See Invisibility",
+ "velocità":"Haste",
+ "vera metamorfosi":"True Polymorph",
+ "visione del vero":"True Seeing",
+ "volare":"Fly"
+};
+function fonte(cat,name){var m=(FONTI[cat]||{})[cat==='spell'?String(name).toLowerCase():name];if(!m)return null;var chk=/\?$/.test(m);m=m.replace(/\?$/,'');var i=m.indexOf(':');return{t:i<0?m:m.slice(0,i),ref:i<0?'':m.slice(i+1),chk:chk}}
+function fonteTxt(cat,name){var f=fonte(cat,name);if(!f)return'';return SRC_LABEL[f.t]+(f.ref?' '+f.ref:'')+(f.chk?' (da verificare)':'')}
+
+/* Titoli inglesi di privilegi, tratti e talenti (solo i titoli, per facilitare la ricerca). Chiave = nome italiano. */
+const TITLE_EN={
+"Patrono ultraterreno":"Otherworldly Patron","Magia del Patto":"Pact Magic","Benedizione dell'Oscuro (Immondo)":"Dark One's Blessing","Suppliche occulte":"Eldritch Invocations",
+"Dono del Patto":"Pact Boon","Aumento punteggi / Talento":"Ability Score Improvement / Feat","Terza supplica":"Third invocation","Slot del Patto di 4° livello":"4th-level Pact slots",
+"Fortuna dell'Oscuro (Immondo)":"Dark One's Own Luck","Slot del Patto di 5° livello":"5th-level Pact slots","Resilienza immonda (Immondo)":"Fiendish Resilience","Quarto trucchetto":"Fourth cantrip",
+"Arcanum mistico (6°)":"Mystic Arcanum (6th level)","Sesta supplica":"Sixth invocation","Arcanum mistico (7°)":"Mystic Arcanum (7th level)","Scagliare all'inferno (Immondo)":"Hurl Through Hell",
+"Arcanum mistico (8°)":"Mystic Arcanum (8th level)","Settima supplica":"Seventh invocation","Arcanum mistico (9°)":"Mystic Arcanum (9th level)","Ottava supplica":"Eighth invocation","Maestro occulto":"Eldritch Master",
+"Incantesimi":"Spellcasting","Origine stregonesca: Diabolista (homebrew)":"Sorcerous Origin: Diabolist (homebrew)","Fonte di magia":"Font of Magic","Metamagia":"Metamagic",
+"Quinto trucchetto":"Fifth cantrip","Slot di 3° livello":"3rd-level slots","Origine: Brace e tormento (homebrew)":"Origin: Embers and Torment (homebrew)","Slot di 4° livello":"4th-level slots",
+"Slot di 5° livello":"5th-level slots","Metamagia aggiuntiva":"Additional Metamagic","Sesto trucchetto":"Sixth cantrip","Slot di 6° livello":"6th-level slots","Slot di 7° livello":"7th-level slots",
+"Origine: Preparazione a Dite (homebrew)":"Origin: Preparation for Dis (homebrew)","Slot di 8° livello":"8th-level slots","Slot di 9° livello":"9th-level slots",
+"Origine: privilegio al 18° (da definire)":"Origin: 18th-level feature (to be defined)","Restaurazione stregonesca":"Sorcerous Restoration",
+"Scurovisione superiore (36 m)":"Superior Darkvision","Antenati fatati":"Fey Ancestry","Trance":"Trance","Sensi acuti":"Keen Senses","Sensibilità alla luce solare":"Sunlight Sensitivity",
+"Magia drow":"Drow Magic","Addestramento con le armi drow":"Drow Weapon Training","Adepto di metamagia (Tasha)":"Metamagic Adept","Contaminazione fatata (Tasha)":"Fey Touched"};
+
+const EXTRA_SPELLS=[
+{name:"Deflagrazione occulta",level:0,cls:"Warlock",notes:""},
+{name:"Interdizione alle lame",level:0,cls:"Warlock",notes:""},
+{name:"Scheggia della mente",level:0,cls:"Warlock",notes:"Tasha"},
+{name:"Tocco gelido",level:0,cls:"Tomo",notes:"Libro delle Ombre"},
+{name:"Illusione minore",level:0,cls:"Tomo",notes:"Libro delle Ombre"},
+{name:"Mano magica",level:0,cls:"Tomo",notes:"Libro delle Ombre"},
+{name:"Creare falò",level:0,cls:"Stregone",notes:"Xanathar"},
+{name:"Colpo accurato",level:0,cls:"Stregone",notes:""},
+{name:"Messaggio",level:0,cls:"Stregone",notes:""},
+{name:"Prestidigitazione",level:0,cls:"Stregone",notes:""},
+{name:"Dardo di fuoco",level:0,cls:"Stregone",notes:"Anche lista Immondo"},
+{name:"Luci danzanti",level:0,cls:"Razza",notes:"Magia drow, a volontà (CAR)"},
+{name:"Intimorire infernale",level:1,cls:"Warlock",notes:"Reazione"},
+{name:"Braccia di Hadar",level:1,cls:"Warlock",notes:""},
+{name:"Assorbire elementi",level:1,cls:"Stregone",notes:"Xanathar"},
+{name:"Scudo",level:1,cls:"Stregone",notes:"Reazione"},
+{name:"Sonno",level:1,cls:"Stregone",notes:""},
+{name:"Luminescenza",level:1,cls:"Razza",notes:"Magia drow, 1/riposo lungo (CAR)"},
+{name:"Sortilegio",level:1,cls:"Talento",notes:"Contaminazione fatata (Tasha): 1/riposo lungo gratis o con uno slot"},
+{name:"Trova famiglio",level:1,cls:"Tomo",notes:"Rituale (Libro degli Antichi Segreti)"},
+{name:"Comprensione dei linguaggi",level:1,cls:"Tomo",notes:"Rituale (Libro)"},
+{name:"Individuazione del magico",level:1,cls:"Tomo",notes:"Rituale (Libro)"},
+{name:"Allarme",level:1,cls:"Tomo",notes:"Rituale (Libro)"},
+{name:"Disco fluttuante di Tenser",level:1,cls:"Tomo",notes:"Rituale (Libro)"},
+{name:"Identificare",level:1,cls:"Tomo",notes:"Rituale (Libro)"},
+{name:"Raggio rovente",level:2,cls:"Warlock",notes:"Lista ampliata Immondo"},
+{name:"Immagine speculare",level:2,cls:"Warlock",notes:"Anche nell'Anello accumula incantesimi"},
+{name:"Suggestione",level:2,cls:"Warlock",notes:""},
+{name:"Movimenti del ragno",level:2,cls:"Stregone",notes:""},
+{name:"Invisibilità",level:2,cls:"Stregone",notes:""},
+{name:"Oscurità",level:2,cls:"Razza",notes:"Magia drow, 1/riposo lungo (CAR)"},
+{name:"Passo velato",level:2,cls:"Talento",notes:"Contaminazione fatata (Tasha): 1/riposo lungo gratis o con uno slot"},
+{name:"Silenzio",level:2,cls:"Tomo",notes:"Rituale (Libro)"},
+{name:"Palla di fuoco",level:3,cls:"Warlock",notes:"Lista ampliata Immondo; anche nell'Anello"},
+{name:"Forma gassosa",level:3,cls:"Stregone",notes:""},
+{name:"Capanna di Leomund",level:3,cls:"Tomo",notes:"Rituale (Libro)"},
+{name:"Fondersi con la pietra",level:3,cls:"Tomo",notes:"Rituale (Libro)"}];
+const EXTRA_RES=[
+{name:"Magia drow: Luminescenza",type:"razza",max:1,used:0,reset:"long"},
+{name:"Contaminazione fatata: Passo velato",type:"razza",max:1,used:0,reset:"long"},
+{name:"Contaminazione fatata: Sortilegio",type:"razza",max:1,used:0,reset:"long"}];
 const CONSUM=[
 {name:"Pozione di guarigione (2d4+2)",type:"poz",max:1,used:0,reset:"manual"},
 {name:"Pozione di guarigione maggiore (4d4+4)",type:"poz",max:1,used:0,reset:"manual"},
@@ -878,8 +1443,7 @@ const HIST_INIT=[{lv:1,take:"W",date:"",cls:"Warlock 1",hp:"",ch:"Patrono Immond
 {lv:8,take:"S",date:"",cls:"Warlock 5 / Stregone 3",hp:"",ch:"Stregone 3: Metamagia (prime opzioni), slot da stregone di 2°.",note:"Ricostruito: vedi livello 7."},
 {lv:9,take:"S",date:"",cls:"Warlock 5 / Stregone 4",hp:"",ch:"Stregone 4: talento Adepto di metamagia (+2 punti stregoneria), trucchetto in più.",note:"Ricostruito: vedi livello 7."},
 {lv:10,take:"S",date:"",cls:"Warlock 5 / Stregone 5",hp:"",ch:"Stregone 5: slot da stregone di 3°, un incantesimo in più. Stato riportato in Alastor_scheda_liv10 (PF 73, CAR 20, CD 18).",note:"Punto di partenza dell'app."}];
-const TREASURE_TYPES=["Gemma","Gioiello","Opera d'arte","Oggetto di valore","Altro"];
-const DEFAULT={app:"alastor-tracker",v:16,
+const DEFAULT={app:"alastor-tracker",v:17,
 dj:{patto:[{t:"Il patto",txt:"Patrono: Haborym, Arcidiavolo."}],luoghi:[],png:[{n:"Septh",rel:"nemico",where:"",txt:"Il Bastone dell'Eterna Notte apparteneva a Septh."}],sess:[],fili:[]},
 info:{name:"Alastor",player:"Giuseppe",race:"Drow (elfo oscuro)",align:"Legale Malvagio",background:"Sapiente / Ricercatore",xp:"",patron:"Haborym, Arcidiavolo",origin:"Diabolista (homebrew)",age:"90",sex:"M",height:"1,80 m",weight:"65 kg",eyes:"Oro/rame",hair:"Bianco/rame",skin:"Ebano"},
 levels:{warlock:5,sorcerer:5},
@@ -948,9 +1512,7 @@ function applyL11(o){if(!o.levels||o.levels.warlock!==5||o.levels.sorcerer!==5||
  if(!o.resources.some(r=>/Fortuna/.test(r.name)))o.resources.splice(1,0,{name:"Fortuna dell'Oscuro (+1d10)",type:"priv",max:1,used:0,reset:"short"});
  if(!o.spells.some(s=>/Controincantesimo/i.test(s.name)))o.spells.push({name:"Controincantesimo",level:3,cls:"Warlock",notes:"Reazione; usa uno slot del Patto di 3°"});
  o.history=(o.history||[]).concat([{lv:11,take:"W",date:"2026-12-13",cls:"Warlock 6 / Stregone 5",hp:8,ch:"Warlock 6: Fortuna dell'Oscuro (+1d10, 1 per riposo breve); terzo raggio di Deflagrazione occulta (livello totale 11); 7° incantesimo da warlock: Controincantesimo (3°). Suppliche e trucchetti invariati.",note:"PF: media (+8). Slot del Patto ancora 2 di 3°: i 4° arrivano al Warlock 7."}]);swapHadar(o)}
-applyL11(DEFAULT);
-
-const BG_LIST=[["solid", "Tinta unita (classico)"], ["netherdeep", "Netherdeep: abisso con cristalli"], ["xhorhas", "Xhorhas: foresta e falò"], ["sigillo", "Sigillo di Haborym"], ["drow", "Sottosuolo drow"], ["mappa", "Mappa di Wildemount"]];
+applyL11(DEFAULT);SCHEMA.assignIds(DEFAULT);
 </script>
 <script>/* Generatore XLSX minimale (zip senza compressione), nessuna dipendenza */
 const XLSX_LIB=(function(){
@@ -1000,45 +1562,23 @@ function merge(a,b){if(b&&typeof b==='object'&&!Array.isArray(b)){for(const k in
 const DJ_SEED={"patto": [{"t": "Origine: la caduta del casato", "txt": "Famiglia aristocratica di Buiyrandyn. Un rito su Haborym finisce male: viene evocata la legione che rade al suolo il casato. Resti solo tu."}, {"t": "Il responsabile", "txt": "Scoprirai che è stato tuo padre, poi diventato a sua volta diavolo (da affrontare). Idea del giocatore, da confermare in gioco."}, {"t": "Perché sei vivo", "txt": "Haborym ti ha risparmiato: sei un ricettacolo utile per deporre parte del suo potere, anche per colpire i drow che hanno tradito la sua causa e istanziare un nuovo dominio. Non lo capisci subito."}, {"t": "La seconda volontà", "txt": "In te c'è una forza con volontà propria (una sorta di possessione) che ti avvicina a Haborym. Sei legale/neutrale, con sfumature legale/malvagie quando onori il legame. Rapporto amore/odio. Domanda aperta: ti liberi del secondo sé o ti fondi con lui?"}, {"t": "Contratto, art. I: Sigillo e Fiamma", "txt": "Puoi incidere il tuo nome al posto del suo sui contratti. Firma accettata volontariamente: effetto simile a Costrizione (CD incantesimi, senza slot). Chi viola il patto subisce 3d10 danni da fuoco psichico al giorno finché non rimedia. Regola proposta, da confermare col DM."}, {"t": "Contratto, art. II: Raccolto delle anime", "txt": "1 anima significativa: recuperi 1 slot da Warlock (1/giorno). 3 anime ingegnose: resistenza al fuoco 24 h. 5+ anime: vantaggio ai danni da fuoco per 1 giorno. Grande anima: Palla di fuoco senza slot (1 volta). Punizioni: nascondere un'anima = 4d10 fuoco e svantaggio ai tiri per colpire 1 giorno; tradimento grave = perdi gli slot per 1d4 giorni; recidiva = vulnerabilità al fuoco. Regola proposta, da confermare col DM."}, {"t": "Contratto, art. III: Giuramento personale", "txt": "Patto rispettato: Ispirazione e PF temporanei pari a livello Warlock ×2. Vantaggioso per Haborym: +1 ai danni da fuoco 24 h. Sacrificio significativo: recuperi tutti gli slot e vantaggio al prossimo TS. Fallimenti: minore = svantaggio alle prove di Carisma 24 h; grave = niente Invocazioni per 1d4 giorni; totale = effetto tipo Maledizione. Fiamma crescente: ogni 3 anime +1 ai danni da fuoco (max +3); ogni tradimento azzera il bonus e infligge 2d6 fuoco. Regola proposta, da confermare col DM."}, {"t": "Debiti e favori", "txt": ""}], "luoghi": [{"n": "Ank'Harel", "type": "Luogo", "rel": "", "txt": "La città, in Xhorhas. Distretti (nomi delle cartelle del DM, in inglese): The Ridge (Crinale), Suncut Bazaar, Sigil District, Circlet Walk, Alluvium, Sand-Herald, Guided, River.", "ic": "citta"}, {"n": "Il Netherdeep", "type": "Luogo", "rel": "", "txt": "Collassato. In città si dice che «il mare sotto la città si è agitato». Dal portale si esce in un cimitero.", "ic": "rovina"}, {"n": "Il Passaggio (Piano di Leng)", "type": "Luogo", "rel": "", "txt": "! Corridoio di lapidi fuse che consuma i nomi e i ricordi di chi lo attraversa: filtro d'assimilazione dei ghoul. Da confermare se Alastor l'ha attraversato.", "ic": "altro"}, {"n": "Padiglione di Selezione Privato", "type": "Luogo", "rel": "", "txt": "! Distretto dell'Alluvium. Facciata di istituto medico; in realtà valuta le persone, con una selezione ufficiale e una segreta. Sala di osservazione con rune sul pavimento e area di contenimento.", "ic": "covo"}, {"n": "Magazzino sul porto sommerso", "type": "Luogo", "rel": "", "txt": "Covo sotterraneo di contrabbando, mini-avventura di vendetta. Possibile via di fuga da Ank'Harel (rotta clandestina, nave).", "ic": "covo"}, {"n": "Yios", "type": "Luogo", "rel": "", "txt": "! Meta del traffico di persone, oltre deserto e giungla; ufficialmente i combattenti sono volontari.", "ic": "citta"}, {"n": "Consortium of the Vermilion Dream", "type": "Fazione", "rel": "nemico", "txt": "Ha affisso il manifesto «RICERCATI – TRADITORI» (disegno ancora approssimativo).", "ic": "emblema"}, {"n": "Gilda dei Ladri", "type": "Fazione", "rel": "nemico", "txt": "Legata agli ex schiavisti e alle operazioni smantellate dal gruppo.", "ic": "emblema"}, {"n": "Figli della Mezzaluna Spezzata", "type": "Fazione", "rel": "nemico", "txt": "Banda del porto sommerso, guidata da Nadir il Mercante.", "ic": "emblema"}], "png": [{"n": "Piuma Nera", "rel": "neutrale", "where": "Padiglione (Alluvium)", "txt": "Intermediario recente che ha sostituito i vecchi canali di traffico: valuta, non combatte. ! Vero nome Kael Theryn Voss, doppelgänger. Non serve Vraxis per fede ma per opportunità; decide chi entra nella selezione segreta e viene destinato a Yios."}, {"n": "Vraxis", "rel": "nemico", "where": "", "txt": "! Nagpa. Offre a Kael un metodo per leggere il mondo come sistemi destinati a collassare. Non è benevolo."}, {"n": "Nadir «il Mercante»", "rel": "nemico", "where": "Porto sommerso", "txt": "Capobanda dei Figli della Mezzaluna Spezzata, incantatore (Car 18). Comanda dalla pedana e tenta la fuga con la barca."}, {"n": "Sera Nalim", "rel": "neutrale", "where": "Padiglione", "txt": "! Responsabile amministrativa: registri, contratti e coperture legali. Crede in un'organizzazione riservata ma legittima. Da confermare se incontrata."}, {"n": "Dhorak Vel", "rel": "neutrale", "where": "Padiglione", "txt": "! Mezzorco, veterano, capo della sicurezza. Sa che alcuni trattenuti non sono volontari. Da confermare se incontrato."}, {"n": "Ithra Sen", "rel": "neutrale", "where": "Padiglione", "txt": "! Tiefling con formazione arcana, test sulle resistenze. Ha notato risultati inspiegabili. Da confermare se incontrata."}, {"n": "Marek Sol", "rel": "neutrale", "where": "Padiglione", "txt": "! Operatore di contenimento. Ha visto un «morto» riattivarsi e da allora è più cauto. Da confermare se incontrato."}], "sess": [{"n": "1", "date": "15 feb 2026", "place": "", "xp": "", "sum": "", "loot": "", "png": ""}, {"n": "2", "date": "22 feb 2026", "place": "", "xp": "", "sum": "", "loot": "", "png": ""}, {"n": "3", "date": "7 apr 2026", "place": "", "xp": "", "sum": "", "loot": "", "png": ""}, {"n": "4", "date": "3 mag 2026", "place": "", "xp": "", "sum": "", "loot": "", "png": ""}], "fili": [{"t": "Scoprire chi è Piuma Nera e cosa cerca il Padiglione", "sess": "", "done": false, "cl": ""}, {"t": "Fuggire da Ank'Harel (barca e rotta clandestina)", "sess": "", "done": false, "cl": ""}, {"t": "Il Consortium cerca i «traditori»", "sess": "", "done": false, "cl": ""}, {"t": "Usare il registro delle vendite (compratori e basi criminali)", "sess": "", "done": false, "cl": ""}, {"t": "Il Bastone di Septh: si sblocca quando lo sconfiggi", "sess": "", "done": false, "cl": ""}, {"t": "Il secondo sé di Haborym: liberarsi o fondersi?", "sess": "", "done": false, "cl": ""}, {"t": "Il padre diventato diavolo", "sess": "", "done": false, "cl": ""}]};
 function djSeed(dj){const key={patto:'t',luoghi:'n',png:'n',sess:'date',fili:'t'};Object.keys(DJ_SEED).forEach(k=>{dj[k]=dj[k]||[];DJ_SEED[k].forEach(x=>{if(!dj[k].some(y=>y[key[k]]===x[key[k]]))dj[k].push(JSON.parse(JSON.stringify(x)))})})}
 djSeed(DEFAULT.dj);
+/* ---------- livello di archiviazione: unico punto di accesso ai dati locali (function hoisted: serve a load()) ---------- */
+function storeGet(k){return localStorage.getItem(k)}
+function storeSet(k,v){return localStorage.setItem(k,v)}
 let S=load();
-function migrate(o){const sp=o.spells||(o.spells=[]),rs=o.resources||(o.resources=[]);
- if((o.v||1)<2){EXTRA_RES.forEach(x=>{if(!rs.some(r=>r.name===x.name))rs.push(clone(x))});if(o.spBonus==null)o.spBonus=2}
- if((o.v||1)<3){const old=new Set(OLD_SPELL_KEYS);o.spells=sp.filter(s=>!old.has(s.name+'|'+s.cls));EXTRA_SPELLS.forEach(x=>o.spells.push(clone(x)));
-  rs.forEach(r=>{if(r.name==='Magia drow: Fuoco fatuo')r.name='Magia drow: Luminescenza';if(r.name==='Contaminazione fatata: incantesimo scelto')r.name='Contaminazione fatata: Sortilegio'});
-  if(o.features&&!o.features.other)o.features.other=DEFAULT.features.other}
- if((o.v||1)<4){['Anello: Palla di fuoco (3°)','Anello: Immagine speculare (2°)'].forEach(n=>{if(!rs.some(r=>r.name===n))rs.push({name:n,max:1,used:0,reset:'manual'})})}
- if((o.v||1)<5){const sc=clone(DEFAULT.scen);if(o.plan)for(const k in o.plan)sc.A[k]=o.plan[k];o.scen=sc;o.scenSel='A';o.scenNotes=clone(DEFAULT.scenNotes);delete o.plan}
- if((o.v||1)<6&&o.items){const dflt={};DEFAULT.items.forEach(i=>dflt[i.name]=i.req);let n=0;o.items.forEach(i=>{if(i.req==null)i.req=(dflt[i.name]!=null?dflt[i.name]:!!i.att);if(!i.req)i.att=false;if(i.att){n++;if(n>3)i.att=false}})}
- if((o.v||1)<7&&!o.summons)o.summons=clone(DEFAULT.summons);
- if((o.v||1)<8){const typeOf=n=>/pozion/i.test(n)?'poz':/pergamen/i.test(n)?'perg':/drow|fatata|razz/i.test(n)?'razza':/stregoneria|Fortuna|Hex/i.test(n)?'priv':'ogg';
-  if(!o.ring){const rg=clone(DEFAULT.ring);const an=rs.filter(r=>/^Anello:/.test(r.name));if(an.length){rg.spells=an.map(r=>{const m=r.name.match(/^Anello:\s*(.*?)\s*\((\d)°\)/);return{name:m?m[1]:r.name.replace(/^Anello:\s*/,''),level:m?+m[2]:1,charged:!(Number(r.used)>0),notes:''}})}o.ring=rg}
-  if(!o.staff){const st=clone(DEFAULT.staff);const b=rs.find(r=>/^Bastone dell'Eterna Notte/.test(r.name));if(b){st.max=Number(b.max)||6;st.used=Number(b.used)||0}o.staff=st}
-  o.resources=rs.filter(r=>!/^Anello:/.test(r.name)&&!/^Bastone dell'Eterna Notte \(cariche\)/.test(r.name));o.resources.forEach(r=>{if(!r.type)r.type=typeOf(r.name)})}
- if((o.v||1)<9){if(!o.resources.some(r=>r.type==='poz'||r.type==='perg'))CONSUM.forEach(c=>o.resources.push(clone(c)));if(o.items)o.items.forEach(i=>{if(i.name==='Pozioni di cura'&&/2d4/.test(i.notes))i.notes='Una riga per ciascuna in Risorse (filtro Pozione)';if(i.name==='Pergamene'&&/Melf/.test(i.notes))i.notes='Una riga per ciascuna in Risorse (filtro Pergamena)'})}
- if((o.v||1)<10){const h=o.history||[];const keep=h.filter(e=>!(e.lv===10&&/Stato di partenza/.test(e.ch||''))&&Number(e.lv)>10);o.history=HIST_INIT.map(x=>clone(x)).concat(keep.map(e=>Object.assign({take:'',hp:''},e)))}
- (o.resources||[]).forEach(r=>{if(r.name==='Pozione di guarigione superiore (8d4+8)')r.name='Pozione di guarigione maggiore (4d4+4)';if(/^Perla del potere/.test(r.name)&&r.reset==='manual')r.reset='dawn'});
- applyL11(o);
- if((o.v||1)<12){(o.attacks||[]).forEach(t=>{if(t.n==null)t.n='1';if(/Deflagrazione occulta/i.test(t.name)){t.auto='beams';t.n='';if(/2 raggi al liv\. 10/.test(t.notes||''))t.notes='36 m; raggi: 2 dal livello totale 5, 3 dall\'11, 4 dal 17 (Deflagrazione agonizzante: +CAR a raggio)'}});(o.items||[]).forEach(i=>{if(i.lore==null)i.lore=''})}
- o.items=(o.items||[]).filter(i=>!/^(Pozioni di cura|Pergamene)$/.test(i.name||'')||!/Una riga per ciascuna/.test(i.notes||''));
- [['Medaglione del Labirinto (vantaggio TS SAG, 1 ora)','Medaglione del Labirinto'],['Medaglione della Tartaruga (+5 CA, 1 round)','Medaglione della Tartaruga']].forEach(([n,k])=>{if(!(o.resources||[]).some(r=>r.name.indexOf(k)===0))o.resources.push({name:n,type:'ogg',max:1,used:0,reset:'manual'})});
- if(o.levels&&o.levels.warlock>=6)swapHadar(o);
- (o.summons||[]).forEach(m=>{if(m.name==='Elementale della sabbia'||m.name==='Elementale della terra'){const n=(DEFAULT.summons||[]).find(x=>x.name==='Elementale della sabbia');m.name='Elementale della sabbia';m.src=String(m.src||'').replace(/della terra/,'della sabbia');if(n&&!/Segue le regole dell'Elementale della terra/.test(m.defs||'')&&!m.__edited){m.defs=n.defs;m.traits=n.traits;m.notes=n.notes}}});
- (o.staff&&o.staff.spells||[]).forEach(s=>{if(/Evoca elementale della terra/i.test(s.name))s.name='Evoca elementale della sabbia'});
- (o.items||[]).forEach(i=>{if(/Evoca elementale della terra/i.test(i.notes||''))i.notes=i.notes.replace(/Evoca elementale della terra/gi,'Evoca elementale della sabbia')});
- if(o.staff&&!o.staff.v8){o.staff.v8=true;o.staff.max=8;o.staff.spells=o.staff.spells||[];if(!o.staff.spells.some(s=>/Orrido avvizzimento/i.test(s.name)))o.staff.spells.push({name:'Orrido avvizzimento',cost:8,notes:''});if(!o.staff.spells.some(s=>/Eterna notte/i.test(s.name)))o.staff.spells.push({name:'Eterna notte',cost:8,notes:'Raggio 10 km, 10 minuti, concentrazione'});const L="Il bastone apparteneva a Septh. Solo quando lo sconfiggerò e mi riconoscerà come vero padrone sbloccherà tutto il suo potere, diventando un artefatto. Per ora si sono rivelati solo i poteri elencati qui (dal terzo pezzo: 8 cariche, Orrido avvizzimento, Eterna notte).";if(!/Septh/.test(o.staff.lore||''))o.staff.lore=((o.staff.lore||'')?(o.staff.lore+'\n\n'):'')+L;const p3=(o.staff.pieces||[])[2];(o.items||[]).forEach(i=>{if(/^Bastone dell'Eterna Notte/.test(i.name)&&/6 cariche/.test(i.notes||''))i.notes=i.notes.replace('6 cariche','8 cariche').replace('Cerchio di morte (6).','Cerchio di morte (6), Orrido avvizzimento (8), Eterna notte (8).')});if(p3&&/da annotare/.test(p3.notes||''))p3.notes='Trovato il 13/12/2026: porta le cariche a 8 e rivela Orrido avvizzimento ed Eterna notte.'}
- if((o.v||1)<14){if(!o.dj)o.dj={patto:[{t:"Il patto",txt:"Patrono: Haborym, Arcidiavolo."}],luoghi:[],png:[{n:"Septh",rel:"nemico",where:"",txt:"Il Bastone dell'Eterna Notte apparteneva a Septh."}],sess:[],fili:[]};o.v=14}if((o.v||1)<15){if(!o.dj)o.dj={patto:[],luoghi:[],png:[],sess:[],fili:[]};djSeed(o.dj);o.v=15}if((o.v||1)<16){DJ_SEED.luoghi.forEach(q=>{const x=(o.dj.luoghi||[]).find(y=>y.n===q.n);if(x&&!x.ic)x.ic=q.ic});o.v=16}return o}
-function load(){try{const r=localStorage.getItem(KEY);if(r)return merge(clone(DEFAULT),migrate(JSON.parse(r)))}catch(e){}return clone(DEFAULT)}
+function migrate(o){return SCHEMA.migrate(o)}
+function load(){try{const r=storeGet(KEY);if(r)return merge(clone(DEFAULT),migrate(JSON.parse(r)))}catch(e){}return clone(DEFAULT)}
 let savedAt='';const CL={mode:'local',db:null,ready:false,dirty:false,busy:false,err:false,lastState:'',lastPrint:'',empty:false,dl:null};
 function statTxt(){if(CL.mode==='cloud'){if(CL.err)return'☁ Errore cloud: riprovo';if(!CL.ready)return'☁ Caricamento…';if(CL.dirty||CL.busy)return'☁ Salvataggio…';return savedAt?'☁ Salvato '+savedAt:'☁ Cloud collegato'}return savedAt?'Salvato '+savedAt:''}
 function setStat(){const el=document.querySelector('.saved');if(el)el.textContent=statTxt()}
-function saveLocal(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
-function save(){savedAt=new Date().toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'});saveLocal();CL.dirty=true;cloudSched();setStat()}
+function saveLocal(){try{storeSet(KEY,JSON.stringify(S))}catch(e){}}
+function save(){SCHEMA.assignIds(S);savedAt=new Date().toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'});saveLocal();CL.dirty=true;cloudSched();setStat()}
 const ui={printState:false,tab:'scheda',ref:'S',open:{},onlyMine:false,editRef:false};
-let bgPref='xhorhas';try{bgPref=localStorage.getItem(BKEY)||'xhorhas'}catch(e){}
-let bgAlpha=0.68;try{const v=parseFloat(localStorage.getItem(AKEY));if(v>=0.15&&v<=0.97)bgAlpha=Math.max(0.6,v)}catch(e){}
+let bgPref='xhorhas';try{bgPref=storeGet(BKEY)||'xhorhas'}catch(e){}
+let bgAlpha=0.68;try{const v=parseFloat(storeGet(AKEY));if(v>=0.15&&v<=0.97)bgAlpha=Math.max(0.6,v)}catch(e){}
 function applyAlpha(){document.body.style.setProperty('--pa',bgAlpha);document.body.style.setProperty('--ba',Math.min(1,bgAlpha*0.85+0.05).toFixed(2))}
 applyAlpha();
-let layoutPref='auto';try{layoutPref=localStorage.getItem(LKEY)||'auto'}catch(e){}
+let layoutPref='auto';try{layoutPref=storeGet(LKEY)||'auto'}catch(e){}
 const isSimple=()=>layoutPref==='simple'||(layoutPref==='auto'&&window.innerWidth<=760);
 const $=(s,r)=>(r||document).querySelector(s),$$=(s,r)=>[...(r||document).querySelectorAll(s)];
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1219,12 +1759,12 @@ function viewScheda(){const c=cur();
  const spl=order.map(i=>{const s=S.spells[i];let hd='';if(ui.spOrder!=='list'&&s.level!==lastLv){lastLv=s.level;hd=`<tr class="lvh"><td colspan="${SPCOLS}">${s.level===0?'Trucchetti':ORD[s.level]+' livello'}</td></tr>`}
   const fr=FREE_RES(s),x=spInfo(s.name);
   const det=`<details class="sd"><summary>Descrizione</summary><div class="sdb">${x?`<div class="mini"><b>${esc(x[0])}</b> · ${esc(x[1])}</div>${esc(x[2])}`:'<span class="mini">Nessuna descrizione salvata: scrivi gli effetti nelle note.</span>'}</div></details>`;
-  return hd+`<tr class="${fr&&fr!=='a volontà'?'freeuse':''}">${td('Liv.',Sel('spells.'+i+'.level',[0,1,2,3,4,5,6,7,8,9].map(x=>[x,x===0?'T':x+'°']),{num:1}),' style="width:62px"')}${td('Incantesimo',`<input data-b="spells.${i}.name" list="spl" value="${esc(s.name)}">${det}`)}${td('Scuola',`<span class="sch">${esc(SCH(s.name))}</span>`)}${td('Lista',Sel('spells.'+i+'.cls',['Warlock','Stregone','Tomo','Razza','Talento','Altro'].map(x=>[x,x])))}${td('Uso',fr?`<span class="freeb">${esc(fr)}</span>`:'<span class="mini">slot</span>')}${td('Note',`<input data-b="spells.${i}.notes" value="${esc(s.notes)}">`)}${td('',`<button class="x" data-act="del" data-k="spells:${i}">✕</button>`)}</tr>`});
+  return hd+`<tr class="${fr&&fr!=='a volontà'?'freeuse':''}">${td('Liv.',Sel('spells.'+i+'.level',[0,1,2,3,4,5,6,7,8,9].map(x=>[x,x===0?'T':x+'°']),{num:1}),' style="width:62px"')}${td('Incantesimo',`<input data-b="spells.${i}.name" list="spl" value="${esc(s.name)}">${spMeta(s.name)}${det}`)}${td('Scuola',`<span class="sch">${esc(SCH(s.name))}</span>`)}${td('Lista',Sel('spells.'+i+'.cls',['Warlock','Stregone','Tomo','Razza','Talento','Altro'].map(x=>[x,x])))}${td('Uso',fr?`<span class="freeb">${esc(fr)}</span>`:'<span class="mini">slot</span>')}${td('Note',`<input data-b="spells.${i}.notes" value="${esc(s.notes)}">`)}${td('',`<button class="x" data-act="del" data-k="spells:${i}">✕</button>`)}</tr>`});
  const spells=`<div class="mini">Conteggi: <span data-calc="spcount"></span></div>${table(['Liv.','Incantesimo','Scuola','Lista','Uso','Note',''],spl)}<div class="row noprint" style="margin-top:4px"><button class="b alt sm w0" data-act="add" data-k="spells">+ Incantesimo</button><button class="b alt sm w0" data-act="sporder" data-k="level">${ui.spOrder==='list'?'Raggruppa per livello':'Elenco semplice'}</button></div>
   <datalist id="spl">${allSpellNames().map(n=>`<option value="${esc(n)}">`).join('')}</datalist>
   <div class="grid g2" style="margin-top:10px"><div class="box"><h3>Suppliche (<span data-calc="invcount"></span>)</h3>${listEd('invocations','invl')}</div><div class="box"><h3>Metamagia (<span data-calc="mmcount"></span>)</h3>${listEd('metamagic','mml')}<div class="mini" style="margin-top:6px"><b>Costi:</b> ${META.map(m=>esc(m[0].split(' (')[0].replace('Incantesimo ',''))+' '+m[1]).join(' · ')}</div></div></div>
   <datalist id="invl">${INVOCS.map(x=>`<option value="${esc(x[0].split(' (')[0])}">`).join('')}</datalist><datalist id="mml">${META.map(x=>`<option value="${esc(x[0].split(' (')[0])}">`).join('')}</datalist>`;
- const fd=(arr)=>arr.map(([n,t,tag])=>`<details class="sd"><summary><b>${esc(n)}</b>${tag?` <span class="tag d">${esc(tag)}</span>`:''}</summary><div class="sdb">${esc(t)||'<span class="mini">Nessuna descrizione.</span>'}</div></details>`).join('');
+ const fd=(arr)=>arr.map(([n,t,tag])=>`<details class="sd"><summary><b>${esc(n)}</b> ${enT(n)} ${srcB(n)}${tag?` <span class="tag d">${esc(tag)}</span>`:''}</summary><div class="sdb">${esc(t)||'<span class="mini">Nessuna descrizione.</span>'}</div></details>`).join('');
  const cls=(c,L)=>{const o=[];for(let l=1;l<=L;l++)featsFor(c,l).forEach(f=>{if(!f[1]||/^Aumento/.test(f[0]))return;o.push([f[0],f[1],'liv. '+c+l])});return o};
  const feats=`<div class="mini">Tocca un privilegio per leggere la descrizione. Warlock: livelli 1–${S.levels.warlock}; Stregone: livelli 1–${S.levels.sorcerer} (i successivi sono nella Guida). «liv. W6» = 6° livello da warlock.</div><div class="grid g2"><div class="box"><h3>Tratti razziali · Drow</h3>${fd(RACE_FEATS)}</div><div class="box"><h3>Talenti</h3>${fd(TALENTS)}</div><div class="box"><h3>Privilegi Warlock / Patrono (Haborym)</h3>${fd(cls('W',S.levels.warlock))}</div><div class="box"><h3>Privilegi Stregone / Origine (Diabolista)</h3>${fd(cls('S',S.levels.sorcerer))}</div></div><details class="sd" style="margin-top:8px"><summary><b>Note personali sui privilegi (testo libero)</b></summary><div class="sdb"><div class="grid g2">${[['race','Tratti razziali'],['warlock','Privilegi Warlock / Patrono'],['sorcerer','Privilegi Stregone / Origine'],['feats','Talenti'],['other','Altro']].map(([k,l])=>`<div class="box"><h3>${l}</h3>${T('features.'+k,5)}</div>`).join('')}</div></div></details>`;
  const items=(ui.attWarn?`<div class="warn">${esc(ui.attWarn)}</div>`:'')+table(['Oggetto','Richiede sintonia','Sintonizzato','Dove','Cariche','Note',''],S.items.map((it,i)=>`<tr${it.req&&!it.att?' class="inact"':''}>${td('Oggetto',`<div style="display:flex;gap:4px;align-items:center">${favBtn(i)}<input data-b="items.${i}.name" value="${esc(it.name)}" style="flex:1"></div>${it.req&&!it.att?'<div class="mini" style="color:#9a1c0c"><b>⚠ Non sintonizzato: non utilizzabile</b></div>':''}`)}${td('Richiede sintonia',`<label><input type="checkbox" data-b="items.${i}.req" data-bool="1" data-rr="1"${it.req?' checked':''}> sì</label>`)}${td('Sintonizzato',it.req?`<label><input type="checkbox" data-b="items.${i}.att" data-bool="1" data-rr="1"${it.att?' checked':''}> attivo</label>`:'<span class="mini">—</span>')}${td('Dove',`<input data-b="items.${i}.where" value="${esc(it.where)}">`)}${td('Cariche',itemCh(i))}${td('Note',`<textarea data-b="items.${i}.notes" rows="2">${esc(it.notes)}</textarea><details class="sd"><summary>Storia e note</summary><div class="sdb"><textarea data-b="items.${i}.lore" rows="4" style="width:100%" placeholder="Storia, origine, segreti dell'oggetto">${esc(it.lore||'')}</textarea></div></details>`)}${td('',`<button class="x" data-act="del" data-k="items:${i}">✕</button>`)}</tr>`))+
@@ -1233,7 +1773,7 @@ function viewScheda(){const c=cur();
   <div class="grid g2" style="margin-top:8px">${[['personality','Personalità'],['ideals','Ideali'],['bonds','Legami'],['flaws','Difetti'],['languages','Linguaggi'],['general','Note']].map(([k,l])=>`<div class="box"><h3>${l}</h3>${T('notes.'+k,3)}</div>`).join('')}</div>`;
  const O={},sc=(...a)=>{O[a[0]]=sec(...a);return''};const mm=isMobSch();const hid=mm?Object.keys(S.mob.secs||{}).filter(k=>S.mob.secs[k]===false).length:0;return (mm?'':head+hp)+(mm?sc('pf','Punti ferita e combattimento',mobPf(),false):'')+sc('slot','Slot e risorse',isSimple()?mobSlotRes():slots+resBox,true)+sc('abil','Caratteristiche e abilità',abil,false)+sc('atk','Attacchi',isSimple()?mobAtk():atk,false)+sc('sens','Sensi e movimento',viewSens(),false)+sc('mag','Anello e Bastone',isSimple()?mobRing()+mobStaff()+favItems(true):viewOggetti(),true)+sc('summ','Evocazioni e famiglio',viewSummons(),false)+sc('spell','Incantesimi, suppliche e metamagia',isSimple()?mobSpells():spells,false)+sc('feat','Privilegi, tratti e talenti',isSimple()?mobFeats([['Tratti razziali · Drow',RACE_FEATS],['Talenti',TALENTS],['Warlock / Patrono (Haborym)',cls('W',S.levels.warlock)],['Stregone / Origine (Diabolista)',cls('S',S.levels.sorcerer)]]):feats,false)+sc('eq','Equipaggiamento',isSimple()?mobItems():items,false)+sc('tes','Tesoro',viewTesoro(),true)+sc('pers','Personaggio e note',pers,false)+(O.pf||'')+ordList(ordMode()).map(i=>O[i]||'').join('')+(mm&&hid?`<div class="mobnote">${hid} sezioni nascoste. Si scelgono in Dati → Vista smartphone. Per modificare nomi, costi e note usa la vista completa.</div>`:'')}
 
-function infoDet(n){const x=spInfo(n);return x?`<details class="sd" style="margin:0 0 4px 22px"><summary>Descrizione</summary><div class="sdb"><div class="mini"><b>${esc(x[0])}</b> · ${esc(x[1])}</div>${esc(x[2])}</div></details>`:''}
+function infoDet(n){const x=spInfo(n);return x?spMeta(n).replace('class="mini srcl"','class="mini srcl" style="margin-left:22px"')+`<details class="sd" style="margin:0 0 4px 22px"><summary>Descrizione</summary><div class="sdb"><div class="mini"><b>${esc(x[0])}</b> · ${esc(x[1])}</div>${esc(x[2])}</div></details>`:''}
 function viewRing(){const R_=S.ring,used=R_.spells.reduce((n,s)=>n+(s.charged?Number(s.level)||0:0),0),over=used>R_.cap,w=itemInactiveFor('Anello');
  const rows=R_.spells.map((s,i)=>`<div class="row" style="flex-wrap:${isSimple()?'wrap':'nowrap'};margin:3px 0;${s.charged?'':'opacity:.55'}"><span style="flex:0 0 auto" title="Carico"><label class="w0" style="display:flex;align-items:center;gap:3px">${Chk('ring.spells.'+i+'.charged')}<span class="mini">carico</span></label></span><input data-b="ring.spells.${i}.name" list="spl" value="${esc(s.name)}" placeholder="Incantesimo" style="flex:2;min-width:${isSimple()?'60%':'0'}">${Sel('ring.spells.'+i+'.level',[1,2,3,4,5].map(n=>[n,n+'°']),{num:1,rr:1})}<input data-b="ring.spells.${i}.notes" value="${esc(s.notes)}" placeholder="Note (chi l'ha inserito, CD…)" style="flex:2;min-width:${isSimple()?'60%':'0'}"><button class="x" data-act="del" data-k="ring.spells:${i}" style="flex:0 0 24px">✕</button></div>${infoDet(s.name)}`).join('');
  return`<div class="box"><h3>Anello accumula incantesimi</h3>${w?'<div class="warn">⚠ Anello non sintonizzato: non puoi lanciare gli incantesimi immagazzinati.</div>':''}
@@ -1277,6 +1817,10 @@ function viewSummons(){const ps=ui.printState;
  return`<div class="mini">Schede sintetiche delle creature che evochi o controlli. Aggiorna i PF attuali durante lo scontro.</div><div class="grid g3 summg" style="margin-top:6px">${cards}</div><button class="b alt sm noprint" data-act="add" data-k="summons" style="margin-top:6px">+ Creatura</button>`}
 
 const spInfo=n=>SPELLINFO[String(n||'').trim().toLowerCase()];
+const SRC_CATS=['featW','featS','race','talent','invoc','meta','spell'];
+function srcB(n,cat){for(const c of (cat?[cat]:SRC_CATS)){const f=fonte(c,String(n||'').trim());if(f){const lb=f.t==='srd'?'SRD '+f.ref:f.t==='homebrew'?'Homebrew':(f.ref||SRC_LABEL[f.t]);return `<span class="src s-${f.t}" title="${esc(fonteTxt(c,String(n).trim()))}">${esc(lb)}${f.chk?'?':''}</span>`}}return''}
+function enT(n){const e=TITLE_EN[n];return e&&e!==n?`<i class="en">${esc(e)}</i>`:''}
+function spMeta(n){const k=String(n||'').trim().toLowerCase(),en=SPELL_EN[k];if(!en&&!fonte('spell',k))return'';return `<div class="mini srcl">${en?`<i>${esc(en)}</i> `:''}${srcB(k,'spell')}</div>`}
 const FREE_RES=s=>{const t=String(s.notes||'');if(/rituale/i.test(t)&&s.level>0)return'Rituale: senza slot';const m=t.match(/1\/riposo (lungo|breve)/i);if(m)return'1/riposo '+m[1].toLowerCase()+' senza slot';if(/a volontà/i.test(t)||Number(s.level)===0)return'a volontà';return''};
 function allSpellNames(){const s=new Set();['W','S'].forEach(c=>{for(let l=0;l<=9;l++)SP[c][l].forEach(x=>s.add(x[0]))});return[...s].sort()}
 function descOf(path,v){const n=String(v||'').toLowerCase().replace(/ \(.*$/,'').trim();const src=path==='metamagic'?META:INVOCS;const x=src.find(r=>String(r[0]).toLowerCase().replace(/ \(.*$/,'').trim()===n);if(!x)return'';return path==='metamagic'?`<div class="mini"><b>Costo ${esc(x[1])} PS</b></div>${esc(x[2])}`:`<div class="mini">Requisiti: ${esc(x[1])}</div>${esc(x[2])}`}
@@ -1316,7 +1860,7 @@ function viewGuida(){if(isSimple())ui.editRef=false;const tabs=[['S','Stregone']
  let h=`<h1>Guida: Stregone e Warlock</h1><div class="sub">${tabs.map(([k,l])=>`<button data-act="ref" data-k="${k}" class="${ui.ref===k?'on':''}">${l}</button>`).join('')}<span style="flex:1"></span>${isSimple()?'':`<label class="mini noprint"><input type="checkbox" id="editRef" ${ui.editRef?'checked':''}> Modifica testi della guida</label>`}</div>
  <div class="mini">Tabelle e incantesimi dal SRD 5.1 (2014). Descrizioni riassunte con parole proprie; i privilegi dell'origine Diabolista sono quelli del tuo foglio.${ui.editRef?' <b>Modalità modifica attiva: clicca su un testo per cambiarlo.</b>':''}</div>`;
  const ed=(k,v,tag)=>`<${tag||'span'} class="ed" data-ref="${k}" ${ui.editRef?'contenteditable="true"':''}>${esc(v)}</${tag||'span'}>`;
- const featList=(c)=>{const my0=c==='W'?S.levels.warlock:S.levels.sorcerer;let o='';for(let l=1;l<=20;l++){(c==='W'?FEAT_W:FEAT_S)[l].forEach((f,i)=>{const n=R(`${c}.${l}.${i}.n`,f[0]),t=R(`${c}.${l}.${i}.t`,f[1]);o+=`<div class="feat ${l<=my0?'got':'fut'}"><b>${ed(`${c}.${l}.${i}.n`,n)}</b> <span class="tag">Liv. ${l}</span>${t||ui.editRef?`<div>${ed(`${c}.${l}.${i}.t`,t,'span')}</div>`:''}</div>`})}return o};
+ const featList=(c)=>{const my0=c==='W'?S.levels.warlock:S.levels.sorcerer;let o='';for(let l=1;l<=20;l++){(c==='W'?FEAT_W:FEAT_S)[l].forEach((f,i)=>{const n=R(`${c}.${l}.${i}.n`,f[0]),t=R(`${c}.${l}.${i}.t`,f[1]);o+=`<div class="feat ${l<=my0?'got':'fut'}"><b>${ed(`${c}.${l}.${i}.n`,n)}</b> ${enT(f[0])} ${srcB(f[0],c==='W'?'featW':'featS')} <span class="tag">Liv. ${l}</span>${t||ui.editRef?`<div>${ed(`${c}.${l}.${i}.t`,t,'span')}</div>`:''}</div>`})}return o};
  if(ui.ref==='S'||ui.ref==='W'){const c=ui.ref,my=c==='W'?S.levels.warlock:S.levels.sorcerer;let rows=[];
   for(let l=1;l<=20;l++){const f=featsFor(c,l).map(x=>esc(x[0])).join('; ')||'—';const st=stats(c==='W'?l:0,c==='S'?l:0);
    const note=`<input data-b="refNotes.${c}${l}" value="${esc(S.refNotes[c+l]||'')}">`;
@@ -1332,8 +1876,8 @@ function viewGuida(){if(isSimple())ui.editRef=false;const tabs=[['S','Stregone']
    h+=`<h2>${cl==='S'?'Lista Stregone':'Lista Warlock'}</h2>`;
    for(let lv=0;lv<=9;lv++){const chips=SP[cl][lv].filter(x=>!ui.onlyMine||acc(lv)).map(x=>`<span${spInfo(x[0])?` data-act="spsel" data-k="${esc(x[0].toLowerCase())}"`:''} class="chip${spInfo(x[0])?' hasi':''}${ui.spSel===x[0].toLowerCase()?' sel':''}${mine.has(x[0].toLowerCase())||mine.has(x[1].toLowerCase())?' known':''}${acc(lv)?'':' dim'}" data-name="${esc((x[0]+' '+x[1]).toLowerCase())}" title="${esc(x[1])}">${esc(x[0])}</span>`).join('');
     if(chips)h+=`<h3>${lv===0?'Trucchetti':ORD[lv]+' livello'}${cl==='W'&&lv>=6?' <span class="tag d">Arcanum mistico</span>':''}</h3><div>${chips}</div>`}});const si=ui.spSel?spInfo(ui.spSel):null;if(si)h+=`<div class="spcall" style="bottom:${isSimple()?72:8}px"><button class="b alt sm" data-act="spsel" data-k="${esc(ui.spSel)}" style="float:right" aria-label="Chiudi">✕</button><b>${esc(ui.spSel.replace(/^./,c=>c.toUpperCase()))}</b><div class="mini">${esc(si[0])} · ${esc(si[1])}</div><div>${esc(si[2])}</div></div>`}
- else if(ui.ref==='inv'){h+=`<h2>Suppliche occulte</h2>`+table(['Supplica','Requisiti','Effetto in breve'],INVOCS.map(x=>`<tr>${td('Supplica','<b>'+esc(x[0])+'</b>')}${td('Requisiti',esc(x[1]))}${td('Effetto',esc(x[2]))}</tr>`))+
-  `<h2>Metamagia</h2>`+table(['Opzione','Costo (PS)','Effetto in breve'],META.map(x=>`<tr>${td('Opzione','<b>'+esc(x[0])+'</b>')}${td('Costo',esc(x[1]))}${td('Effetto',esc(x[2]))}</tr>`))}
+ else if(ui.ref==='inv'){h+=`<h2>Suppliche occulte</h2>`+table(['Supplica','Requisiti','Effetto in breve'],INVOCS.map(x=>`<tr>${td('Supplica','<b>'+esc(x[0])+'</b> '+srcB(x[0],'invoc'))}${td('Requisiti',esc(x[1]))}${td('Effetto',esc(x[2]))}</tr>`))+
+  `<h2>Metamagia</h2>`+table(['Opzione','Costo (PS)','Effetto in breve'],META.map(x=>`<tr>${td('Opzione','<b>'+esc(x[0])+'</b> '+srcB(x[0],'meta'))}${td('Costo',esc(x[1]))}${td('Effetto',esc(x[2]))}</tr>`))}
  else{
  const RB=(id,title,items,cls)=>`<div class="box ${cls||''}"><h3>${title}</h3>${items.map((t,i)=>`<div class="feat">${ed('reg.'+id+'.'+i,R('reg.'+id+'.'+i,t),'span')}</div>`).join('')}</div>`;
  h+=`<h2>Regole di gioco rapide</h2><div class="mini">Dal tuo cheat sheet, verificate sull'SRD 5.1 (2014). Dove il cheat sheet era impreciso il testo è corretto. «Aggiunta» segna quello che mancava. Le condizioni e l'Affaticamento non sono nell'SRD italiano (rimanda all'appendice A del Manuale del Giocatore): sono scritte dal regolamento 2014 e vanno confermate con il manuale o con il DM.</div><div class="grid g2">`+
@@ -1531,12 +2075,12 @@ function applyInput(el){const p=el.dataset.b;let v;
  if(el.type==='checkbox')v=el.checked;else if(el.dataset.num)v=el.value===''?'':Number(el.value);else v=el.value;
  if(el.dataset.num&&v===''&&!/skillBonus/.test(p))v=0;setP(p,v);if(/^items\.\d+\.name$/.test(p)){const nit=S.items[+p.split('.')[1]];if(nit)S.resources.forEach(r=>{if(r.item===nit.id)r.name=v})}save()}
 document.addEventListener('input',e=>{const el=e.target;
- if(el.id==='bgAl'||el.id==='bgAl2'){bgAlpha=el.value/100;try{localStorage.setItem(AKEY,bgAlpha)}catch(x){}applyAlpha();$$('.bgal').forEach(s=>{if(s!==el)s.value=el.value});return}
+ if(el.id==='bgAl'||el.id==='bgAl2'){bgAlpha=el.value/100;try{storeSet(AKEY,bgAlpha)}catch(x){}applyAlpha();$$('.bgal').forEach(s=>{if(s!==el)s.value=el.value});return}
  if(el.id==='flt'){const q=el.value.toLowerCase();$$('.chip[data-name]').forEach(c=>c.style.display=c.dataset.name.includes(q)?'':'none');return}
  if(el.dataset&&el.dataset.b){applyInput(el);if(!el.dataset.rr)derived()}});
 document.addEventListener('change',e=>{const el=e.target;
  if(el.id==='imp'){importJson(el.files[0]);return}
- if(el.id==='bgSel'||el.id==='bgSel2'){bgPref=el.value;try{localStorage.setItem(BKEY,bgPref)}catch(x){}document.body.dataset.bg=bgPref;$$('.bgsel').forEach(s=>s.value=bgPref);return}
+ if(el.id==='bgSel'||el.id==='bgSel2'){bgPref=el.value;try{storeSet(BKEY,bgPref)}catch(x){}document.body.dataset.bg=bgPref;$$('.bgsel').forEach(s=>s.value=bgPref);return}
  if(el.id==='pstate'){ui.printState=el.checked;return}
  if(el.id==='editRef'){ui.editRef=el.checked;render();return}
  if(el.id==='onlyMine'){ui.onlyMine=el.checked;render();return}
@@ -1547,8 +2091,8 @@ window.addEventListener('beforeprint',()=>$$('details.sec').forEach(d=>d.open=tr
 window.addEventListener('resize',()=>{if(layoutPref==='auto'&&document.body.classList.contains('simple')!==isSimple())render()});
 document.addEventListener('click',e=>{if(calloutFor&&!e.target.closest('#callout')&&!e.target.closest('.ib'))closeCallout();const el=e.target.closest('[data-act]');if(!el)return;const a=el.dataset.act,k=el.dataset.k;
  if(a==='tab'){ui.tab=k;render();window.scrollTo(0,0)}
- else if(a==='bg'){bgPref=k;try{localStorage.setItem(BKEY,bgPref)}catch(x){}document.body.dataset.bg=bgPref}
- else if(a==='layout'){layoutPref={auto:'simple',simple:'full',full:'auto'}[layoutPref];try{localStorage.setItem(LKEY,layoutPref)}catch(x){}render()}
+ else if(a==='bg'){bgPref=k;try{storeSet(BKEY,bgPref)}catch(x){}document.body.dataset.bg=bgPref}
+ else if(a==='layout'){layoutPref={auto:'simple',simple:'full',full:'auto'}[layoutPref];try{storeSet(LKEY,layoutPref)}catch(x){}render()}
  else if(a==='explain'){openCallout(el,k)}
  else if(a==='closecall'){closeCallout()}
  else if(a==='doprint'){window.print()}
@@ -1590,9 +2134,9 @@ document.addEventListener('click',e=>{if(calloutFor&&!e.target.closest('#callout
  else if(a==='djck'){const f=S.dj.fili[+k];if(f){f.done=!f.done;f.cl=f.done?String(djN()||''):'';save();render()}}
  else if(a==='add'&&(k==='gems'||k==='party.items')){getP(k).push(k==='gems'?{type:'Gemma',name:'',qty:1,value:0,notes:''}:{name:'',qty:1,value:0,notes:''});save();render()}
  else if(a==='add'&&(k==='sens.moves'||k==='sens.senses')){getP(k).push({name:'',val:'',notes:''});save();render()}
- else if(a==='add'&&k==='ring'){S.ring.spells.push({name:'',level:1,charged:ringFits(-1,1),notes:''});save();render()}
- else if(a==='add'&&k==='staff'){S.staff.spells.push({name:'',cost:1,notes:''});save();render()}
- else if(a==='add'){const m={resources:{name:ui.resF&&ui.resF!=='all'?'Nuova '+(RES_TYPES.find(t=>t[0]===ui.resF)||[0,'risorsa'])[1].toLowerCase():'Nuova risorsa',type:ui.resF&&ui.resF!=='all'?ui.resF:'alt',max:1,used:0,reset:'long'},attacks:{name:'',hit:'',dmg:'',notes:''},spells:{name:'',level:1,cls:'Warlock',notes:''},items:{name:'',req:false,att:false,where:'',notes:'',lore:''},invocations:'',metamagic:'',summons:{name:'Nuova creatura',src:'',item:'',ac:10,hp:1,hpMax:1,speed:'9 m',ab:{str:10,dex:10,con:10,int:10,wis:10,cha:10},defs:'',senses:'',traits:'',actions:'',notes:''},history:{lv:tot()+1,take:'',date:today(),cls:'',hp:'',ch:'',note:''}};S[k].push(clone(m[k]));save();render()}
+ else if(a==='add'&&k==='ring'){S.ring.spells.push({id:SCHEMA.newId(),name:'',level:1,charged:ringFits(-1,1),notes:''});save();render()}
+ else if(a==='add'&&k==='staff'){S.staff.spells.push({id:SCHEMA.newId(),name:'',cost:1,notes:''});save();render()}
+ else if(a==='add'){const m={resources:{name:ui.resF&&ui.resF!=='all'?'Nuova '+(RES_TYPES.find(t=>t[0]===ui.resF)||[0,'risorsa'])[1].toLowerCase():'Nuova risorsa',type:ui.resF&&ui.resF!=='all'?ui.resF:'alt',max:1,used:0,reset:'long'},attacks:{name:'',hit:'',dmg:'',notes:''},spells:{name:'',level:1,cls:'Warlock',notes:''},items:{name:'',req:false,att:false,where:'',notes:'',lore:''},invocations:'',metamagic:'',summons:{name:'Nuova creatura',src:'',item:'',ac:10,hp:1,hpMax:1,speed:'9 m',ab:{str:10,dex:10,con:10,int:10,wis:10,cha:10},defs:'',senses:'',traits:'',actions:'',notes:''},history:{lv:tot()+1,take:'',date:today(),cls:'',hp:'',ch:'',note:''}};{const e=clone(m[k]);if(e&&typeof e==='object')e.id=SCHEMA.newId();S[k].push(e)}save();render()}
  else if(a==='del'){const[p,i]=k.split(':');if(/^dj\./.test(p))ui.dj={};if(p==='items'){const dit=S.items[+i];if(dit)S.resources=S.resources.filter(r=>r.item!==dit.id)}getP(p).splice(+i,1);save();render()}
  else if(a==='sort'){S.spells.sort((x,y)=>x.level-y.level||x.name.localeCompare(y.name));save();render()}
  else if(a==='plan'){const[lv,c]=k.split(':');S.scen[S.scenSel][lv]=c;save();render()}
@@ -1620,7 +2164,7 @@ async function levelUp(c){if(tot()>=20)return;const W=S.levels.warlock+(c==='W'?
 /* ---------- import / export ---------- */
 function download(name,blob){if(CL.dl){CL.dl.save({filename:name,data:blob}).catch(()=>{});return}const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
 const stamp=()=>today().replace(/-/g,'');
-function exportJson(){download(`alastor-config-${stamp()}.json`,new Blob([JSON.stringify(S,null,2)],{type:'application/json'}))}
+function exportJson(){download(`alastor-config-${stamp()}.json`,new Blob([JSON.stringify(Object.assign({},S,{meta:{appVersion:window.APP_VERSION,exportedAt:new Date().toISOString()}}),null,2)],{type:'application/json'}))}
 function importText(t){try{const o=JSON.parse(t);if(o.app!=='alastor-tracker')throw new Error('Non è una configurazione di questa app');S=merge(clone(DEFAULT),migrate(o));save();render();showToast('<b>Configurazione importata.</b>'+(CL.mode==='cloud'?' Salvataggio nel cloud in corso.':''))}catch(e){showToast('<b>Importazione non riuscita:</b> '+esc(e.message))}}
 function importJson(f){if(!f)return;const r=new FileReader();r.onload=()=>importText(r.result);r.readAsText(f)}
 function buildSheets(){const H=a=>a.map(v=>({v,s:1})),B=v=>({v,s:2}),Sx=v=>({v,s:3});const c=cur();const sl=c.sl;
@@ -1718,10 +2262,10 @@ cloudInit();
 
 /* ---------- navigazione tra sezioni (pulsante runico) ---------- */
 function FSL(){return [100,106,112,118,125]}
-function fsIdx(){var v=0;try{v=parseInt(localStorage.getItem('alastor-fs'),10)||0}catch(e){}return Math.max(0,Math.min(FSL().length-1,v))}
+function fsIdx(){var v=0;try{v=parseInt(storeGet('alastor-fs'),10)||0}catch(e){}return Math.max(0,Math.min(FSL().length-1,v))}
 function fsCtl(){var i=fsIdx();return '<div class="fsc"><span class="fsl">Testo</span><button type="button" data-fs="-"'+(i<=0?' disabled':'')+' aria-label="Riduci il testo">A−</button><button type="button" class="fsv" data-fs="0" title="Torna alla dimensione standard">'+FSL()[i]+'%</button><button type="button" data-fs="+"'+(i>=FSL().length-1?' disabled':'')+' aria-label="Ingrandisci il testo">A+</button></div>'}
 function applyFs(){document.documentElement.style.zoom=ui.tab==='stampa'||FSL()[fsIdx()]===100?'':String(FSL()[fsIdx()]/100);var n=document.querySelector('nav.top');if(n)document.body.style.setProperty('--navh',n.offsetHeight+'px')}
-document.addEventListener('click',function(e){var b=e.target.closest('[data-fs]');if(!b)return;var i=fsIdx();var d=b.dataset.fs;i=d==='+'?i+1:d==='-'?i-1:0;i=Math.max(0,Math.min(FSL().length-1,i));try{localStorage.setItem('alastor-fs',String(i))}catch(x){}applyFs();document.querySelectorAll('.fsc').forEach(function(c){c.outerHTML=fsCtl()});e.stopPropagation()},true);
+document.addEventListener('click',function(e){var b=e.target.closest('[data-fs]');if(!b)return;var i=fsIdx();var d=b.dataset.fs;i=d==='+'?i+1:d==='-'?i-1:0;i=Math.max(0,Math.min(FSL().length-1,i));try{storeSet('alastor-fs',String(i))}catch(x){}applyFs();document.querySelectorAll('.fsc').forEach(function(c){c.outerHTML=fsCtl()});e.stopPropagation()},true);
 document.addEventListener('pointerdown',e=>{const h=e.target.closest&&e.target.closest('.ordh');if(!h)return;const row=h.closest('.ordr'),list=row.parentNode;e.preventDefault();row.classList.add('drag');
  const mv=ev=>{const y=ev.clientY;for(const r of list.querySelectorAll('.ordr')){if(r===row)continue;const b=r.getBoundingClientRect();if(y>b.top&&y<b.bottom){const after=!!(row.compareDocumentPosition(r)&4);if(after&&y>b.top+b.height/2)list.insertBefore(row,r.nextSibling);else if(!after&&y<b.top+b.height/2)list.insertBefore(row,r);break}}};
  const up=()=>{document.removeEventListener('pointermove',mv);document.removeEventListener('pointerup',up);document.removeEventListener('pointercancel',up);row.classList.remove('drag');ordSave([...list.querySelectorAll('.ordr')].map(r=>r.dataset.id))};
@@ -1782,11 +2326,11 @@ function mobAtk(){const c=cur();return S.attacks.map((a,i)=>{const n=a.auto==='b
  return mrow('atk:'+i,`<span class="mn">${esc(a.name)}</span>`,`<span class="mb">${esc(a.hit||'')}</span><span class="mb d">${esc(a.dmg||'')}</span>`,det,'▾',true)}).join('')}
 function mobRing(){const R_=S.ring,used=R_.spells.reduce((n,x)=>n+(x.charged?Number(x.level)||0:0),0),over=used>R_.cap,w=itemInactiveFor('Anello');
  let seg='';for(let i=1;i<=(Number(R_.cap)||0);i++)seg+=`<i class="${i<=used?'f':''}"></i>`;
- const rows=R_.spells.map((x,i)=>{const sp=spInfo(x.name);const det=(sp?`<div class="mini"><b>${esc(sp[0])}</b> · ${esc(sp[1])}</div>${esc(sp[2])}`:'')+(x.notes?`<div class="mnote">${esc(x.notes)}</div>`:'');
+ const rows=R_.spells.map((x,i)=>{const sp=spInfo(x.name);const det=spMeta(x.name)+(sp?`<div class="mini"><b>${esc(sp[0])}</b> · ${esc(sp[1])}</div>${esc(sp[2])}`:'')+(x.notes?`<div class="mnote">${esc(x.notes)}</div>`:'');
   return mrow('ring:'+i,`<span class="lvb">${x.level}°</span><span class="mn">${esc(x.name)}</span>`,`<button type="button" class="tg${x.charged?' on':''}" data-act="ringtog" data-k="${i}">${x.charged?'Carico':'Vuoto'}</button>`,det)}).join('');
  return`<div class="mbox"><div class="mt">Anello</div>${w?'<div class="warn">⚠ Non sintonizzato</div>':''}<div class="gl"><b${over?' style="color:#9a1c0c"':''}>${used}</b><span>/ ${R_.cap}</span><span class="gseg">${seg}</span></div>${rows}</div>`}
 function mobStaff(){const T=S.staff,rem=Math.max(0,(Number(T.max)||0)-(Number(T.used)||0)),w=itemInactiveFor('Bastone');
- const rows=T.spells.map((x,i)=>{const sp=spInfo(x.name);const det=(sp?`<div class="mini"><b>${esc(sp[0])}</b> · ${esc(sp[1])}</div>${esc(sp[2])}`:'')+(x.notes?`<div class="mnote">${esc(x.notes)}</div>`:'');
+ const rows=T.spells.map((x,i)=>{const sp=spInfo(x.name);const det=spMeta(x.name)+(sp?`<div class="mini"><b>${esc(sp[0])}</b> · ${esc(sp[1])}</div>${esc(sp[2])}`:'')+(x.notes?`<div class="mnote">${esc(x.notes)}</div>`:'');
   return mrow('stf:'+i,`<span class="lvb c">${x.cost}</span><span class="mn">${esc(x.name)}</span>`,`<button type="button" class="b sm w0" data-act="staff" data-k="cast:${i}" ${rem<(Number(x.cost)||0)||w?'disabled':''}>Lancia</button>`,det)}).join('');
  return`<div class="mbox"><div class="mt">${esc(T.name)}</div>${w?'<div class="warn">⚠ Non sintonizzato</div>':''}<div class="gl"><b>${rem}</b><span>/ ${Number(T.max)||0}</span></div><div>${pips(Number(T.max)||0,Number(T.used)||0,'staff')}</div>
  <div class="pfr" style="margin-top:6px"><span class="pl">Recupero</span><input type="number" id="stfAmt" value="1" min="1" class="hpa"><button class="b alt sm w0" data-act="staff" data-k="rec">+ cariche</button><button class="b alt sm w0" data-act="staff" data-k="full">Tutte</button></div>${rows}</div>`}
@@ -1794,11 +2338,11 @@ function mobSpells(){let h='',last=-1;
  const ord=S.spells.map((x,i)=>i).sort((p,q)=>S.spells[p].level-S.spells[q].level||S.spells[p].name.localeCompare(S.spells[q].name));
  ord.forEach(i=>{const x=S.spells[i];if(x.level!==last){last=x.level;h+=`<div class="mgh">${x.level===0?'Trucchetti':ORD[x.level]+' livello'}</div>`}
   const fr=FREE_RES(x),sp=spInfo(x.name);const f=/Rituale/.test(fr)?'Rituale':/1\/riposo breve/.test(fr)?'1/breve':/1\/riposo lungo/.test(fr)?'1/lungo':/volontà/.test(fr)?'∞':'';
-  const det=(sp?`<div class="mini"><b>${esc(sp[0])}</b> · ${esc(sp[1])}</div>${esc(sp[2])}`:'<span class="mini">Nessuna descrizione salvata.</span>')+(x.notes?`<div class="mnote">${esc(x.notes)}</div>`:'');
+  const det=spMeta(x.name)+(sp?`<div class="mini"><b>${esc(sp[0])}</b> · ${esc(sp[1])}</div>${esc(sp[2])}`:'<span class="mini">Nessuna descrizione salvata.</span>')+(x.notes?`<div class="mnote">${esc(x.notes)}</div>`:'');
   h+=mrow('sp:'+i,`<span class="mn">${esc(x.name)}</span>`,f?`<span class="mb f">${f}</span>`:'',det)});
  const lst=(path,title)=>{const a=getP(path);return`<div class="mgh">${title} (${a.length})</div>`+a.map((v,i)=>{const ds=descOf(path,v);const cst=path==='metamagic'?(()=>{const q=metaCost(v);return q==null?'':`<span class="mb f">${typeof q==='number'?q+' PS':q}</span>`})():'';return mrow(path+':'+i,`<span class="mn">${esc(v)}</span>`,cst,ds)}).join('')};
  return h+lst('invocations','Suppliche')+lst('metamagic','Metamagia')}
-function mobFeats(fd){return fd.map(([t,arr])=>`<div class="mgh">${t}</div>`+arr.map(([n,tx,tag],i)=>mrow('ft:'+t+i,`<span class="mn">${esc(n)}</span>`,tag?`<span class="mb f">${esc(tag)}</span>`:'',esc(tx)||'<span class="mini">Nessuna descrizione.</span>')).join('')).join('')}
+function mobFeats(fd){return fd.map(([t,arr])=>`<div class="mgh">${t}</div>`+arr.map(([n,tx,tag],i)=>mrow('ft:'+t+i,`<span class="mn">${esc(n)}${enT(n)}</span>${srcB(n)}`,tag?`<span class="mb f">${esc(tag)}</span>`:'',esc(tx)||'<span class="mini">Nessuna descrizione.</span>')).join('')).join('')}
 function mobItems(){return`${ui.attWarn?`<div class="warn">${esc(ui.attWarn)}</div>`:''}<div class="mini2">Sintonie attive: <b data-calc="attcount"></b> / 3</div>`+S.items.map((it,i)=>{
  const rr=S.resources.find(r=>r.item===it.id),ri=S.resources.indexOf(rr),mx=rr?(Number(rr.max)||0):0,out=rr&&mx>0&&(Number(rr.used)||0)>=mx;const det=(rr?`<div class="pfr"><span class="pl">Disponibili</span>${stp('resources.'+ri+'.max',mx)}</div>`:'')+kv('Dove',it.where)+(it.notes?`<div class="mnote">${esc(it.notes)}</div>`:'')+(it.lore?`<div class="mnote">${esc(it.lore)}</div>`:'');
  const at=(rr?`<span class="mb${out?' out':''}">${Math.max(0,mx-(Number(rr.used)||0))}/${mx}</span>`:'')+favBtn(i)+(it.req?`<button type="button" class="tg${it.att?' on':''}" data-act="itematt" data-k="${i}">${it.att?'Attivo':'Non att.'}</button>`:'');
@@ -1886,7 +2430,7 @@ function chipify(h){const W=/^(Suppliche|Evocazioni)/,S=/^Metamagia/;
   const chip=k==='W'?'<span class="cp cw">War</span>':k==='S'?'<span class="cp cs">Str</span>':'<span class="cp cw">War</span><span class="cp cs">Str</span>';
   return'<div class="pt">'+t+'<span class="cps">'+chip+'</span></div>'})}
 </script>
-<script id="appver-js">window.APP_VERSION='2026.12.21-1916 beta'</script><script>(function(){var V=window.APP_VERSION;
+<script id="appver-js">window.APP_VERSION='2026.12.21-2146 beta'</script><script>(function(){var V=window.APP_VERSION;
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',function(){navigator.serviceWorker.register('sw.js')});
 // barra fissa in alto quando c'è una versione più recente
 function bar(){if(document.getElementById('updbar'))return;var d=document.createElement('div');d.id='updbar';d.setAttribute('style','position:fixed;top:0;left:0;right:0;z-index:99999;background:#5b3a8c;color:#fff;padding:10px 12px;display:flex;gap:10px;align-items:center;justify-content:center;font:600 15px system-ui;box-shadow:0 2px 8px #0008;padding-top:max(10px,env(safe-area-inset-top))');d.innerHTML='<span>Nuova versione disponibile</span><button style="font:inherit;padding:6px 14px;border-radius:8px;border:0;background:#fff;color:#2a1450">Ricarica</button>';d.querySelector('button').onclick=function(){location.reload()};document.body.appendChild(d)}

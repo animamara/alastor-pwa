@@ -1504,7 +1504,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCallout()});
 /* ---------- render ---------- */
 function render(){ensureLinks();closeCallout();if(isSimple()&&(ui.tab==='prog'||ui.tab==='diario'))ui.tab='scheda';document.body.dataset.bg=bgPref;const sdOpen=$$('details.sd').map(d=>d.open);document.body.classList.toggle('simple',isSimple());document.body.classList.toggle('printing',ui.tab==='stampa');const y=window.scrollY;
  const v={scheda:viewScheda,prog:viewProg,guida:viewGuida,diario:viewDiario,stampa:viewStampa,dati:viewDati}[ui.tab]();
- $$('.xbar,.mkt').forEach(e=>e.parentNode.removeChild(e));document.body.classList.toggle('mobsch',isMobSch()&&(!S.mob||S.mob.bar!==false));document.body.classList.toggle('mobuse',isMobSch());$('#app').innerHTML=nav()+(ui.tab==='stampa'?chipify(v):`<div class="page">${v}</div>`);applyFs();addInfoButtons();wrapNotes();addSecBar();addMobBar();addNavFab();applyUseMode();{const n=document.querySelector('nav.top');if(n)document.body.style.setProperty('--navh',n.offsetHeight+'px')}derived();$$('details.sd').forEach((d,i)=>{if(sdOpen.length===$$('details.sd').length&&sdOpen[i])d.open=true});fitSheets();window.scrollTo(0,y);if(ui.find)applyFind(true)}
+ $$('.xbar,.mkt').forEach(e=>e.parentNode.removeChild(e));document.body.classList.toggle('mobsch',isMobSch());document.body.classList.toggle('mobuse',isMobSch());$('#app').innerHTML=nav()+(ui.tab==='stampa'?chipify(v):`<div class="page">${v}</div>`);applyFs();addInfoButtons();wrapNotes();addSecBar();addMobBar();addNavFab();applyUseMode();{const n=document.querySelector('nav.top');if(n)document.body.style.setProperty('--navh',n.offsetHeight+'px')}derived();$$('details.sd').forEach((d,i)=>{if(sdOpen.length===$$('details.sd').length&&sdOpen[i])d.open=true});fitSheets();window.scrollTo(0,y);if(ui.find)applyFind(true)}
 const bxk=()=>ui.tab+'|'+(ui.tab==='guida'?ui.ref:'');
 function pageBoxes(){const pg=document.querySelector('#app .page');if(!pg||ui.tab==='scheda')return[];return[...pg.querySelectorAll('.box')].filter(b=>b.querySelector(':scope>h3,:scope>h2'))}
 function pageHeads(){const pg=document.querySelector('#app .page');if(!pg||ui.tab==='scheda')return[];return[...pg.children].filter(e=>e.tagName==='H2')}
@@ -1743,7 +1743,8 @@ function navGo(id){const d=document.querySelector('details.sec[data-sec="'+id+'"
  const mk=document.querySelector('.mkt'),nv=document.querySelector('nav.top');
  const off=isSimple()?(mk?mk.offsetHeight+8:58):(nv?nv.offsetHeight+46:100);
  requestAnimationFrame(()=>window.scrollTo({top:d.getBoundingClientRect().top+window.scrollY-off,behavior:isSimple()?'auto':'smooth'}))}
-function addMobBar(){if(!isMobSch()||(S.mob&&S.mob.bar===false))return;const c=cur();
+function addMobBar(){if(!isMobSch())return;const c=cur();
+ if(S.mob&&S.mob.bar===false){const w=document.createElement('div');w.className='mkt noprint';w.innerHTML='<div class="r1"><span class="nm">'+esc(S.info.name)+'</span><span class="lv"><span data-calc="summary"></span></span></div>';document.body.appendChild(w);document.body.style.setProperty('--mkh',w.offsetHeight+'px');return}
  const pr=c.pn?'<span class="ml">Patto</span>'+pips(c.pn,S.slotsUsed.pact,'pact'):'';
  let st='';for(let i=0;i<9;i++)if(c.sl[i])st+='<span class="ml">'+ORD[i+1]+'</span>'+pips(c.sl[i],S.slotsUsed.s[i],'slot:'+i);
  const w=document.createElement('div');w.className='mkt noprint';
@@ -1884,7 +1885,7 @@ function chipify(h){const W=/^(Suppliche|Evocazioni)/,S=/^Metamagia/;
   const chip=k==='W'?'<span class="cp cw">War</span>':k==='S'?'<span class="cp cs">Str</span>':'<span class="cp cw">War</span><span class="cp cs">Str</span>';
   return'<div class="pt">'+t+'<span class="cps">'+chip+'</span></div>'})}
 </script>
-<script id="appver-js">window.APP_VERSION='2026.12.21-1904 beta'</script><script>(function(){var V=window.APP_VERSION;
+<script id="appver-js">window.APP_VERSION='2026.12.21-1906 beta'</script><script>(function(){var V=window.APP_VERSION;
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',function(){navigator.serviceWorker.register('sw.js')});
 // barra fissa in alto quando c'è una versione più recente
 function bar(){if(document.getElementById('updbar'))return;var d=document.createElement('div');d.id='updbar';d.setAttribute('style','position:fixed;top:0;left:0;right:0;z-index:99999;background:#5b3a8c;color:#fff;padding:10px 12px;display:flex;gap:10px;align-items:center;justify-content:center;font:600 15px system-ui;box-shadow:0 2px 8px #0008;padding-top:max(10px,env(safe-area-inset-top))');d.innerHTML='<span>Nuova versione disponibile</span><button style="font:inherit;padding:6px 14px;border-radius:8px;border:0;background:#fff;color:#2a1450">Ricarica</button>';d.querySelector('button').onclick=function(){location.reload()};document.body.appendChild(d)}

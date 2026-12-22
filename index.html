@@ -627,6 +627,35 @@ body.simple[data-bg]{background-attachment:scroll}
 .dj-ses .r4{display:grid;grid-template-columns:70px 1fr 1fr 90px;gap:6px}
 .dj-ses .r2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 @media print{.dj-card,.dj-ses,.dj-dash{display:none!important}}
+/* ---------- fight mode (smartphone) ---------- */
+body.fight nav.top,body.fight .nvf{display:none!important}
+.nvf .nvp button.nvfight{grid-column:1/-1;background:#8b2a18;border-color:#e69a28;justify-content:center;font-weight:bold}
+.nvfight .fgi{font-size:18px}
+.fight{padding-bottom:84px}
+.fight .fhd{position:sticky;top:0;z-index:30;display:flex;justify-content:space-between;align-items:center;gap:8px;background:linear-gradient(#7a2416,#58180d);border-bottom:3px solid #e69a28;color:#f7ebd7;padding:8px 10px;margin:0 -8px 8px}
+.fight .fnm{font-family:MedievalSharp,serif;font-size:21px;line-height:1.1}.fight .fnm small{display:block;font-family:inherit;font-size:11px;opacity:.85}
+.fight .fchip{background:transparent;color:#f7ebd7;border:1px solid #d9b45a;border-radius:16px;padding:8px 12px;font-size:13px;min-height:44px;cursor:pointer}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.fb{background:#fbf3df;border:2px solid #b89545;border-radius:12px;padding:8px;text-align:center;min-width:0}
+.fb.wide{grid-column:1/-1}.fb.hot{border-color:#8b2a18}
+.fl{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#7a5a24}
+.fnum{font-size:44px;font-weight:bold;line-height:1.05}.fnum.s{font-size:32px}.fnum small{font-size:.45em;font-weight:normal}
+.fsub{font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:#7a5a24}
+.fpf{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.fbtn{width:62px;height:62px;border-radius:50%;border:0;color:#fff;font-size:32px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:0 0 auto}
+.fbtn.dn{background:#8b2a18}.fbtn.up{background:#2f6b3a}.fpf.sm .fbtn{width:48px;height:48px;font-size:26px}
+.fbar{height:12px;background:#d8c9a5;border-radius:6px;margin-top:4px;overflow:hidden}.fbar i{display:block;height:100%;background:#a3321f}
+.ftri{display:flex;justify-content:space-around;gap:4px}.ftri b{display:block;font-size:26px;line-height:1.1}.ftri span{font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:#7a5a24}
+.fpips{display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:4px}
+.fight .pip{width:30px;height:30px}.fight .pips{display:flex;gap:7px;flex-wrap:wrap;justify-content:center}
+.fight .frw{display:flex;align-items:center;gap:8px;justify-content:center}.fight .frw b{width:26px;font-size:16px}
+.fdock{position:fixed;left:0;right:0;bottom:0;z-index:35;display:flex;justify-content:space-around;gap:8px;background:linear-gradient(#7a2416,#58180d);border-top:3px solid #e69a28;padding:10px 12px 14px}
+.fdock button{flex:1;background:transparent;color:#f7ebd7;border:1px solid #d9b45a;border-radius:12px;padding:12px 8px;font-size:14px;min-height:48px;cursor:pointer}
+@media print{.fight,.fdock{display:none!important}}
+body.fight #fbtn,.fight .ib{display:none!important}
+.fight .fbtn{font-size:34px!important;padding:0!important;min-height:0!important}
+.fight .fpf.sm .fbtn{font-size:28px!important}
+body.simple.mobsch.fight .page{padding-top:0}
 </style></head>
 <body><div id="app"></div>
 <script>/* Dati congelati per le migrazioni v1->v16. Generato da tools/dump_frozen.mjs dal file baseline: NON modificare a mano.
@@ -1573,7 +1602,7 @@ function statTxt(){if(CL.mode==='cloud'){if(CL.err)return'☁ Errore cloud: ripr
 function setStat(){const el=document.querySelector('.saved');if(el)el.textContent=statTxt()}
 function saveLocal(){try{storeSet(KEY,JSON.stringify(S))}catch(e){}}
 function save(){SCHEMA.assignIds(S);savedAt=new Date().toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'});saveLocal();CL.dirty=true;cloudSched();setStat()}
-const ui={printState:false,tab:'scheda',ref:'S',open:{},onlyMine:false,editRef:false};
+const ui={printState:false,tab:'scheda',ref:'S',open:{},onlyMine:false,editRef:false};try{ui.fight=storeGet('alastor-tracker-fight')==='1'}catch(e){}
 let bgPref='xhorhas';try{bgPref=storeGet(BKEY)||'xhorhas'}catch(e){}
 let bgAlpha=0.68;try{const v=parseFloat(storeGet(AKEY));if(v>=0.15&&v<=0.97)bgAlpha=Math.max(0.6,v)}catch(e){}
 function applyAlpha(){document.body.style.setProperty('--pa',bgAlpha);document.body.style.setProperty('--ba',Math.min(1,bgAlpha*0.85+0.05).toFixed(2))}
@@ -2047,8 +2076,8 @@ function addInfoButtons(){if(ui.tab==='stampa')return;$$('[data-calc],[data-expl
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCallout()});
 
 /* ---------- render ---------- */
-function render(){ensureLinks();closeCallout();if(isSimple()&&(ui.tab==='prog'||ui.tab==='diario'))ui.tab='scheda';document.body.dataset.bg=bgPref;const sdOpen=$$('details.sd').map(d=>d.open);document.body.classList.toggle('simple',isSimple());document.body.classList.toggle('printing',ui.tab==='stampa');const y=window.scrollY;
- const v={scheda:viewScheda,prog:viewProg,guida:viewGuida,diario:viewDiario,stampa:viewStampa,dati:viewDati}[ui.tab]();
+function render(){ensureLinks();closeCallout();if(isSimple()&&(ui.tab==='prog'||ui.tab==='diario'))ui.tab='scheda';document.body.dataset.bg=bgPref;const sdOpen=$$('details.sd').map(d=>d.open);document.body.classList.toggle('simple',isSimple());document.body.classList.toggle('fight',isFight());document.body.classList.toggle('printing',ui.tab==='stampa');const y=window.scrollY;
+ const v={scheda:()=>isFight()?viewFight():viewScheda(),prog:viewProg,guida:viewGuida,diario:viewDiario,stampa:viewStampa,dati:viewDati}[ui.tab]();
  $$('.xbar,.mkt').forEach(e=>e.parentNode.removeChild(e));document.body.classList.toggle('mobsch',isMobSch());document.body.classList.toggle('mobuse',isMobSch());$('#app').innerHTML=nav()+(ui.tab==='stampa'?chipify(v):`<div class="page">${v}</div>`);applyFs();addInfoButtons();wrapNotes();addSecBar();addMobBar();addNavFab();applyUseMode();{const n=document.querySelector('nav.top');if(n)document.body.style.setProperty('--navh',n.offsetHeight+'px')}derived();$$('details.sd').forEach((d,i)=>{if(sdOpen.length===$$('details.sd').length&&sdOpen[i])d.open=true});fitSheets();window.scrollTo(0,y);if(ui.find)applyFind(true)}
 const bxk=()=>ui.tab+'|'+(ui.tab==='guida'?ui.ref:'');
 function pageBoxes(){const pg=document.querySelector('#app .page');if(!pg||ui.tab==='scheda')return[];return[...pg.querySelectorAll('.box')].filter(b=>b.querySelector(':scope>h3,:scope>h2'))}
@@ -2093,6 +2122,7 @@ document.addEventListener('click',e=>{if(calloutFor&&!e.target.closest('#callout
  if(a==='tab'){ui.tab=k;render();window.scrollTo(0,0)}
  else if(a==='bg'){bgPref=k;try{storeSet(BKEY,bgPref)}catch(x){}document.body.dataset.bg=bgPref}
  else if(a==='layout'){layoutPref={auto:'simple',simple:'full',full:'auto'}[layoutPref];try{storeSet(LKEY,layoutPref)}catch(x){}render()}
+ else if(a==='fighton'||a==='fightoff'){ui.fight=a==='fighton';try{storeSet('alastor-tracker-fight',ui.fight?'1':'0')}catch(x){}render();window.scrollTo(0,0)}
  else if(a==='explain'){openCallout(el,k)}
  else if(a==='closecall'){closeCallout()}
  else if(a==='doprint'){window.print()}
@@ -2270,9 +2300,9 @@ document.addEventListener('pointerdown',e=>{const h=e.target.closest&&e.target.c
  const mv=ev=>{const y=ev.clientY;for(const r of list.querySelectorAll('.ordr')){if(r===row)continue;const b=r.getBoundingClientRect();if(y>b.top&&y<b.bottom){const after=!!(row.compareDocumentPosition(r)&4);if(after&&y>b.top+b.height/2)list.insertBefore(row,r.nextSibling);else if(!after&&y<b.top+b.height/2)list.insertBefore(row,r);break}}};
  const up=()=>{document.removeEventListener('pointermove',mv);document.removeEventListener('pointerup',up);document.removeEventListener('pointercancel',up);row.classList.remove('drag');ordSave([...list.querySelectorAll('.ordr')].map(r=>r.dataset.id))};
  document.addEventListener('pointermove',mv);document.addEventListener('pointerup',up);document.addEventListener('pointercancel',up)});
-function addNavFab(){if(typeof NAVLAB==='undefined')return;$$('.nvf').forEach(e=>e.parentNode.removeChild(e));if(ui.tab!=='scheda')return;
+function addNavFab(){if(typeof NAVLAB==='undefined')return;$$('.nvf').forEach(e=>e.parentNode.removeChild(e));if(ui.tab!=='scheda'||isFight())return;
  const w=document.createElement('div');w.className='nvf noprint';
- w.innerHTML='<div class="nvp" hidden>'+['pf'].concat(ordList(ordMode())).map(k=>NAVLAB.find(x=>x[0]===k)).filter(x=>x&&document.querySelector('details.sec[data-sec="'+x[0]+'"]')).map(([k,l])=>'<button type="button" data-nv="'+k+'">'+navSvg(k,22)+'<span>'+l+'</span></button>').join('')+fsCtl()+'</div><button type="button" class="nvb" data-nvt="1" aria-label="Sezioni" title="Vai a una sezione">'+navSvg('abil',28)+'</button>';
+ w.innerHTML='<div class="nvp" hidden>'+['pf'].concat(ordList(ordMode())).map(k=>NAVLAB.find(x=>x[0]===k)).filter(x=>x&&document.querySelector('details.sec[data-sec="'+x[0]+'"]')).map(([k,l])=>'<button type="button" data-nv="'+k+'">'+navSvg(k,22)+'<span>'+l+'</span></button>').join('')+(isSimple()?'<button type="button" data-act="fighton" class="nvfight"><span class="fgi">⚔</span><span>Combattimento</span></button>':'')+fsCtl()+'</div><button type="button" class="nvb" data-nvt="1" aria-label="Sezioni" title="Vai a una sezione">'+navSvg('abil',28)+'</button>';
  document.body.appendChild(w);navMark()}
 function navMark(){const w=document.querySelector('.nvf');if(!w)return;let cur=null;for(const d of document.querySelectorAll('details.sec[data-sec]')){const r=d.getBoundingClientRect();if(r.bottom>((document.querySelector('.mkt')||{}).offsetHeight||0)+90){cur=d.dataset.sec;break}}
  w.querySelectorAll('.nvp button').forEach(b=>b.classList.toggle('on',b.dataset.nv===cur));const b=w.querySelector('.nvb');if(b&&cur&&NAVIC[cur])b.innerHTML=navSvg(cur,28)}
@@ -2288,7 +2318,7 @@ function navGo(id){const d=document.querySelector('details.sec[data-sec="'+id+'"
  const mk=document.querySelector('.mkt'),nv=document.querySelector('nav.top');
  const off=isSimple()?(mk?mk.offsetHeight+8:58):(nv?nv.offsetHeight+46:100);
  requestAnimationFrame(()=>window.scrollTo({top:d.getBoundingClientRect().top+window.scrollY-off,behavior:isSimple()?'auto':'smooth'}))}
-function addMobBar(){if(!isMobSch())return;const c=cur();
+function addMobBar(){if(!isMobSch()||isFight())return;const c=cur();
  if(S.mob&&S.mob.bar===false){const w=document.createElement('div');w.className='mkt mkmin noprint';w.innerHTML='<div class="r1"><span class="nm">'+esc(S.info.name)+'</span><span class="lv"><span data-calc="summary"></span></span></div>';document.body.appendChild(w);document.body.style.setProperty('--mkh',w.offsetHeight+'px');return}
  const pr=c.pn?'<span class="ml">Patto</span>'+pips(c.pn,S.slotsUsed.pact,'pact'):'';
  let st='';for(let i=0;i<9;i++)if(c.sl[i])st+='<span class="ml">'+ORD[i+1]+'</span>'+pips(c.sl[i],S.slotsUsed.s[i],'slot:'+i);
@@ -2387,6 +2417,34 @@ function mobSlotRes(){const c=cur();const resF=ui.resF||'all';
   return`<div class="mres${max<=4?' sm':''} rs-${KIND[r.type||'alt']}${max>0&&used>=max?' out':''}"><div class="mrn${inact?' dim':''}">${esc(r.name)}${inact?' ⚠':''} <span class="mrr">${RS[r.reset]||''}</span></div><div class="mrc">${ctl}</div></div>`}).join('');
  return h}
 
+/* ---------- fight mode (smartphone): vista iniziale, passo 1 del piano in docs/fight-mode-piano.md ---------- */
+function isFight(){return !!ui.fight&&isMobSch()}
+function fbox(label,inner,cls){return`<div class="fb${cls?' '+cls:''}"><div class="fl">${label}</div>${inner}</div>`}
+function fstep(path,d,txt,cls){return`<button type="button" class="fbtn${cls?' '+cls:''}" data-act="step" data-k="${path}:${d}" aria-label="${d>0?'Aumenta':'Diminuisci'}">${txt}</button>`}
+function fres(re){const i=S.resources.findIndex(r=>re.test(r.name));return i<0?null:{i,r:S.resources[i]}}
+function viewFight(){const c=cur();
+ const hpMax=Number(S.hp.max)||0,hpCur=Number(S.hp.cur)||0,pct=hpMax>0?Math.max(0,Math.min(100,Math.round(hpCur/hpMax*100))):0;
+ const head=`<div class="fhd"><div class="fnm">${esc(S.info.name)}<small data-calc="summary"></small></div><button type="button" class="fchip" data-act="fightoff" aria-label="Esci dalla modalità combattimento">⚔ Combattimento · ON ✕</button></div>`;
+ const pf=fbox('Punti ferita',`<div class="fpf">${fstep('hp.cur',-1,'−','dn')}<div class="fnum">${hpCur}<small> / ${hpMax}</small></div>${fstep('hp.cur',1,'+','up')}</div><div class="fbar"><i style="width:${pct}%"></i></div><div class="fsub">Temporanei ${Number(S.hp.temp)||0}</div>`,'wide');
+ const ca=fbox('CA','<div class="fnum" data-calc="ac"></div>');
+ const cd=fbox('CD incantesimi','<div class="fnum" data-calc="dc"></div><div class="fsub">attacco <span data-calc="atk"></span></div>');
+ const ini=fbox('Iniziativa','<div class="fnum" data-calc="init"></div><div class="fsub">bonus</div>');
+ const hasAg=(S.invocations||[]).indexOf('Deflagrazione agonizzante')>=0;
+ const bl=(S.attacks||[]).find(a=>a.auto==='beams');
+ const ag=bl?fbox(hasAg?'Deflagrazione agonizzante':esc(bl.name),`<div class="ftri"><div><b>${esc(bl.hit||'')}</b><span>attacco</span></div><div><b>${c.beams}</b><span>raggi</span></div><div><b>${esc(String(bl.dmg||'').replace(/ per raggio/,''))}</b><span>a raggio</span></div></div>`,'wide hot'):'';
+ const patto=c.pn?fbox(`Slot del Patto · ${c.pl}° livello`,`<div class="fpips">${pips(c.pn,S.slotsUsed.pact,'pact')}</div>`,'wide'):'';
+ let sl='';for(let i=0;i<9;i++)if(c.sl[i])sl+=`<div class="frw"><b>${ORD[i+1]}</b>${pips(c.sl[i],S.slotsUsed.s[i],'slot:'+i)}</div>`;
+ const strg=sl?fbox('Slot da stregone',`<div class="fpips">${sl}</div>`,'wide'):'';
+ const ps=fres(/^Punti stregoneria/)||null;let psb='';
+ if(ps&&c.sp>0){const used=Number(ps.r.used)||0,rem=Math.max(0,c.sp-used);psb=fbox('Punti stregoneria',`<div class="fpf sm">${fstep('resources.'+ps.i+'.used',1,'−','dn')}<div class="fnum s">${rem}<small> / ${c.sp}</small></div>${fstep('resources.'+ps.i+'.used',-1,'+','up')}</div>`)}
+ const fo=fres(/^Fortuna dell'Oscuro/);const fob=fo?fbox("Fortuna dell'Oscuro",`<div class="fpips">${pips(Number(fo.r.max)||0,Number(fo.r.used)||0,'res:'+fo.i)}</div><div class="fsub">d10 · 1/breve</div>`):'';
+ const R_=S.ring,rUsed=R_.spells.reduce((n,x)=>n+(x.charged?Number(x.level)||0:0),0);
+ const ring=fbox('Anello · livelli',`<div class="fnum s">${rUsed}<small> / ${Number(R_.cap)||0}</small></div>`);
+ const T=S.staff,rem=Math.max(0,(Number(T.max)||0)-(Number(T.used)||0));
+ const stf=fbox('Bastone · cariche',`<div class="fnum s">${rem}<small> / ${Number(T.max)||0}</small></div>`);
+ return`<div class="fight">${head}<div class="fgrid">${pf}${ca}${cd}${ini}${ag}${patto}${strg}${psb}${fob}${ring}${stf}</div></div>
+ <div class="fdock noprint"><button type="button" data-act="rest" data-k="short">Riposo breve</button><button type="button" data-act="rest" data-k="long">Riposo lungo</button></div>`}
+
 function guessType(n){n=String(n||'');return/pozion/i.test(n)?'poz':/pergamen/i.test(n)?'perg':/munizion|frecc|dardi|quadrell/i.test(n)?'mun':'ogg'}
 function resIsFav(r){return !!(r&&r.item&&S.items.some(it=>it.id===r.item&&it.fav&&!isSpecialItem(it)))}
 function ensureLinks(){if(!S.ord)S.ord={sep:false,d:[],m:[]};let ch=false;if(!S.fixRuid){(S.attacks||[]).forEach(a=>{if(/ruidium/i.test(a.name||'')&&/psichic/i.test(a.dmg||'')){a.dmg=String(a.dmg).replace(/\s*\+\s*\d+d\d+\s*psichici/i,'').trim();ch=true}});['printSnap','printPrev'].forEach(k=>{if(S[k]&&typeof S[k].html==='string')S[k].html=S[k].html.split('1d6+3 taglio + 2d6 psichici').join('1d6+3 taglio')});S.fixRuid=1;ch=true}S.items.forEach(it=>{if(!it.id){it.id='i'+Math.random().toString(36).slice(2,9);ch=true}});
@@ -2430,7 +2488,7 @@ function chipify(h){const W=/^(Suppliche|Evocazioni)/,S=/^Metamagia/;
   const chip=k==='W'?'<span class="cp cw">War</span>':k==='S'?'<span class="cp cs">Str</span>':'<span class="cp cw">War</span><span class="cp cs">Str</span>';
   return'<div class="pt">'+t+'<span class="cps">'+chip+'</span></div>'})}
 </script>
-<script id="appver-js">window.APP_VERSION='2026.12.21-2146 beta'</script><script>(function(){var V=window.APP_VERSION;
+<script id="appver-js">window.APP_VERSION='2026.12.22-0050 beta'</script><script>(function(){var V=window.APP_VERSION;
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',function(){navigator.serviceWorker.register('sw.js')});
 // barra fissa in alto quando c'è una versione più recente
 function bar(){if(document.getElementById('updbar'))return;var d=document.createElement('div');d.id='updbar';d.setAttribute('style','position:fixed;top:0;left:0;right:0;z-index:99999;background:#5b3a8c;color:#fff;padding:10px 12px;display:flex;gap:10px;align-items:center;justify-content:center;font:600 15px system-ui;box-shadow:0 2px 8px #0008;padding-top:max(10px,env(safe-area-inset-top))');d.innerHTML='<span>Nuova versione disponibile</span><button style="font:inherit;padding:6px 14px;border-radius:8px;border:0;background:#fff;color:#2a1450">Ricarica</button>';d.querySelector('button').onclick=function(){location.reload()};document.body.appendChild(d)}

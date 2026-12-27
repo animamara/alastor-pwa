@@ -1865,7 +1865,7 @@ function viewTesoro(){
 function viewSummons(){const ps=ui.printState;
  const cards=S.summons.map((m,i)=>{const warn=m.item&&itemInactiveFor(m.item);
   const abl=ABIL.map(([k])=>`<div style="text-align:center"><div class="mini al">${k.toUpperCase()}</div><input type="number" inputmode="numeric" data-b="summons.${i}.ab.${k}" data-num="1" value="${esc(m.ab[k])}" style="padding:2px 0"><div><b data-calc="smod:${i}.${k}"></b></div></div>`).join('');
-  return`<div class="box smc"><div class="row" style="flex-wrap:nowrap"><input data-b="summons.${i}.name" value="${esc(m.name)}" style="font-weight:bold;font-size:16px"><button class="x" data-act="del" data-k="summons:${i}">✕</button></div>
+  return`<div class="box smc"><div class="row" style="flex-wrap:nowrap"><input data-b="summons.${i}.name" value="${esc(m.name)}" style="font-weight:bold;font-size:16px"><button class="x noprint" data-act="summmv" data-k="${i}:-1" title="Sposta su (più in alto = stampata per prima)"${i===0?' disabled':''}>▲</button><button class="x noprint" data-act="summmv" data-k="${i}:1" title="Sposta giù"${i===S.summons.length-1?' disabled':''}>▼</button><button class="x" data-act="del" data-k="summons:${i}">✕</button></div>
   <input data-b="summons.${i}.src" value="${esc(m.src)}" class="mini" placeholder="Fonte">
   ${warn?'<div class="mini" style="color:#9a1c0c"><b>⚠ L\'oggetto che la evoca non è sintonizzato: non utilizzabile.</b></div>':''}
   <div class="grid g3 sm-st" style="gap:6px;margin:6px 0"><div class="stat"><div class="lbl">CA</div><input type="number" inputmode="numeric" data-b="summons.${i}.ac" data-num="1" value="${esc(m.ac)}"></div>
@@ -1873,7 +1873,7 @@ function viewSummons(){const ps=ui.printState;
    <div class="stat"><div class="lbl">Velocità</div><input data-b="summons.${i}.speed" value="${esc(m.speed)}"></div></div>
   <div class="grid g6 sm-ab" style="gap:4px">${abl}</div>
   ${[['defs','Difese',2],['senses','Sensi e linguaggi',2],['traits','Tratti',4],['actions','Azioni',3],['notes','Note',2]].map(([f,l,r])=>`<label class="f" style="margin-top:4px">${l}</label><textarea data-b="summons.${i}.${f}" rows="${r}">${esc(m[f]||'')}</textarea>`).join('')}</div>`}).join('');
- return`${summWarn()}<div class="mini">Schede sintetiche delle creature che evochi o controlli. La stampa ne riporta al massimo 3 (famiglio + 2 seguaci). Aggiorna i PF attuali durante lo scontro.</div><div class="grid g3 summg" style="margin-top:6px">${cards}</div><div class="noprint" style="margin-top:6px"><button class="b alt sm" data-act="add" data-k="summons">+ Creatura vuota</button> <button class="b alt sm" data-act="summpick">${ui.summPick?'Chiudi catalogo':'+ Dal catalogo'}</button></div>${ui.summPick?summCatalog():''}`}
+ return`${summWarn()}<div class="mini">Schede sintetiche delle creature che evochi o controlli. La stampa ne riporta al massimo 3 (famiglio + 2 seguaci): usa ▲▼ per scegliere l'ordine. Aggiorna i PF attuali durante lo scontro.</div><div class="grid g3 summg" style="margin-top:6px">${cards}</div><div class="noprint" style="margin-top:6px"><button class="b alt sm" data-act="add" data-k="summons">+ Creatura vuota</button> <button class="b alt sm" data-act="summpick">${ui.summPick?'Chiudi catalogo':'+ Dal catalogo'}</button></div>${ui.summPick?summCatalog():''}`}
 function summCatalog(){return`<div class="box noprint" style="margin-top:6px"><div class="mini">Schede dell'SRD 5.1 (riassunti propri) e quelle attuali di Alastor. Toccane una per aggiungerla; per toglierla usa ✕ sulla scheda: dal catalogo la riprendi quando vuoi.</div>${SUMM_GROUPS.map(([g,t])=>`<div class="mini" style="margin-top:6px"><b>${t}</b></div><div class="row" style="flex-wrap:wrap;gap:4px;margin-top:2px">${SUMM_CAT.map((c,i)=>[c,i]).filter(([c])=>c.g===g).map(([c,i])=>{const n=S.summons.filter(m=>m.name===(c.def||c.name)&&(c.def||m.src===c.src)).length;return`<button class="b alt sm" data-act="summadd" data-k="${i}" title="${esc(c.src||'')}">${esc(c.label||c.name||c.def)}${n?' ✓'+(n>1?n:''):''}</button>`}).join('')}</div>`).join('')}</div>`}
 
 const spInfo=n=>SPELLINFO[String(n||'').trim().toLowerCase()];
@@ -2193,6 +2193,7 @@ document.addEventListener('click',e=>{if(calloutFor&&!e.target.closest('#callout
  else if(a==='rest'){doRest(k)}
  else if(a==='closetoast'){hideToast()}
  else if(a==='undorest'){if(ui.undo){S=ui.undo;ui.undo=null;save();hideToast();render()}}
+ else if(a==='summmv'){const[i,d]=k.split(':').map(Number),j=i+d,a2=S.summons;if(j>=0&&j<a2.length){[a2[i],a2[j]]=[a2[j],a2[i]];save();render()}}
  else if(a==='summpick'){ui.summPick=!ui.summPick;render()}
  else if(a==='summadd'){const c=SUMM_CAT[+k];if(c){let m;if(c.def){const d=DEFAULT.summons.find(x=>x.name===c.def);m=d&&JSON.parse(JSON.stringify(d))}else{m=JSON.parse(JSON.stringify(c));['en','fonte','g'].forEach(f=>delete m[f])}
   if(m){delete m.id;m.id=SCHEMA.newId();S.summons.push(m);save();render()}}}
@@ -2527,7 +2528,7 @@ function chipify(h){const W=/^(Suppliche|Evocazioni)/,S=/^Metamagia/;
   const chip=k==='W'?'<span class="cp cw">War</span>':k==='S'?'<span class="cp cs">Str</span>':'<span class="cp cw">War</span><span class="cp cs">Str</span>';
   return'<div class="pt">'+t+'<span class="cps">'+chip+'</span></div>'})}
 </script>
-<script id="appver-js">window.APP_VERSION='2026.12.27-2000 beta'</script><script>(function(){var V=window.APP_VERSION;
+<script id="appver-js">window.APP_VERSION='2026.12.27-2020 beta'</script><script>(function(){var V=window.APP_VERSION;
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',function(){navigator.serviceWorker.register('sw.js')});
 // barra fissa in alto quando c'è una versione più recente
 function bar(){if(document.getElementById('updbar'))return;var d=document.createElement('div');d.id='updbar';d.setAttribute('style','position:fixed;top:0;left:0;right:0;z-index:99999;background:#5b3a8c;color:#fff;padding:10px 12px;display:flex;gap:10px;align-items:center;justify-content:center;font:600 15px system-ui;box-shadow:0 2px 8px #0008;padding-top:max(10px,env(safe-area-inset-top))');d.innerHTML='<span>Nuova versione disponibile</span><button style="font:inherit;padding:6px 14px;border-radius:8px;border:0;background:#fff;color:#2a1450">Ricarica</button>';d.querySelector('button').onclick=function(){location.reload()};document.body.appendChild(d)}

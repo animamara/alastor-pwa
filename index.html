@@ -228,6 +228,7 @@ body.simple nav.top button.qr{display:none}
 #toast{position:fixed;left:50%;transform:translateX(-50%) translateY(30px);bottom:18px;z-index:60;max-width:min(560px,94vw);background:#2b1a10;color:#f7ebd7;border:2px solid #e69a28;border-radius:6px;padding:10px 14px;box-shadow:0 4px 18px rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:.2s}
 #toast.on{opacity:1;pointer-events:auto;transform:translateX(-50%)}
 #toast .mini{color:#e8d9b0}
+#toast .rgp{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}#toast .rgp .b{margin:0}#toast:has(.rgp){width:min(360px,92vw)}html[style*="zoom"] #toast:has(.rgp){width:min(330px,70vw)}
 body.simple #toast{bottom:76px}
 @media print{#toast{display:none!important}}
 input.hpmax,body input.hpmax{background:var(--red)!important;color:#f7ebd7!important;border:1px solid #2e0a05!important;border-radius:3px}
@@ -1853,10 +1854,10 @@ function viewScheda(){const c=cur();
 
 function infoDet(n,st){const x=(st&&STAFFINFO[String(n||'').trim().toLowerCase()])||spInfo(n);return x?spMeta(n).replace('class="mini srcl"','class="mini srcl" style="margin-left:22px"')+`<details class="sd" style="margin:0 0 4px 22px"><summary>Descrizione</summary><div class="sdb"><div class="mini"><b>${esc(x[0])}</b> · ${esc(x[1])}</div>${esc(x[2])}</div></details>`:''}
 function viewRing(){const R_=S.ring,used=R_.spells.reduce((n,s)=>n+(s.charged?Number(s.level)||0:0),0),over=used>R_.cap,w=itemInactiveFor('Anello');
- const rows=R_.spells.map((s,i)=>`<div class="row" style="flex-wrap:${isSimple()?'wrap':'nowrap'};margin:3px 0;${s.charged?'':'opacity:.55'}"><span style="flex:0 0 auto" title="Carico"><label class="w0" style="display:flex;align-items:center;gap:3px">${Chk('ring.spells.'+i+'.charged')}<span class="mini">carico</span></label></span><input data-b="ring.spells.${i}.name" list="spl" value="${esc(s.name)}" placeholder="Incantesimo" style="flex:2;min-width:${isSimple()?'60%':'0'}">${Sel('ring.spells.'+i+'.level',[1,2,3,4,5].map(n=>[n,n+'°']),{num:1,rr:1})}<input data-b="ring.spells.${i}.notes" value="${esc(s.notes)}" placeholder="Note (chi l'ha inserito, CD…)" style="flex:2;min-width:${isSimple()?'60%':'0'}"><button class="x" data-act="del" data-k="ring.spells:${i}" style="flex:0 0 24px">✕</button></div>${infoDet(s.name)}`).join('');
- return`<div class="box"><h3>Anello accumula incantesimi</h3>${w?'<div class="warn">⚠ Anello non sintonizzato: non puoi lanciare gli incantesimi immagazzinati.</div>':''}
- <div class="cnt"><span class="cl">Livelli immagazzinati</span><b class="cv" style="${over?'color:#9a1c0c':''}">${used}</b><span class="sl">/</span><input type="number" data-b="ring.cap" data-num="1" data-rr="1" value="${esc(R_.cap)}"></div><div class="mini" style="margin:2px 0 6px">Livelli di incantesimo (1°–5°). Togli la spunta «carico» quando lanci l'incantesimo e rimettila quando viene ricaricato.</div>${over?'<div class="warn">Superi la capienza: togli o abbassa un incantesimo.</div>':''}${rows}
- <button class="b alt sm noprint" data-act="add" data-k="ring">+ Incantesimo nell'anello</button><div class="mini">Lanciarlo non consuma slot; usa il livello dell'incantesimo immagazzinato e CD e bonus di attacco di chi l'ha inserito nell'anello (regola della Guida del DM, non nell'SRD: conferma con il DM).</div></div>`}
+ const rows=R_.spells.map((s,i)=>`<div class="row" style="flex-wrap:${isSimple()?'wrap':'nowrap'};margin:3px 0;${s.charged?'':'opacity:.55'}"><span style="flex:0 0 auto">${s.charged?`<button class="b sm" data-act="ringcast" data-k="${i}" style="min-width:76px">Lancia</button>`:`<button class="b alt sm" data-act="ringrec" data-k="${i}" style="min-width:76px">Ricarica</button>`}</span><input data-b="ring.spells.${i}.name" list="spl" value="${esc(s.name)}" placeholder="Incantesimo" style="flex:2;min-width:${isSimple()?'60%':'0'}">${Sel('ring.spells.'+i+'.level',[1,2,3,4,5].map(n=>[n,n+'°']),{num:1,rr:1})}<input data-b="ring.spells.${i}.notes" value="${esc(s.notes)}" placeholder="Note (chi l'ha inserito, CD…)" style="flex:2;min-width:${isSimple()?'60%':'0'}"><button class="x" data-act="del" data-k="ring.spells:${i}" style="flex:0 0 24px">✕</button></div>${infoDet(s.name)}`).join('');
+ return`<div class="box"><h3>Anello accumula incantesimi <span data-expl="ring"></span></h3>${w?'<div class="warn">⚠ Anello non sintonizzato: non puoi lanciare gli incantesimi immagazzinati.</div>':''}
+ <div class="cnt"><span class="cl">Livelli occupati</span><b class="cv" style="${over?'color:#9a1c0c':''}">${used}</b><span class="sl">/</span><input type="number" data-b="ring.cap" data-num="1" data-rr="1" value="${esc(R_.cap)}"></div>${over?'<div class="warn">Superi la capienza: togli o abbassa un incantesimo.</div>':''}${rows}
+ <button class="b alt sm noprint" data-act="add" data-k="ring">+ Incantesimo nell'anello</button></div>`}
 function viewStaff(){const T=S.staff,rem=Math.max(0,(Number(T.max)||0)-(Number(T.used)||0)),w=itemInactiveFor('Bastone');
  const rows=T.spells.map((s,i)=>`<div class="row" style="flex-wrap:${isSimple()?'wrap':'nowrap'};margin:3px 0"><input data-b="staff.spells.${i}.name" value="${esc(s.name)}" placeholder="Incantesimo" style="flex:2;min-width:${isSimple()?'60%':'0'}"><span class="mini w0">costo</span><input type="number" data-b="staff.spells.${i}.cost" data-num="1" data-rr="1" value="${esc(s.cost)}" style="flex:0 0 56px"><button class="b sm w0" data-act="staff" data-k="cast:${i}" ${rem<(Number(s.cost)||0)||w?'disabled':''}>Lancia</button><input data-b="staff.spells.${i}.notes" value="${esc(s.notes)}" placeholder="Note" style="flex:2;min-width:${isSimple()?'60%':'0'}"><button class="x" data-act="del" data-k="staff.spells:${i}" style="flex:0 0 24px">✕</button></div>${infoDet(s.name,1)}`).join('');
  return`<div class="box"><h3>${esc(T.name)}</h3>${w?'<div class="warn">⚠ Bastone non sintonizzato: non puoi usare le cariche.</div>':''}
@@ -2115,6 +2116,7 @@ function explain(key){const[k,a]=key.split(':');const AN=n=>(ABIL.find(x=>x[0]==
  case 'attcount':return{t:'Sintonie attive',f:'massimo 3 oggetti sintonizzati contemporaneamente',c:`${attActive()} attive su 3`,n:'Un oggetto che richiede sintonia funziona solo se è sintonizzato. La sintonia si crea in un riposo breve; per cambiare oggetto devi interromperne una.'};
  case 'mmc':{const n=S.metamagic[+a],m=META.find(x=>x[0].split(' (')[0].toLowerCase()===String(n).trim().toLowerCase());return{t:n||'Metamagia',f:'costo in punti stregoneria',c:m?`<b>${m[1]} PS</b>: ${esc(m[2])}`:'Opzione non riconosciuta: controlla il nome.'}}
  case 'hpgain':{const w=a==='W';return{t:'PF guadagnati salendo di livello',f:`valore medio del ${w?'d8':'d6'} + mod. Costituzione`,c:`${w?5:4} + ${md('con')} = <b>+${hpGain(a)}</b>`,n:'In alternativa puoi tirare il dado: correggi i PF massimi nella scheda.'}}
+ case 'ring':{const u=S.ring.spells.reduce((n,x)=>n+(x.charged?Number(x.level)||0:0),0),cp=Number(S.ring.cap)||0;return{t:'Anello accumula incantesimi',f:'contiene fino a 5 livelli di incantesimo; ogni incantesimo occupa il livello dello slot usato per caricarlo',c:`Occupati <b>${u}/${cp}</b> · liberi <b>${cp-u}</b>`,n:'Ricarica: lanci un incantesimo di 1°–5° toccando l\'anello; lo slot si spende subito (l\'app lo scala) e l\'incantesimo resta dentro. Se manca spazio, è sprecato. Lancia: da sintonizzato lo lanci dall\'anello senza slot, con CD, bonus di attacco e caratteristica di chi l\'ha caricato; lo spazio torna libero. «Lo carica un altro»: nessuno slot scalato. Fonte: SRD 5.1 (anello raro, richiede sintonia).'}}
  case 'pact':return{t:'Slot del Patto',f:'tabella Warlock: numero e livello degli slot dipendono dal livello Warlock',c:`Warlock ${W} → <b>${c.pn} slot di ${c.pl||'-'}° livello</b>`,n:'Numero: 2 dal liv. 2, 3 dal 11, 4 dal 17. Livello: 2° al 3, 3° al 5, 4° al 7, 5° al 9. Si recuperano con un riposo breve.'};
  case 'sorcslots':return{t:'Slot da stregone',f:'tabella Stregone in base al livello Stregone',c:`Stregone ${Sv} → ${c.sl.map((n,i)=>n?ORD[i+1]+'×'+n:'').filter(Boolean).join(' ')||'nessuno'}`,n:'Nel multiclasse conta solo il livello da stregone: il warlock usa gli slot del Patto, separati. Si recuperano con un riposo lungo.'};
  case 'sp':return{t:'Punti stregoneria',f:'livello Stregone (dal 2°) + punti extra dai talenti',c:`${Sv>=2?Sv:0} + ${Number(S.spBonus)||0} = <b>${c.sp}</b>`,n:'Il +2 viene da Adepto di metamagia. Il valore (+2) è fisso nella scheda e non si modifica dall\'interfaccia.'};
@@ -2198,7 +2200,10 @@ document.addEventListener('click',e=>{if(calloutFor&&!e.target.closest('#callout
  else if(a==='staff'){const T=S.staff;if(k.startsWith('cast:')){const s=T.spells[+k.slice(5)];T.used=Math.min(T.max,(Number(T.used)||0)+(Number(s.cost)||0))}else if(k==='rec'){T.used=Math.max(0,(Number(T.used)||0)-Math.abs(Number($('#stfAmt').value)||0))}else if(k==='full'){T.used=0}save();render()}
  else if(a==='step'){const j=k.lastIndexOf(':'),pth=k.slice(0,j),dl=Number(k.slice(j+1));let v=(Number(getP(pth))||0)+dl;const mx=pth==='hp.cur'?(Number(S.hp.max)||0):pth==='hp.hdUsed'?tot():/^resources\.\d+\.used$/.test(pth)?(()=>{const r=S.resources[+pth.split('.')[1]];return r.auto==='sp'?cur().sp:Number(r.max)||0})():99999;v=Math.max(0,Math.min(mx,v));setP(pth,v);save();render()}
  else if(a==='mdet'){ui.mopen=ui.mopen||{};ui.mopen[k]=!ui.mopen[k];const r=el.closest('.mrow');if(r)r.classList.toggle('open',!!ui.mopen[k])}
- else if(a==='ringtog'){const x=S.ring.spells[+k];if(x){if(!x.charged&&!ringFits(+k,x.level)){ringNo();return}x.charged=!x.charged;save();render()}}
+ else if(a==='ringcast'){ringCast(+k)}
+ else if(a==='ringrec'){ringRecPanel(+k)}
+ else if(a==='ringload'){const[ix,src,lv]=k.split(':');ringLoad(+ix,src,+lv)}
+ else if(a==='ringundo'){ringUndo()}
  else if(a==='itemfav'){const it=S.items[+k];if(it){it.fav=!it.fav;save();render()}}
  else if(a==='favuse'){const[ix,d]=k.split(':');const it=S.items[+ix],r=it&&S.resources.find(q=>q.item===it.id);if(r){const mx=Number(r.max)||0;r.used=Math.max(0,Math.min(mx,(Number(r.used)||0)+Number(d)));save();render()}}
  else if(a==='favfull'){const it=S.items[+k],r=it&&S.resources.find(q=>q.item===it.id);if(r){r.used=0;save();render()}}
@@ -2417,8 +2422,8 @@ function mobAtk(){const c=cur();return S.attacks.map((a,i)=>{const n=a.auto==='b
 function mobRing(){const R_=S.ring,used=R_.spells.reduce((n,x)=>n+(x.charged?Number(x.level)||0:0),0),over=used>R_.cap,w=itemInactiveFor('Anello');
  let seg='';for(let i=1;i<=(Number(R_.cap)||0);i++)seg+=`<i class="${i<=used?'f':''}"></i>`;
  const rows=R_.spells.map((x,i)=>{const sp=spInfo(x.name);const det=spMeta(x.name)+(sp?`<div class="mini"><b>${esc(sp[0])}</b> · ${esc(sp[1])}</div>${esc(sp[2])}`:'')+(x.notes?`<div class="mnote">${esc(x.notes)}</div>`:'');
-  return mrow('ring:'+i,`<span class="lvb">${x.level}°</span><span class="mn">${esc(x.name)}</span>`,`<button type="button" class="tg${x.charged?' on':''}" data-act="ringtog" data-k="${i}">${x.charged?'Carico':'Vuoto'}</button>`,det)}).join('');
- return`<div class="mbox"><div class="mt">Anello</div>${w?'<div class="warn">⚠ Non sintonizzato</div>':''}<div class="gl"><b${over?' style="color:#9a1c0c"':''}>${used}</b><span>/ ${R_.cap}</span><span class="gseg">${seg}</span></div>${rows}</div>`}
+  return mrow('ring:'+i,`<span class="lvb">${x.level}°</span><span class="mn">${esc(x.name)}</span>`,(x.charged?`<button type="button" class="tg on" data-act="ringcast" data-k="${i}">Lancia</button>`:`<button type="button" class="tg" data-act="ringrec" data-k="${i}">Ricarica</button>`),det)}).join('');
+ return`<div class="mbox"><div class="mt">Anello <span data-expl="ring"></span></div>${w?'<div class="warn">⚠ Non sintonizzato</div>':''}<div class="gl"><b${over?' style="color:#9a1c0c"':''}>${used}</b><span>/ ${R_.cap}</span><span class="gseg">${seg}</span></div>${rows}</div>`}
 function mobStaff(){const T=S.staff,rem=Math.max(0,(Number(T.max)||0)-(Number(T.used)||0)),w=itemInactiveFor('Bastone');
  const rows=T.spells.map((x,i)=>{const sp=STAFFINFO[String(x.name||'').trim().toLowerCase()]||spInfo(x.name);const det=spMeta(x.name)+(sp?`<div class="mini"><b>${esc(sp[0])}</b> · ${esc(sp[1])}</div>${esc(sp[2])}`:'')+(x.notes?`<div class="mnote">${esc(x.notes)}</div>`:'');
   return mrow('stf:'+i,`<span class="lvb c">${x.cost}</span><span class="mn">${esc(x.name)}</span>`,`<button type="button" class="b sm w0" data-act="staff" data-k="cast:${i}" ${rem<(Number(x.cost)||0)||w?'disabled':''}>Lancia</button>`,det)}).join('');
@@ -2456,13 +2461,38 @@ function favItems(mob){const L=S.items.map((it,i)=>[it,i]).filter(([it])=>it.fav
  return mob?L.map(card).join(''):`<div class="grid g2" style="margin-top:8px">${L.map(card).join('')}</div>`}
 
 function barCons(){let h='';
- if(S.ring&&S.ring.spells&&S.ring.spells.length){h+='<span class="g"><span class="ml">Anello</span>'+S.ring.spells.map((x,i)=>'<button type="button" class="rgc'+(x.charged?' on':'')+'" data-act="ringtog" data-k="'+i+'" title="'+esc(x.name)+'">'+(Number(x.level)||'?')+'°</button>').join('')+'</span>'}
+ if(S.ring&&S.ring.spells&&S.ring.spells.length){h+='<span class="g"><span class="ml">Anello</span>'+S.ring.spells.map((x,i)=>'<button type="button" class="rgc'+(x.charged?' on':'')+'" data-act="'+(x.charged?'ringcast':'ringrec')+'" data-k="'+i+'" title="'+esc(x.name)+(x.charged?' · tocca per lanciare':' · vuoto, tocca per ricaricare')+'">'+(Number(x.level)||'?')+'°</button>').join('')+'</span>'}
  const pi=S.resources.findIndex(r=>/perla del potere/i.test(r.name||''));
  if(pi>=0){const r=S.resources[pi];h+='<span class="g"><span class="ml">Perla</span>'+pips(Number(r.max)||1,Number(r.used)||0,'res:'+pi)+'</span>'}
  return h}
 
 function ringFits(ix,lv){const u=S.ring.spells.reduce((n,x,i)=>n+(i!==ix&&x.charged?Number(x.level)||0:0),0);return u+(Number(lv)||0)<=(Number(S.ring.cap)||0)}
 function ringNo(){showToast('<span>Capienza dell\'anello superata: scarica prima un altro incantesimo.</span> <button class="b alt w0" data-act="closetoast">OK</button>');render()}
+function ringBase(x){const n=String(x.name||'').trim().toLowerCase();const sp=(S.spells||[]).find(q=>String(q.name||'').trim().toLowerCase()===n&&Number(q.level)>0);if(sp)return Number(sp.level);for(const cl of Object.keys(SP))for(const l of Object.keys(SP[cl]))if(Number(l)>0&&SP[cl][l].some(q=>q[0].toLowerCase()===n))return Number(l);return Math.max(1,Math.min(5,Number(x.level)||1))}
+function ringFree(ix){return(Number(S.ring.cap)||0)-S.ring.spells.reduce((n,x,i)=>n+(i!==ix&&x.charged?Number(x.level)||0:0),0)}
+function ringTK(h){return showToast(h)||clearTimeout(showToast.h)}
+function ringCast(ix){const x=S.ring.spells[ix];if(!x||!x.charged)return;
+ if(itemInactiveFor('Anello')){showToast('<span>Anello non sintonizzato: non puoi lanciare gli incantesimi immagazzinati.</span> <button class="b alt w0" data-act="closetoast">OK</button>');return}
+ x.charged=false;ui.ringUndo={k:'cast',ix};save();render();const free=ringFree(-1);
+ showToast(`<b>${esc(x.name)}</b> lanciato dall'anello a livello <b>${x.level}°</b>, senza spendere slot.<div class="mini">Livelli liberi nell'anello: ${free}/${Number(S.ring.cap)||0}</div><div style="margin-top:4px"><button class="b sm" data-act="ringundo">Annulla</button> <button class="b alt sm" data-act="closetoast">Chiudi</button></div>`)}
+function ringRecPanel(ix){const x=S.ring.spells[ix];if(!x||x.charged)return;const c=cur(),base=ringBase(x),free=ringFree(ix),top=Math.min(5,free);let b='',o='';
+ for(let l=base;l<=top;l++){const left=(c.sl[l-1]||0)-(S.slotsUsed.s[l-1]||0);if(left>0)b+=`<button class="b sm" data-act="ringload" data-k="${ix}:s:${l}">${l}° Stregone · ${left} ${left>1?'liberi':'libero'}</button> `}
+ if(c.pn){const left=c.pn-(S.slotsUsed.pact||0);if(left>0&&c.pl>=base&&c.pl<=top)b+=`<button class="b sm" data-act="ringload" data-k="${ix}:p:${c.pl}">${c.pl}° Patto · ${left} ${left>1?'liberi':'libero'}</button> `}
+ for(let l=base;l<=top;l++)o+=`<button class="b alt sm" data-act="ringload" data-k="${ix}:o:${l}">${l}°</button> `;
+ const body=top<base?`<div>Nell'anello restano ${Math.max(0,free)} livelli liberi: «${esc(x.name||'incantesimo')}» ne richiede almeno ${base}. Lancia prima un altro incantesimo dall'anello.</div>`:
+  `<div><b>Ricarica ${esc(x.name||'incantesimo')}</b> <span class="mini">(${free} livelli liberi)</span></div><div class="mini" style="margin-top:4px">Spendi uno slot:</div><div class="rgp">${b||'<span class="mini">Nessuno slot libero adatto.</span>'}</div><div class="mini" style="margin-top:6px">Lo carica un altro (nessuno slot scalato), livello:</div><div class="rgp">${o}</div>`;
+ ringTK(body+`<div class="rgp" style="margin-top:6px"><button class="b alt sm" data-act="closetoast">Annulla</button></div>`)}
+function ringLoad(ix,src,lv){const x=S.ring.spells[ix];if(!x||x.charged)return;const c=cur();
+ if(!ringFits(ix,lv)){ringNo();return}
+ if(src==='s'){if((c.sl[lv-1]||0)-(S.slotsUsed.s[lv-1]||0)<1){hideToast();return}S.slotsUsed.s[lv-1]=(S.slotsUsed.s[lv-1]||0)+1}
+ else if(src==='p'){if(c.pn-(S.slotsUsed.pact||0)<1){hideToast();return}S.slotsUsed.pact=(S.slotsUsed.pact||0)+1}
+ ui.ringUndo={k:'load',ix,src,lv,prev:x.level};x.level=lv;x.charged=true;save();render();
+ const sp=src==='s'?`slot da stregone di ${lv}° scalato`:src==='p'?`slot del Patto di ${lv}° scalato`:'nessuno slot scalato (lo ha caricato un altro)';
+ showToast(`<b>${esc(x.name)}</b> caricato nell'anello: occupa <b>${lv}°</b>. ${sp}.<div style="margin-top:4px"><button class="b sm" data-act="ringundo">Annulla</button> <button class="b alt sm" data-act="closetoast">Chiudi</button></div>`)}
+function ringUndo(){const u=ui.ringUndo,x=u&&S.ring.spells[u.ix];ui.ringUndo=null;if(!x){hideToast();return}
+ if(u.k==='cast'){if(!ringFits(u.ix,x.level)){ringNo();return}x.charged=true}
+ else{if(u.src==='s')S.slotsUsed.s[u.lv-1]=Math.max(0,(S.slotsUsed.s[u.lv-1]||0)-1);else if(u.src==='p')S.slotsUsed.pact=Math.max(0,(S.slotsUsed.pact||0)-1);x.charged=false;x.level=u.prev}
+ save();render();hideToast()}
 
 function mobSlotRes(){const c=cur();const resF=ui.resF||'all';
  const KIND={priv:'perm',razza:'perm',ogg:'obj',poz:'con',perg:'con',mun:'con',alt:'alt'};
@@ -2548,7 +2578,7 @@ function chipify(h){const W=/^(Suppliche|Evocazioni)/,S=/^Metamagia/;
   const chip=k==='W'?'<span class="cp cw">War</span>':k==='S'?'<span class="cp cs">Str</span>':'<span class="cp cw">War</span><span class="cp cs">Str</span>';
   return'<div class="pt">'+t+'<span class="cps">'+chip+'</span></div>'})}
 </script>
-<script id="appver-js">window.APP_VERSION='2026.12.29-2100 beta'</script><script>(function(){var V=window.APP_VERSION;
+<script id="appver-js">window.APP_VERSION='2026.12.29-2110 beta'</script><script>(function(){var V=window.APP_VERSION;
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',function(){navigator.serviceWorker.register('sw.js')});
 // barra fissa in alto quando c'è una versione più recente
 function bar(){if(document.getElementById('updbar'))return;var d=document.createElement('div');d.id='updbar';d.setAttribute('style','position:fixed;top:0;left:0;right:0;z-index:99999;background:#5b3a8c;color:#fff;padding:10px 12px;display:flex;gap:10px;align-items:center;justify-content:center;font:600 15px system-ui;box-shadow:0 2px 8px #0008;padding-top:max(10px,env(safe-area-inset-top))');d.innerHTML='<span>Nuova versione disponibile</span><button style="font:inherit;padding:6px 14px;border-radius:8px;border:0;background:#fff;color:#2a1450">Ricarica</button>';d.querySelector('button').onclick=function(){location.reload()};document.body.appendChild(d)}

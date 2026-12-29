@@ -468,9 +468,9 @@ body.simple .gseg i.f{background:#58180d}
 body.simple .pfm{display:flex;flex-direction:column;gap:6px}
 body.simple .pfr{display:flex;align-items:center;gap:8px;flex-wrap:nowrap}
 body.simple .pfr .pl{flex:0 0 auto;font-variant:small-caps;color:#58180d;font-size:15px;min-width:84px}
-body.simple .pfr.pft .pl{min-width:0}
-body.simple .pfr.pft{gap:6px}
-body.simple .pfr.pft .ib{width:28px;height:28px;font-size:14px;flex:0 0 auto}
+body.simple .pfm .pfr .pl{min-width:96px}body.simple .pfm .pfr:has(.pip) .pl{min-width:84px}
+@media screen and (max-width:380px){body.simple .pfm .pfr{flex-wrap:wrap}body.simple .pfm .pfr .pl{min-width:84px}}
+body.simple .pfr .mxt{min-width:64px;font-size:28px;padding:2px 10px;font-weight:bold;flex:0 0 auto}
 body.simple .pfr .pmax{font-size:15px;color:#444;margin-left:4px}
 body.simple .pfr .pml{font-size:13px;margin-left:4px}
 body.simple .stp{display:inline-flex;align-items:center;gap:4px}
@@ -1797,7 +1797,8 @@ function viewScheda(){const c=cur();
  const hp=`<div class="grid g4" style="margin-top:8px">
   <div class="box stat span2"><div class="lbl">Punti ferita</div><div class="row" style="flex-wrap:nowrap"><div style="flex:1"><div class="mini" style="text-align:center">attuali</div><input type="number" inputmode="numeric" data-b="hp.cur" data-num="1" class="big" value="${S.hp.cur}"></div><span class="w0 big">/</span><div style="flex:1"><div class="mini" style="text-align:center">massimi</div><input type="number" inputmode="numeric" data-b="hp.max" data-num="1" class="big hpmax" value="${S.hp.max}"></div></div>
   <div class="row" style="margin-top:4px"><input type="number" id="hpAmt" placeholder="n." inputmode="numeric"><button class="b sm w0" data-act="hp" data-k="dmg">Danno</button><button class="b sm w0" data-act="hp" data-k="heal">Cura</button></div>
-  <div class="lbl" style="margin-top:4px">PF temporanei <span class="mini">max <b data-calc="tmax"></b></span></div><input type="number" inputmode="numeric" data-b="hp.temp" data-num="1" value="${S.hp.temp}"></div>
+  <div class="lbl" style="margin-top:4px">PF temporanei</div><input type="number" inputmode="numeric" data-b="hp.temp" data-num="1" value="${S.hp.temp}">
+  <div class="row" style="margin-top:4px;align-items:center"><span class="lbl w0">Massimo (Benedizione dell'Oscuro)</span><span class="big hpmax" data-calc="tmax" style="font-size:22px"></span></div></div>
   <div class="box stat"><div class="lbl">Classe armatura</div><div class="big" data-calc="ac"></div>
    ${Sel('ac.mode',[['infernal','Difese infernali (10+DES+CAR)'],['manual','Valore manuale']],{rr:1})}
    ${S.ac.mode==='manual'?F('CA base',I('ac.manual',{t:'number'})):''}${F('Bonus (scudo, oggetti)',I('ac.bonus',{t:'number'}))}</div>
@@ -2401,7 +2402,8 @@ function mobPf(){const c=cur();
  return`<div class="pfm">
  <div class="pfr"><span class="pl">PF</span>${stp('hp.cur',S.hp.cur,`<span class="mxm"><small>MAX</small><b>${S.hp.max}</b></span>`)}</div>
  <div class="pfr"><input type="number" id="hpAmt" inputmode="numeric" placeholder="n." class="hpa"><button class="b sm w0" data-act="hp" data-k="dmg">Danno</button><button class="b sm w0" data-act="hp" data-k="heal">Cura</button></div>
- <div class="pfr pft"><span class="pl">PF temp.</span>${stp('hp.temp',S.hp.temp,`<span class="mxm"><small>MAX</small><b>${CALC.tmax()}</b></span><span data-expl="tmax" class="tmi"></span>`)}</div>
+ <div class="pfr"><span class="pl">PF temporanei</span>${stp('hp.temp',S.hp.temp)}</div>
+ <div class="pfr"><span class="pl">Massimo</span><span class="mxm mxt" data-calc="tmax"></span></div>
  <div class="pfr"><span class="pl">DV usati</span>${stp('hp.hdUsed',S.hp.hdUsed||0)}</div>
  <div class="mchips">${chip('CA','<span data-calc="ac"></span>')}${chip('Iniz.','<span data-calc="init"></span>')}${chip('CD','<span data-calc="dc"></span>')}${chip('Attacco','<span data-calc="atk"></span>')}${chip('Perc.','<span data-calc="pp"></span>')}${chip('Indag.','<span data-calc="pi"></span>')}${chip('DV rimasti','<span data-calc="hdleft"></span>')}${chip('Raggi','<span data-calc="beams"></span>')}${chip('Vel.',esc(S.speed||''))}</div>
  <div class="pfr"><span class="pl">Morte</span><span class="pml">✓</span>${pips(3,S.death.s,'death.s')}<span class="pml">✗</span>${pips(3,S.death.f,'death.f')}</div>

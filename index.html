@@ -468,9 +468,9 @@ body.simple .gseg i.f{background:#58180d}
 body.simple .pfm{display:flex;flex-direction:column;gap:6px}
 body.simple .pfr{display:flex;align-items:center;gap:8px;flex-wrap:nowrap}
 body.simple .pfr .pl{flex:0 0 auto;font-variant:small-caps;color:#58180d;font-size:15px;min-width:84px}
-body.simple .pfm .pfr .pl{min-width:96px}body.simple .pfm .pfr:has(.pip) .pl{min-width:84px}
-@media screen and (max-width:380px){body.simple .pfm .pfr{flex-wrap:wrap}body.simple .pfm .pfr .pl{min-width:84px}}
-body.simple .pfr .mxt{min-width:64px;font-size:28px;padding:2px 10px;font-weight:bold;flex:0 0 auto}
+body.simple .pfr.pft .pl{min-width:0}
+body.simple .pfr.pft{gap:6px}
+body.simple .pfr.pft .ib{width:28px;height:28px;font-size:14px;flex:0 0 auto}
 body.simple .pfr .pmax{font-size:15px;color:#444;margin-left:4px}
 body.simple .pfr .pml{font-size:13px;margin-left:4px}
 body.simple .stp{display:inline-flex;align-items:center;gap:4px}
@@ -1797,8 +1797,7 @@ function viewScheda(){const c=cur();
  const hp=`<div class="grid g4" style="margin-top:8px">
   <div class="box stat span2"><div class="lbl">Punti ferita</div><div class="row" style="flex-wrap:nowrap"><div style="flex:1"><div class="mini" style="text-align:center">attuali</div><input type="number" inputmode="numeric" data-b="hp.cur" data-num="1" class="big" value="${S.hp.cur}"></div><span class="w0 big">/</span><div style="flex:1"><div class="mini" style="text-align:center">massimi</div><input type="number" inputmode="numeric" data-b="hp.max" data-num="1" class="big hpmax" value="${S.hp.max}"></div></div>
   <div class="row" style="margin-top:4px"><input type="number" id="hpAmt" placeholder="n." inputmode="numeric"><button class="b sm w0" data-act="hp" data-k="dmg">Danno</button><button class="b sm w0" data-act="hp" data-k="heal">Cura</button></div>
-  <div class="lbl" style="margin-top:4px">PF temporanei</div><input type="number" inputmode="numeric" data-b="hp.temp" data-num="1" value="${S.hp.temp}">
-  <div class="row" style="margin-top:4px;align-items:center"><span class="lbl w0">Massimo</span><span class="big hpmax" data-calc="tmax" style="font-size:22px"></span></div></div>
+  <div class="lbl" style="margin-top:4px">PF temporanei <span class="mini">max <b data-calc="tmax"></b></span></div><input type="number" inputmode="numeric" data-b="hp.temp" data-num="1" value="${S.hp.temp}"></div>
   <div class="box stat"><div class="lbl">Classe armatura</div><div class="big" data-calc="ac"></div>
    ${Sel('ac.mode',[['infernal','Difese infernali (10+DES+CAR)'],['manual','Valore manuale']],{rr:1})}
    ${S.ac.mode==='manual'?F('CA base',I('ac.manual',{t:'number'})):''}${F('Bonus (scudo, oggetti)',I('ac.bonus',{t:'number'}))}</div>
@@ -2035,7 +2034,7 @@ function viewStampa(){const ps=ui.printState,c=cur(),t=tot();
  <div class="col" style="width:60mm">${abilBlocks}<div class="sm">● competenza · ◆ maestria · ○ nessuna</div><div class="pbx" style="margin-top:2mm"><div class="pt">Sensi e movimento</div><div style="font-size:8pt;line-height:1.5"><b>Velocità</b> ${esc(S.speed)}${S.sens.moves.filter(m=>m.name).map(m=>'<br>'+esc(m.name)+' '+esc(m.val)).join('')}<br><b>Sensi</b> ${S.sens.senses.filter(m=>m.name).map(m=>esc(m.name)+(m.val?' '+esc(m.val):'')).join(', ')}<br><b>Passive</b> Percezione ${CALC.pp()}<br>Indagare ${CALC.pi()} · Intuizione ${10+md('wis')+(S.skills.itu||0)*pb()+(Number(S.skillBonus.itu)||0)}</div></div></div>
  <div class="col" style="flex:1">
   <div class="pg4">${stat('Classe armatura',CALC.ac())}${stat('Iniziativa',CALC.init())}${stat('Velocità',esc(S.speed))}${stat('Ispirazione','<i class="c"></i>')}${stat('CD incantesimi',CALC.dc())}${stat('Att. incantesimi',CALC.atk())}${stat('Percez. passiva',CALC.pp())}${stat('Indagare pass.',CALC.pi())}</div>
-  <div class="pbx"><div class="pt">Punti ferita</div><div style="display:flex;gap:3mm;align-items:stretch"><div class="mxbox"><small>MASSIMO</small><b>${S.hp.max}</b></div><div style="flex:1"><div style="font-size:7pt">PF attuali (scrivi il nuovo valore a ogni variazione)</div><div class="pfg">${ps?`<span class="wr" style="background:#eee">${S.hp.cur}</span>`:''}${'<span class="wr"></span>'.repeat(ps?6:7)}</div><div class="pfg">${'<span class="wr"></span>'.repeat(7)}</div><div style="font-size:7pt;margin-top:1mm;display:flex;align-items:center;gap:0.8mm;flex-wrap:nowrap;white-space:nowrap">PF temporanei <span class="wr"></span><span class="wr"></span><span class="wr"></span><span style="margin-left:1mm">max (Benedizione)</span><span class="mxs" style="margin-left:0">${CALC.tmax()}</span></div></div></div></div>
+  <div class="pbx"><div class="pt">Punti ferita</div><div style="display:flex;gap:3mm;align-items:stretch"><div class="mxbox"><small>MASSIMO</small><b>${S.hp.max}</b></div><div style="flex:1"><div style="font-size:7pt">PF attuali (scrivi il nuovo valore a ogni variazione)</div><div class="pfg">${ps?`<span class="wr" style="background:#eee">${S.hp.cur}</span>`:''}${'<span class="wr"></span>'.repeat(ps?6:7)}</div><div class="pfg">${'<span class="wr"></span>'.repeat(7)}</div><div style="font-size:7pt;margin-top:1mm">PF temporanei <span class="wr"></span><span class="wr"></span><span class="wr"></span></div><div style="font-size:7pt;margin-top:.5mm;display:flex;align-items:center;gap:2mm">Massimo (Benedizione dell'Oscuro) <span class="mxs" style="margin-left:0">${CALC.tmax()}</span></div></div></div></div>
   <div class="grid" style="grid-template-columns:1fr 1fr;gap:2.5mm"><div class="pbx"><div class="pt">Dadi vita ${CALC.hd()}</div><div style="margin-top:1mm"><b>d8</b> ${circ(S.levels.warlock,Math.min(S.hp.hdUsed,S.levels.warlock))}</div><div style="margin-top:1.5mm"><b>d6</b> ${circ(S.levels.sorcerer,Math.max(0,S.hp.hdUsed-S.levels.warlock))}</div></div><div class="pbx"><div class="pt">Tiri contro morte</div>Successi ${circ(3,S.death.s)}<br>Fallimenti ${circ(3,S.death.f)}</div></div>
   <div class="pbx"><div class="pt">Attacchi · Deflagrazione occulta: ${c.beams} raggi</div><table class="pt2"><tr><th>Arma / trucchetto</th><th>N.</th><th>Tiro</th><th>Danno</th><th>Note</th></tr>${atk}</table></div>
   <div class="pbx sm" style="font-size:7.8pt"><div class="pt">Tratti e privilegi (riferimento)</div>${featP}</div>
@@ -2402,8 +2401,7 @@ function mobPf(){const c=cur();
  return`<div class="pfm">
  <div class="pfr"><span class="pl">PF</span>${stp('hp.cur',S.hp.cur,`<span class="mxm"><small>MAX</small><b>${S.hp.max}</b></span>`)}</div>
  <div class="pfr"><input type="number" id="hpAmt" inputmode="numeric" placeholder="n." class="hpa"><button class="b sm w0" data-act="hp" data-k="dmg">Danno</button><button class="b sm w0" data-act="hp" data-k="heal">Cura</button></div>
- <div class="pfr"><span class="pl">PF temporanei</span>${stp('hp.temp',S.hp.temp)}</div>
- <div class="pfr"><span class="pl">Massimo</span><span class="mxm mxt" data-calc="tmax"></span></div>
+ <div class="pfr pft"><span class="pl">PF temp.</span>${stp('hp.temp',S.hp.temp,`<span class="mxm"><small>MAX</small><b>${CALC.tmax()}</b></span><span data-expl="tmax" class="tmi"></span>`)}</div>
  <div class="pfr"><span class="pl">DV usati</span>${stp('hp.hdUsed',S.hp.hdUsed||0)}</div>
  <div class="mchips">${chip('CA','<span data-calc="ac"></span>')}${chip('Iniz.','<span data-calc="init"></span>')}${chip('CD','<span data-calc="dc"></span>')}${chip('Attacco','<span data-calc="atk"></span>')}${chip('Perc.','<span data-calc="pp"></span>')}${chip('Indag.','<span data-calc="pi"></span>')}${chip('DV rimasti','<span data-calc="hdleft"></span>')}${chip('Raggi','<span data-calc="beams"></span>')}${chip('Vel.',esc(S.speed||''))}</div>
  <div class="pfr"><span class="pl">Morte</span><span class="pml">✓</span>${pips(3,S.death.s,'death.s')}<span class="pml">✗</span>${pips(3,S.death.f,'death.f')}</div>
@@ -2545,7 +2543,7 @@ function chipify(h){const W=/^(Suppliche|Evocazioni)/,S=/^Metamagia/;
   const chip=k==='W'?'<span class="cp cw">War</span>':k==='S'?'<span class="cp cs">Str</span>':'<span class="cp cw">War</span><span class="cp cs">Str</span>';
   return'<div class="pt">'+t+'<span class="cps">'+chip+'</span></div>'})}
 </script>
-<script id="appver-js">window.APP_VERSION='2026.12.29-1910 beta'</script><script>(function(){var V=window.APP_VERSION;
+<script id="appver-js">window.APP_VERSION='2026.12.29-1930 beta'</script><script>(function(){var V=window.APP_VERSION;
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',function(){navigator.serviceWorker.register('sw.js')});
 // barra fissa in alto quando c'è una versione più recente
 function bar(){if(document.getElementById('updbar'))return;var d=document.createElement('div');d.id='updbar';d.setAttribute('style','position:fixed;top:0;left:0;right:0;z-index:99999;background:#5b3a8c;color:#fff;padding:10px 12px;display:flex;gap:10px;align-items:center;justify-content:center;font:600 15px system-ui;box-shadow:0 2px 8px #0008;padding-top:max(10px,env(safe-area-inset-top))');d.innerHTML='<span>Nuova versione disponibile</span><button style="font:inherit;padding:6px 14px;border-radius:8px;border:0;background:#fff;color:#2a1450">Ricarica</button>';d.querySelector('button').onclick=function(){location.reload()};document.body.appendChild(d)}

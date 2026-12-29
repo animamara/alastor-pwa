@@ -228,7 +228,7 @@ body.simple nav.top button.qr{display:none}
 #toast{position:fixed;left:50%;transform:translateX(-50%) translateY(30px);bottom:18px;z-index:60;max-width:min(560px,94vw);background:#2b1a10;color:#f7ebd7;border:2px solid #e69a28;border-radius:6px;padding:10px 14px;box-shadow:0 4px 18px rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:.2s}
 #toast.on{opacity:1;pointer-events:auto;transform:translateX(-50%)}
 #toast .mini{color:#e8d9b0}
-#toast .rgp{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}#toast .rgp .b{margin:0}#toast:has(.rgp){width:min(360px,92vw)}html[style*="zoom"] #toast:has(.rgp){width:min(330px,70vw)}
+#toast .rgp{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}#toast .rgp .b{margin:0}#toast .rgl{margin-top:8px;padding-top:6px;border-top:1px solid #5a3a22}#toast .rgl.off{opacity:.55}#toast .b[disabled]{opacity:.35;pointer-events:none}#toast:has(.rgp){width:min(360px,92vw);max-height:72vh;overflow-y:auto}html[style*="zoom"] #toast:has(.rgp){width:min(330px,70vw)}
 body.simple #toast{bottom:76px}
 @media print{#toast{display:none!important}}
 input.hpmax,body input.hpmax{background:var(--red)!important;color:#f7ebd7!important;border:1px solid #2e0a05!important;border-radius:3px}
@@ -667,6 +667,8 @@ body.fight #fbtn,.fight .ib{display:none!important}
 .fight .fbtn{font-size:34px!important;padding:0!important;min-height:0!important}
 .fight .fpf.sm .fbtn{font-size:28px!important}
 body.simple.mobsch.fight .page{padding-top:0}
+
+.mrow .mn .rgfx{display:block;font-size:12px;font-weight:normal;color:#8a2a1a;line-height:1.2}
 </style></head>
 <body><div id="app"></div>
 <script>/* Dati congelati per le migrazioni v1->v16. Generato da tools/dump_frozen.mjs dal file baseline: NON modificare a mano.
@@ -1854,7 +1856,7 @@ function viewScheda(){const c=cur();
 
 function infoDet(n,st){const x=(st&&STAFFINFO[String(n||'').trim().toLowerCase()])||spInfo(n);return x?spMeta(n).replace('class="mini srcl"','class="mini srcl" style="margin-left:22px"')+`<details class="sd" style="margin:0 0 4px 22px"><summary>Descrizione</summary><div class="sdb"><div class="mini"><b>${esc(x[0])}</b> · ${esc(x[1])}</div>${esc(x[2])}</div></details>`:''}
 function viewRing(){const R_=S.ring,used=R_.spells.reduce((n,s)=>n+(s.charged?Number(s.level)||0:0),0),over=used>R_.cap,w=itemInactiveFor('Anello');
- const rows=R_.spells.map((s,i)=>`<div class="row" style="flex-wrap:${isSimple()?'wrap':'nowrap'};margin:3px 0;${s.charged?'':'opacity:.55'}"><span style="flex:0 0 auto">${s.charged?`<button class="b sm" data-act="ringcast" data-k="${i}" style="min-width:76px">Lancia</button>`:`<button class="b alt sm" data-act="ringrec" data-k="${i}" style="min-width:76px">Ricarica</button>`}</span><input data-b="ring.spells.${i}.name" list="spl" value="${esc(s.name)}" placeholder="Incantesimo" style="flex:2;min-width:${isSimple()?'60%':'0'}">${Sel('ring.spells.'+i+'.level',[1,2,3,4,5].map(n=>[n,n+'°']),{num:1,rr:1})}<input data-b="ring.spells.${i}.notes" value="${esc(s.notes)}" placeholder="Note (chi l'ha inserito, CD…)" style="flex:2;min-width:${isSimple()?'60%':'0'}"><button class="x" data-act="del" data-k="ring.spells:${i}" style="flex:0 0 24px">✕</button></div>${infoDet(s.name)}`).join('');
+ const rows=R_.spells.map((s,i)=>`<div class="row" style="flex-wrap:${isSimple()?'wrap':'nowrap'};margin:3px 0;${s.charged?'':'opacity:.55'}"><span style="flex:0 0 auto">${s.charged?`<button class="b sm" data-act="ringcast" data-k="${i}" style="min-width:76px">Lancia</button>`:`<button class="b alt sm" data-act="ringrec" data-k="${i}" style="min-width:76px">Ricarica</button>`}</span><input data-b="ring.spells.${i}.name" list="spl" value="${esc(s.name)}" placeholder="Incantesimo" style="flex:2;min-width:${isSimple()?'60%':'0'}">${Sel('ring.spells.'+i+'.level',[1,2,3,4,5].map(n=>[n,n+'°']),{num:1,rr:1})}<input data-b="ring.spells.${i}.notes" value="${esc(s.notes)}" placeholder="Note (chi l'ha inserito, CD…)" style="flex:2;min-width:${isSimple()?'60%':'0'}"><button class="x" data-act="del" data-k="ring.spells:${i}" style="flex:0 0 24px">✕</button></div>${ringTag(s)?`<div class="mini" style="margin:0 0 4px 82px;color:#8a2a1a">${esc(ringTag(s))}</div>`:''}${infoDet(s.name)}`).join('');
  return`<div class="box"><h3>Anello accumula incantesimi <span data-expl="ring"></span></h3>${w?'<div class="warn">⚠ Anello non sintonizzato: non puoi lanciare gli incantesimi immagazzinati.</div>':''}
  <div class="cnt"><span class="cl">Livelli occupati</span><b class="cv" style="${over?'color:#9a1c0c':''}">${used}</b><span class="sl">/</span><input type="number" data-b="ring.cap" data-num="1" data-rr="1" value="${esc(R_.cap)}"></div>${over?'<div class="warn">Superi la capienza: togli o abbassa un incantesimo.</div>':''}${rows}
  <button class="b alt sm noprint" data-act="add" data-k="ring">+ Incantesimo nell'anello</button></div>`}
@@ -2229,7 +2231,7 @@ document.addEventListener('click',e=>{if(calloutFor&&!e.target.closest('#callout
  else if(a==='djck'){const f=S.dj.fili[+k];if(f){f.done=!f.done;f.cl=f.done?String(djN()||''):'';save();render()}}
  else if(a==='add'&&(k==='gems'||k==='party.items')){getP(k).push(k==='gems'?{type:'Gemma',name:'',qty:1,value:0,notes:''}:{name:'',qty:1,value:0,notes:''});save();render()}
  else if(a==='add'&&(k==='sens.moves'||k==='sens.senses')){getP(k).push({name:'',val:'',notes:''});save();render()}
- else if(a==='add'&&k==='ring'){S.ring.spells.push({id:SCHEMA.newId(),name:'',level:1,charged:ringFits(-1,1),notes:''});save();render()}
+ else if(a==='add'&&k==='ring'){S.ring.spells.push({id:SCHEMA.newId(),name:'',level:1,charged:false,notes:''});save();render()}
  else if(a==='add'&&k==='staff'){S.staff.spells.push({id:SCHEMA.newId(),name:'',cost:1,notes:''});save();render()}
  else if(a==='add'){const m={resources:{name:ui.resF&&ui.resF!=='all'?'Nuova '+(RES_TYPES.find(t=>t[0]===ui.resF)||[0,'risorsa'])[1].toLowerCase():'Nuova risorsa',type:ui.resF&&ui.resF!=='all'?ui.resF:'alt',max:1,used:0,reset:'long'},attacks:{name:'',hit:'',dmg:'',notes:''},spells:{name:'',level:1,cls:'Warlock',notes:''},items:{name:'',req:false,att:false,where:'',notes:'',lore:''},invocations:'',metamagic:'',summons:{name:'Nuova creatura',src:'',item:'',ac:10,hp:1,hpMax:1,speed:'9 m',ab:{str:10,dex:10,con:10,int:10,wis:10,cha:10},defs:'',senses:'',traits:'',actions:'',notes:''},history:{lv:tot()+1,take:'',date:today(),cls:'',hp:'',ch:'',note:''}};{const e=clone(m[k]);if(e&&typeof e==='object')e.id=SCHEMA.newId();S[k].push(e)}save();render()}
  else if(a==='del'){const[p,i]=k.split(':');if(/^dj\./.test(p))ui.dj={};if(p==='items'){const dit=S.items[+i];if(dit)S.resources=S.resources.filter(r=>r.item!==dit.id)}getP(p).splice(+i,1);save();render()}
@@ -2422,7 +2424,7 @@ function mobAtk(){const c=cur();return S.attacks.map((a,i)=>{const n=a.auto==='b
 function mobRing(){const R_=S.ring,used=R_.spells.reduce((n,x)=>n+(x.charged?Number(x.level)||0:0),0),over=used>R_.cap,w=itemInactiveFor('Anello');
  let seg='';for(let i=1;i<=(Number(R_.cap)||0);i++)seg+=`<i class="${i<=used?'f':''}"></i>`;
  const rows=R_.spells.map((x,i)=>{const sp=spInfo(x.name);const det=spMeta(x.name)+(sp?`<div class="mini"><b>${esc(sp[0])}</b> · ${esc(sp[1])}</div>${esc(sp[2])}`:'')+(x.notes?`<div class="mnote">${esc(x.notes)}</div>`:'');
-  return mrow('ring:'+i,`<span class="lvb">${x.level}°</span><span class="mn">${esc(x.name)}</span>`,(x.charged?`<button type="button" class="tg on" data-act="ringcast" data-k="${i}">Lancia</button>`:`<button type="button" class="tg" data-act="ringrec" data-k="${i}">Ricarica</button>`),det)}).join('');
+  return mrow('ring:'+i,`<span class="lvb">${x.level}°</span><span class="mn">${esc(x.name)}${ringTag(x)?`<small class="rgfx">${esc(ringTag(x))}</small>`:''}</span>`,(x.charged?`<button type="button" class="tg on" data-act="ringcast" data-k="${i}">Lancia</button>`:`<button type="button" class="tg" data-act="ringrec" data-k="${i}">Ricarica</button>`),det)}).join('');
  return`<div class="mbox"><div class="mt">Anello <span data-expl="ring"></span></div>${w?'<div class="warn">⚠ Non sintonizzato</div>':''}<div class="gl"><b${over?' style="color:#9a1c0c"':''}>${used}</b><span>/ ${R_.cap}</span><span class="gseg">${seg}</span></div>${rows}</div>`}
 function mobStaff(){const T=S.staff,rem=Math.max(0,(Number(T.max)||0)-(Number(T.used)||0)),w=itemInactiveFor('Bastone');
  const rows=T.spells.map((x,i)=>{const sp=STAFFINFO[String(x.name||'').trim().toLowerCase()]||spInfo(x.name);const det=spMeta(x.name)+(sp?`<div class="mini"><b>${esc(sp[0])}</b> · ${esc(sp[1])}</div>${esc(sp[2])}`:'')+(x.notes?`<div class="mnote">${esc(x.notes)}</div>`:'');
@@ -2475,13 +2477,20 @@ function ringCast(ix){const x=S.ring.spells[ix];if(!x||!x.charged)return;
  if(itemInactiveFor('Anello')){showToast('<span>Anello non sintonizzato: non puoi lanciare gli incantesimi immagazzinati.</span> <button class="b alt w0" data-act="closetoast">OK</button>');return}
  x.charged=false;ui.ringUndo={k:'cast',ix};save();render();const free=ringFree(-1);
  showToast(`<b>${esc(x.name)}</b> lanciato dall'anello a livello <b>${x.level}°</b>, senza spendere slot.<div class="mini">Livelli liberi nell'anello: ${free}/${Number(S.ring.cap)||0}</div><div style="margin-top:4px"><button class="b sm" data-act="ringundo">Annulla</button> <button class="b alt sm" data-act="closetoast">Chiudi</button></div>`)}
-function ringRecPanel(ix){const x=S.ring.spells[ix];if(!x||x.charged)return;const c=cur(),base=ringBase(x),free=ringFree(ix),top=Math.min(5,free);let b='',o='';
- for(let l=base;l<=top;l++){const left=(c.sl[l-1]||0)-(S.slotsUsed.s[l-1]||0);if(left>0)b+=`<button class="b sm" data-act="ringload" data-k="${ix}:s:${l}">${l}° Stregone · ${left} ${left>1?'liberi':'libero'}</button> `}
- if(c.pn){const left=c.pn-(S.slotsUsed.pact||0);if(left>0&&c.pl>=base&&c.pl<=top)b+=`<button class="b sm" data-act="ringload" data-k="${ix}:p:${c.pl}">${c.pl}° Patto · ${left} ${left>1?'liberi':'libero'}</button> `}
- for(let l=base;l<=top;l++)o+=`<button class="b alt sm" data-act="ringload" data-k="${ix}:o:${l}">${l}°</button> `;
- const body=top<base?`<div>Nell'anello restano ${Math.max(0,free)} livelli liberi: «${esc(x.name||'incantesimo')}» ne richiede almeno ${base}. Lancia prima un altro incantesimo dall'anello.</div>`:
-  `<div><b>Ricarica ${esc(x.name||'incantesimo')}</b> <span class="mini">(${free} livelli liberi)</span></div><div class="mini" style="margin-top:4px">Spendi uno slot:</div><div class="rgp">${b||'<span class="mini">Nessuno slot libero adatto.</span>'}</div><div class="mini" style="margin-top:6px">Lo carica un altro (nessuno slot scalato), livello:</div><div class="rgp">${o}</div>`;
- ringTK(body+`<div class="rgp" style="margin-top:6px"><button class="b alt sm" data-act="closetoast">Annulla</button></div>`)}
+function ringFx(x,L){const sp=spInfo(x.name);if(!sp)return'';const t=String(sp[2]),m=t.match(/\+(\d+)(d\d+| [a-zà-ù]+) per ogni slot sopra il (\d)°/i);if(!m)return'';const A=+m[1],Y=+m[3],k=Math.max(0,L-Y);
+ if(m[2][0]==='d'){const bm=t.match(new RegExp('(\\d+)'+m[2]));return bm?(+bm[1]+A*k)+m[2]:''}
+ return k?'+'+(A*k)+m[2]:''}
+function ringNoGain(x){const sp=spInfo(x.name);return!!sp&&!/slot|superiore|più alto/i.test(String(sp[2]))}
+function ringTag(x){const b=ringBase(x),L=Number(x.level)||b;if(!x.charged||L<=b)return'';const fx=ringFx(x,L);return'potenziato a '+L+'°'+(fx?': '+fx:ringNoGain(x)?' (occupa più spazio, nessun vantaggio)':'')}
+function ringRecPanel(ix){const x=S.ring.spells[ix];if(!x||x.charged)return;const c=cur(),base=ringBase(x),free=ringFree(ix);let rows='';
+ for(let l=base;l<=5;l++){const fx=ringFx(x,l),fit=l<=free;let b='';
+  if(fit){if(c.sl[l-1]){const left=c.sl[l-1]-(S.slotsUsed.s[l-1]||0);b+=`<button class="b sm" data-act="ringload" data-k="${ix}:s:${l}"${left>0?'':' disabled'}>Stregone ×${Math.max(0,left)}</button> `}
+   if(c.pn&&c.pl===l){const left=c.pn-(S.slotsUsed.pact||0);b+=`<button class="b sm" data-act="ringload" data-k="${ix}:p:${l}"${left>0?'':' disabled'}>Patto ×${Math.max(0,left)}</button> `}
+   b+=`<button class="b alt sm" data-act="ringload" data-k="${ix}:o:${l}">Altro</button>`;b=`<div class="rgp">${b}</div>`}
+  else b=`<div class="mini">Non entra: servono ${l} livelli, liberi ${Math.max(0,free)}</div>`;
+  const nt=l>base&&!fx&&ringNoGain(x)?`<div class="mini">Occupa più spazio, nessun vantaggio</div>`:'';
+  rows+=`<div class="rgl${fit?'':' off'}"><b>${l}°${l===base?' (base)':''}</b>${fx?' · '+esc(fx):''}${b}${fit?nt:''}</div>`}
+ ringTK(`<div><b>Ricarica ${esc(x.name||'incantesimo')}</b> <span class="mini">(${Math.max(0,free)} livelli liberi su ${Number(S.ring.cap)||0})</span></div><div class="mini">Stregone/Patto: spendi uno slot di quel livello. Altro: lo carica un altro, nessuno slot scalato.</div>${rows}<div class="rgp" style="margin-top:6px"><button class="b alt sm" data-act="closetoast">Annulla</button></div>`)}
 function ringLoad(ix,src,lv){const x=S.ring.spells[ix];if(!x||x.charged)return;const c=cur();
  if(!ringFits(ix,lv)){ringNo();return}
  if(src==='s'){if((c.sl[lv-1]||0)-(S.slotsUsed.s[lv-1]||0)<1){hideToast();return}S.slotsUsed.s[lv-1]=(S.slotsUsed.s[lv-1]||0)+1}
@@ -2578,7 +2587,7 @@ function chipify(h){const W=/^(Suppliche|Evocazioni)/,S=/^Metamagia/;
   const chip=k==='W'?'<span class="cp cw">War</span>':k==='S'?'<span class="cp cs">Str</span>':'<span class="cp cw">War</span><span class="cp cs">Str</span>';
   return'<div class="pt">'+t+'<span class="cps">'+chip+'</span></div>'})}
 </script>
-<script id="appver-js">window.APP_VERSION='2026.12.29-2110 beta'</script><script>(function(){var V=window.APP_VERSION;
+<script id="appver-js">window.APP_VERSION='2026.12.29-2130 beta'</script><script>(function(){var V=window.APP_VERSION;
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',function(){navigator.serviceWorker.register('sw.js')});
 // barra fissa in alto quando c'è una versione più recente
 function bar(){if(document.getElementById('updbar'))return;var d=document.createElement('div');d.id='updbar';d.setAttribute('style','position:fixed;top:0;left:0;right:0;z-index:99999;background:#5b3a8c;color:#fff;padding:10px 12px;display:flex;gap:10px;align-items:center;justify-content:center;font:600 15px system-ui;box-shadow:0 2px 8px #0008;padding-top:max(10px,env(safe-area-inset-top))');d.innerHTML='<span>Nuova versione disponibile</span><button style="font:inherit;padding:6px 14px;border-radius:8px;border:0;background:#fff;color:#2a1450">Ricarica</button>';d.querySelector('button').onclick=function(){location.reload()};document.body.appendChild(d)}

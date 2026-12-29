@@ -132,6 +132,7 @@ body.simple .box{padding:6px 8px}
 .c.f{background:#111}
 .bx{display:inline-block;width:3.6mm;height:3.6mm;border:1.2px solid #111;margin:0 .5mm;vertical-align:middle}
 .bx.f{background:#111}
+.sheet .pfg{display:grid;grid-template-columns:repeat(7,1fr);gap:.8mm}.sheet .pfg .wr{width:auto;margin:0}
 .wr{display:inline-block;width:15mm;height:7mm;border:1px solid #777;margin:.4mm;vertical-align:middle;text-align:center;font-size:9pt;line-height:7mm}
 .ln{flex:1;min-height:12mm;background:repeating-linear-gradient(transparent 0 6.3mm,#aaa 6.3mm 6.45mm);border-top:1px solid #aaa}
 .pab{border:1px solid #6b4a22;border-radius:1.5mm;padding:1mm 2mm;margin-bottom:1.5mm}
@@ -1702,7 +1703,7 @@ function scaleList(p,n,c,lv){const d=[];const cp=md('cha')+(Number(S.spellItemBo
  d.push(`PF massimi: <b>+${hpGain(c)}</b> (medi)`);
  if(ASI.includes(lv))d.push(`<b>Aumento punteggi o talento</b> (liv. ${lvlName(c)} ${lv})`);
  return d}
-const metaCost=n=>{const m=META.find(x=>x[0].split(' (')[0].toLowerCase()===String(n).trim().toLowerCase());return m?m[1]:null};
+const metaCost=n=>{const m=META.find(x=>x[0].split(' (')[0].toLowerCase()===String(n).split(' (')[0].trim().toLowerCase());return m?m[1]:null};
 const attActive=()=>S.items.filter(i=>i.att).length;
 const itemInactiveFor=txt=>{const t=String(txt).toLowerCase();return S.items.find(i=>{const w=String(i.name).toLowerCase().split(/[\s']/)[0];return w.length>4&&t.startsWith(w)&&i.req&&!i.att})};
 const hpGain=c=>(c==='W'?5:4)+md('con');
@@ -2032,7 +2033,7 @@ function viewStampa(){const ps=ui.printState,c=cur(),t=tot();
  <div class="col" style="width:60mm">${abilBlocks}<div class="sm">● competenza · ◆ maestria · ○ nessuna</div><div class="pbx" style="margin-top:2mm"><div class="pt">Sensi e movimento</div><div style="font-size:8pt;line-height:1.5"><b>Velocità</b> ${esc(S.speed)}${S.sens.moves.filter(m=>m.name).map(m=>'<br>'+esc(m.name)+' '+esc(m.val)).join('')}<br><b>Sensi</b> ${S.sens.senses.filter(m=>m.name).map(m=>esc(m.name)+(m.val?' '+esc(m.val):'')).join(', ')}<br><b>Passive</b> Percezione ${CALC.pp()}<br>Indagare ${CALC.pi()} · Intuizione ${10+md('wis')+(S.skills.itu||0)*pb()+(Number(S.skillBonus.itu)||0)}</div></div></div>
  <div class="col" style="flex:1">
   <div class="pg4">${stat('Classe armatura',CALC.ac())}${stat('Iniziativa',CALC.init())}${stat('Velocità',esc(S.speed))}${stat('Ispirazione','<i class="c"></i>')}${stat('CD incantesimi',CALC.dc())}${stat('Att. incantesimi',CALC.atk())}${stat('Percez. passiva',CALC.pp())}${stat('Indagare pass.',CALC.pi())}</div>
-  <div class="pbx"><div class="pt">Punti ferita</div><div style="display:flex;gap:3mm;align-items:stretch"><div class="mxbox"><small>MASSIMO</small><b>${S.hp.max}</b></div><div style="flex:1"><div style="font-size:7pt">PF attuali (scrivi il nuovo valore a ogni variazione)</div>${ps?`<span class="wr" style="background:#eee">${S.hp.cur}</span>`:''}${'<span class="wr"></span>'.repeat(ps?6:7)}<br>${'<span class="wr"></span>'.repeat(7)}<div style="font-size:7pt;margin-top:1mm;display:flex;align-items:center;gap:0.8mm;flex-wrap:nowrap;white-space:nowrap">PF temporanei <span class="wr"></span><span class="wr"></span><span class="wr"></span><span style="margin-left:1mm">max (Benedizione)</span><span class="mxs" style="margin-left:0">${CALC.tmax()}</span></div></div></div></div>
+  <div class="pbx"><div class="pt">Punti ferita</div><div style="display:flex;gap:3mm;align-items:stretch"><div class="mxbox"><small>MASSIMO</small><b>${S.hp.max}</b></div><div style="flex:1"><div style="font-size:7pt">PF attuali (scrivi il nuovo valore a ogni variazione)</div><div class="pfg">${ps?`<span class="wr" style="background:#eee">${S.hp.cur}</span>`:''}${'<span class="wr"></span>'.repeat(ps?6:7)}</div><div class="pfg">${'<span class="wr"></span>'.repeat(7)}</div><div style="font-size:7pt;margin-top:1mm;display:flex;align-items:center;gap:0.8mm;flex-wrap:nowrap;white-space:nowrap">PF temporanei <span class="wr"></span><span class="wr"></span><span class="wr"></span><span style="margin-left:1mm">max (Benedizione)</span><span class="mxs" style="margin-left:0">${CALC.tmax()}</span></div></div></div></div>
   <div class="grid" style="grid-template-columns:1fr 1fr;gap:2.5mm"><div class="pbx"><div class="pt">Dadi vita ${CALC.hd()}</div><div style="margin-top:1mm"><b>d8</b> ${circ(S.levels.warlock,Math.min(S.hp.hdUsed,S.levels.warlock))}</div><div style="margin-top:1.5mm"><b>d6</b> ${circ(S.levels.sorcerer,Math.max(0,S.hp.hdUsed-S.levels.warlock))}</div></div><div class="pbx"><div class="pt">Tiri contro morte</div>Successi ${circ(3,S.death.s)}<br>Fallimenti ${circ(3,S.death.f)}</div></div>
   <div class="pbx"><div class="pt">Attacchi · Deflagrazione occulta: ${c.beams} raggi</div><table class="pt2"><tr><th>Arma / trucchetto</th><th>N.</th><th>Tiro</th><th>Danno</th><th>Note</th></tr>${atk}</table></div>
   <div class="pbx sm" style="font-size:7.8pt"><div class="pt">Tratti e privilegi (riferimento)</div>${featP}</div>
@@ -2541,7 +2542,7 @@ function chipify(h){const W=/^(Suppliche|Evocazioni)/,S=/^Metamagia/;
   const chip=k==='W'?'<span class="cp cw">War</span>':k==='S'?'<span class="cp cs">Str</span>':'<span class="cp cw">War</span><span class="cp cs">Str</span>';
   return'<div class="pt">'+t+'<span class="cps">'+chip+'</span></div>'})}
 </script>
-<script id="appver-js">window.APP_VERSION='2026.12.29-1740 beta'</script><script>(function(){var V=window.APP_VERSION;
+<script id="appver-js">window.APP_VERSION='2026.12.29-1800 beta'</script><script>(function(){var V=window.APP_VERSION;
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',function(){navigator.serviceWorker.register('sw.js')});
 // barra fissa in alto quando c'è una versione più recente
 function bar(){if(document.getElementById('updbar'))return;var d=document.createElement('div');d.id='updbar';d.setAttribute('style','position:fixed;top:0;left:0;right:0;z-index:99999;background:#5b3a8c;color:#fff;padding:10px 12px;display:flex;gap:10px;align-items:center;justify-content:center;font:600 15px system-ui;box-shadow:0 2px 8px #0008;padding-top:max(10px,env(safe-area-inset-top))');d.innerHTML='<span>Nuova versione disponibile</span><button style="font:inherit;padding:6px 14px;border-radius:8px;border:0;background:#fff;color:#2a1450">Ricarica</button>';d.querySelector('button').onclick=function(){location.reload()};document.body.appendChild(d)}

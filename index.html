@@ -382,6 +382,7 @@ body.simple .page{padding-top:62px}
 .nvf .nvb{width:52px;height:52px;border-radius:50%;background:radial-gradient(#7a2416,#4a120a);border:2px solid #c9ad6a;color:#f7ebd7;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 10px #0009;padding:0;cursor:pointer}
 .nvf .nvp{position:absolute;left:0;bottom:62px;width:236px;background:rgba(40,12,8,.97);border:1px solid #c9ad6a;border-radius:12px;padding:8px;display:grid;grid-template-columns:1fr 1fr;gap:6px;box-shadow:0 4px 16px #000a}
 .nvf .nvp[hidden]{display:none}
+.nvf .nvb2{position:absolute;left:60px;bottom:4px;width:44px;height:44px;border-radius:50%;background:#f7ebd7;border:2px solid #58180d;color:#58180d;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 10px #0009;padding:0;cursor:pointer}
 .nvf .nvp button{background:rgba(255,255,255,.06);border:1px solid rgba(201,173,106,.4);border-radius:8px;min-height:48px;display:flex;align-items:center;gap:6px;padding:0 8px;text-align:left;font:inherit;font-size:13px;font-variant:small-caps;color:#f7ebd7;cursor:pointer}
 .nvf .nvp button.on{background:#f7ebd7;color:#58180d}
 @media screen{body.simple .nvf{bottom:84px}}
@@ -2148,7 +2149,7 @@ const XB=function(ic,k,t){return '<button type="button" class="xb" data-act="sec
 const IC_O=`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 9l5-5 5 5M7 15l5 5 5-5"/></svg>`,IC_C=`<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4l5 5 5-5M7 20l5-5 5 5"/></svg>`;
 function addSecBar(){const pg=document.querySelector('#app .page');if(!pg){if(isSimple()&&ui.tab==='stampa'){const t=document.createElement('div');t.className='xbar noprint';t.innerHTML='<span class="xnm">'+esc(S.info.name)+'</span>';document.body.appendChild(t);const sp=document.createElement('div');sp.className='noprint';sp.style.height='62px';const ap=document.querySelector('#app');ap.insertBefore(sp,ap.firstChild)}return}if(isMobSch()){applyBoxC();return}const x=XB(IC_O,'open','Espandi tutto')+XB(IC_C,'close','Comprimi tutto');
  const nv=document.querySelector('nav.top');if(nv){const sp=nv.querySelector('.sp');const w=document.createElement('span');w.className='xbw noprint';w.innerHTML=x;nv.insertBefore(w,sp||null)}
- const t=document.createElement('div');t.className='xbar noprint';t.innerHTML=(isSimple()?'<span class="xnm">'+esc(S.info.name)+'</span>':'')+x;document.body.appendChild(t);applyBoxC()}
+ const t=document.createElement('div');t.className='xbar noprint';t.innerHTML=isSimple()?'<span class="xnm">'+esc(S.info.name)+'</span><button type="button" class="xb" data-mtog="1"></button>':x;document.body.appendChild(t);applyBoxC();if(isSimple())mobTogSync()}
 function secAll(open){const pg=document.querySelector('#app .page');if(!pg)return;let l=[...pg.querySelectorAll('details.sec')];if(!l.length)l=[...pg.querySelectorAll('details:not(.sd),details.story')];l.forEach(d=>{d.open=open;if(d.dataset&&d.dataset.sec)ui.open[d.dataset.sec]=open});if(!open)pg.querySelectorAll('details.sd').forEach(d=>{d.open=false});
  if(ui.tab!=='scheda'){const set=(ui.bxc=ui.bxc||{})[bxk()]=new Set();if(!open){pageBoxes().forEach((b,i)=>set.add(i));pageHeads().forEach((h,j)=>set.add('h'+j))}applyBoxC()}}
 document.addEventListener('click',e=>{if(ui.tab==='scheda'||ui.tab==='stampa'||!e.target.closest||e.target.closest('button,input,select,textarea,a,.ib'))return;const hh=e.target.closest('#app .page>h2');if(hh){const j=pageHeads().indexOf(hh);if(j>=0){const set=(ui.bxc=ui.bxc||{})[bxk()]||(ui.bxc[bxk()]=new Set());const k='h'+j;if(set.has(k))set.delete(k);else set.add(k);applyBoxC()}return}const h=e.target.closest('#app .page .box>h3,#app .page .box>h2');if(!h)return;const b=h.parentElement,i=pageBoxes().indexOf(b);if(i<0)return;const set=(ui.bxc=ui.bxc||{})[bxk()]||(ui.bxc[bxk()]=new Set());if(set.has(i))set.delete(i);else set.add(i);applyBoxC()});
@@ -2369,8 +2370,15 @@ document.addEventListener('pointerdown',e=>{const h=e.target.closest&&e.target.c
  document.addEventListener('pointermove',mv);document.addEventListener('pointerup',up);document.addEventListener('pointercancel',up)});
 function addNavFab(){if(typeof NAVLAB==='undefined')return;$$('.nvf').forEach(e=>e.parentNode.removeChild(e));if(ui.tab!=='scheda'||isFight())return;
  const w=document.createElement('div');w.className='nvf noprint';
- w.innerHTML='<div class="nvp" hidden>'+['pf'].concat(ordList(ordMode())).map(k=>NAVLAB.find(x=>x[0]===k)).filter(x=>x&&document.querySelector('details.sec[data-sec="'+x[0]+'"]')).map(([k,l])=>'<button type="button" data-nv="'+k+'">'+navSvg(k,22)+'<span>'+l+'</span></button>').join('')+(isSimple()?'<button type="button" data-act="fighton" class="nvfight"><span class="fgi">⚔</span><span>Combattimento</span></button>':'')+fsCtl()+'</div><button type="button" class="nvb" data-nvt="1" aria-label="Sezioni" title="Vai a una sezione">'+navSvg('abil',28)+'</button>';
- document.body.appendChild(w);navMark()}
+ w.innerHTML='<div class="nvp" hidden>'+['pf'].concat(ordList(ordMode())).map(k=>NAVLAB.find(x=>x[0]===k)).filter(x=>x&&document.querySelector('details.sec[data-sec="'+x[0]+'"]')).map(([k,l])=>'<button type="button" data-nv="'+k+'">'+navSvg(k,22)+'<span>'+l+'</span></button>').join('')+(isSimple()?'<button type="button" data-act="fighton" class="nvfight"><span class="fgi">⚔</span><span>Combattimento</span></button>':'')+fsCtl()+'</div><button type="button" class="nvb" data-nvt="1" aria-label="Sezioni" title="Vai a una sezione">'+navSvg('abil',28)+'</button>'+(isSimple()?'<button type="button" class="nvb2" data-mtog="1"></button>':'');
+ document.body.appendChild(w);navMark();mobTogSync()}
+/* tasto unico espandi/comprimi (smartphone, Scheda): se almeno una sezione e' aperta comprime tutto, altrimenti apre tutto */
+function mobTogList(){if(ui.tab==='scheda')return[...document.querySelectorAll('details.mobc')];const pg=document.querySelector('#app .page');if(!pg)return[];let l=[...pg.querySelectorAll('details.sec')];if(!l.length)l=[...pg.querySelectorAll('details:not(.sd),details.story')];return l}
+function mobTogAny(){if(ui.tab==='scheda')return mobTogList().some(d=>d.open);const n=pageBoxes().length+pageHeads().length,set=((ui.bxc||{})[bxk()])||new Set();return mobTogList().some(d=>d.open)||(n>0&&set.size<n)}
+function mobTogSync(){const any=mobTogAny();const l=any?'Comprimi tutte le sezioni':'Espandi tutte le sezioni';const ic=any?'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4l6 6 6-6M6 20l6-6 6 6"/></svg>':'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 10l6-6 6 6M6 14l6 6 6-6"/></svg>';
+ document.querySelectorAll('[data-mtog]').forEach(b=>{b.dataset.m=any?'c':'e';b.title=l;b.setAttribute('aria-label',l);b.innerHTML=ic})}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-mtog]');if(!b)return;const open=b.dataset.m!=='c';if(ui.tab==='scheda'){ui.multi=open;document.querySelectorAll('details.mobc').forEach(d=>{d.open=open;ui.open[d.dataset.sec]=open});if(!open)window.scrollTo({top:0,behavior:'auto'})}else secAll(open);mobTogSync();e.stopPropagation()},true);
+document.addEventListener('toggle',e=>{if(!e.target.closest||!e.target.closest('#app .page'))return;setTimeout(()=>{if(ui.tab==='scheda'&&!document.querySelector('details.mobc[open]'))ui.multi=false;mobTogSync()},0)},true);
 function navMark(){const w=document.querySelector('.nvf');if(!w)return;let cur=null;for(const d of document.querySelectorAll('details.sec[data-sec]')){const r=d.getBoundingClientRect();if(r.bottom>((document.querySelector('.mkt')||{}).offsetHeight||0)+90){cur=d.dataset.sec;break}}
  w.querySelectorAll('.nvp button').forEach(b=>b.classList.toggle('on',b.dataset.nv===cur));const b=w.querySelector('.nvb');if(b&&cur&&NAVIC[cur])b.innerHTML=navSvg(cur,28)}
 document.addEventListener('click',e=>{const w=document.querySelector('.nvf');if(!w)return;const p=w.querySelector('.nvp');
@@ -2380,7 +2388,7 @@ document.addEventListener('click',e=>{const w=document.querySelector('.nvf');if(
 addNavFab();window.addEventListener('scroll',()=>{clearTimeout(navMark.t);navMark.t=setTimeout(navMark,80)},{passive:true});
 
 function navGo(id){const d=document.querySelector('details.sec[data-sec="'+id+'"]');if(!d)return;
- if(isSimple())document.querySelectorAll('details.sec[open]').forEach(x=>{if(x!==d)x.open=false});
+ if(isSimple())ui.multi=false;if(isSimple())document.querySelectorAll('details.sec[open]').forEach(x=>{if(x!==d)x.open=false});
  d.open=true;ui.open[id]=true;
  const mk=document.querySelector('.mkt'),nv=document.querySelector('nav.top');
  const off=isSimple()?(mk?mk.offsetHeight+8:58):(nv?nv.offsetHeight+46:100);
@@ -2394,8 +2402,10 @@ function addMobBar(){if(!isMobSch()||isFight())return;const c=cur();
   '<div class="st"><div data-act="mobgo" data-k="pf"><small>PF</small><b data-calc="hpv"></b></div><div data-act="mobgo" data-k="pf"><small>CA</small><b data-calc="ac"></b></div><div><small>CD</small><b data-calc="dc"></b></div><div><small>Attacco</small><b data-calc="atk"></b></div><div data-act="mobgo" data-k="pf"><small>Iniz.</small><b data-calc="init"></b></div></div>'+
   '<div class="sl2 r1x">'+(pr?'<span class="g">'+pr+'</span>':'')+barCons()+'</div>'+(st?'<div class="sl2"><span class="g"><span class="ml">Str.</span>'+st+'</span></div>':'');
  document.body.appendChild(w);document.body.style.setProperty('--mkh',w.offsetHeight+'px')}
-document.addEventListener('toggle',e=>{const d=e.target;if(!d.classList||!d.classList.contains('mobc')||!d.open||!isSimple())return;document.querySelectorAll('details.mobc[open]').forEach(x=>{if(x!==d){x.open=false;ui.open[x.dataset.sec]=false}})},true);
+document.addEventListener('toggle',e=>{const d=e.target;if(!d.classList||!d.classList.contains('mobc')||!d.open||!isSimple()||ui.multi)return;document.querySelectorAll('details.mobc[open]').forEach(x=>{if(x!==d){x.open=false;ui.open[x.dataset.sec]=false}})},true);
 document.addEventListener('click',e=>{const g=e.target.closest('[data-act=mobgo]');if(g)navGo(g.dataset.k)});
+
+document.addEventListener('click',()=>{if(ui.tab!=='scheda')setTimeout(mobTogSync,0)});
 
 /* ---------- smartphone: Scheda in sola «uso» ---------- */
 var USE_OK=/^(hp\.(cur|temp|hdUsed)$|inspiration$|ring\.spells\.\d+\.charged$|items\.\d+\.att$|coins\.|stash\.|party\.(coins\.|members$)|summons\.\d+\.hp$|gems\.\d+\.qty$|party\.items\.\d+\.qty$)/;
@@ -2587,7 +2597,7 @@ function chipify(h){const W=/^(Suppliche|Evocazioni)/,S=/^Metamagia/;
   const chip=k==='W'?'<span class="cp cw">War</span>':k==='S'?'<span class="cp cs">Str</span>':'<span class="cp cw">War</span><span class="cp cs">Str</span>';
   return'<div class="pt">'+t+'<span class="cps">'+chip+'</span></div>'})}
 </script>
-<script id="appver-js">window.APP_VERSION='2026.12.29-2130 beta'</script><script>(function(){var V=window.APP_VERSION;
+<script id="appver-js">window.APP_VERSION='2026.12.29-2145 beta'</script><script>(function(){var V=window.APP_VERSION;
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',function(){navigator.serviceWorker.register('sw.js')});
 // barra fissa in alto quando c'è una versione più recente
 function bar(){if(document.getElementById('updbar'))return;var d=document.createElement('div');d.id='updbar';d.setAttribute('style','position:fixed;top:0;left:0;right:0;z-index:99999;background:#5b3a8c;color:#fff;padding:10px 12px;display:flex;gap:10px;align-items:center;justify-content:center;font:600 15px system-ui;box-shadow:0 2px 8px #0008;padding-top:max(10px,env(safe-area-inset-top))');d.innerHTML='<span>Nuova versione disponibile</span><button style="font:inherit;padding:6px 14px;border-radius:8px;border:0;background:#fff;color:#2a1450">Ricarica</button>';d.querySelector('button').onclick=function(){location.reload()};document.body.appendChild(d)}

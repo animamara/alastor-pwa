@@ -803,7 +803,7 @@ const BG_LIST=[["solid", "Tinta unita (classico)"], ["netherdeep", "Netherdeep: 
 const FEAT_W={
 1:[["Patrono ultraterreno","Scegli un patrono (per Alastor: l'Immondo Haborym). Dà privilegi ai livelli 1, 6, 10 e 14 e amplia la lista di incantesimi tra cui puoi scegliere."],["Magia del Patto","Incanti con Carisma. Conosci pochi incantesimi, ma i tuoi slot sono pochi, tutti dello stesso livello (che cresce col livello) e si recuperano con un riposo breve. Puoi usare un focus arcano."],["Benedizione dell'Oscuro (Immondo)","Quando riduci una creatura ostile a 0 PF ottieni PF temporanei pari a livello da warlock + modificatore di Carisma. Tempo: nessuna azione, scatta quando li riduci a 0 PF."]],
 2:[["Suppliche occulte","Impari 2 suppliche (poteri permanenti). A ogni nuovo livello da warlock puoi sostituirne una con un'altra."]],
-3:[["Dono del Patto","Scegli Catena, Lama o Tomo. Alastor: Tomo (Libro delle Ombre) con 3 trucchetti da qualsiasi lista; con la supplica Libro degli Antichi Segreti anche rituali di 1° livello."]],
+3:[["Dono del Patto","Scegli Catena, Lama o Tomo. Alastor: Tomo (Libro delle Ombre) con 3 trucchetti da qualsiasi lista; con la supplica Libro degli Antichi Segreti anche rituali (vedi la supplica)."]],
 4:[["Aumento punteggi / Talento","+2 a un punteggio (o +1/+1) oppure un talento. Con Carisma già a 20 conviene un talento."]],
 5:[["Terza supplica","Una supplica in più; i tuoi slot del Patto diventano di 3° livello."]],
 6:[["Fortuna dell'Oscuro (Immondo)","Dopo aver visto il risultato di una prova di caratteristica o di un tiro salvezza puoi aggiungere 1d10. Si ricarica con un riposo breve o lungo. Tempo: nessuna azione né reazione, la usi dopo aver visto il tiro."]],
@@ -827,7 +827,7 @@ const INVOCS=[
 ["Armatura d'ombra (Armor of Shadows)","—","Armatura magica su te stesso a volontà. Tempo di lancio: 1 azione."],
 ["Parlare con le bestie (Beast Speech)","—","Parlare con gli animali a volontà. Tempo di lancio: 1 azione."],
 ["Influenza ammaliante (Beguiling Influence)","—","Competenza in Inganno e Persuasione."],
-["Libro degli Antichi Segreti (Book of Ancient Secrets)","Dono del Tomo","Trascrivi e lanci rituali di 1° livello nel Libro delle Ombre."],
+["Libro degli Antichi Segreti (Book of Ancient Secrets)","Dono del Tomo","Scegli 2 incantesimi rituali di 1° livello da qualsiasi lista e li scrivi nel Libro delle Ombre. Con il libro in mano li lanci solo come rituali (salvo che li conosca altrimenti). In seguito puoi trascrivere altri rituali trovati se il loro livello è al massimo metà del tuo livello da Warlock (arrotondata per eccesso): 2 ore e 50 mo per livello dell'incantesimo."],
 ["Vista del diavolo (Devil's Sight)","—","Vedi nell'oscurità (anche magica) fino a 36 m."],
 ["Vista occulta (Eldritch Sight)","—","Individuazione del magico a volontà. Tempo di lancio: 1 azione."],
 ["Lancia occulta (Eldritch Spear)","Deflagrazione occulta","Gittata della deflagrazione molto maggiore (90 m)."],
@@ -2598,7 +2598,7 @@ function chipify(h){const W=/^(Suppliche|Evocazioni)/,S=/^Metamagia/;
   const chip=k==='W'?'<span class="cp cw">War</span>':k==='S'?'<span class="cp cs">Str</span>':'<span class="cp cw">War</span><span class="cp cs">Str</span>';
   return'<div class="pt">'+t+'<span class="cps">'+chip+'</span></div>'})}
 </script>
-<script id="appver-js">window.APP_VERSION='2026.12.29-2345 beta'</script><script>(function(){var V=window.APP_VERSION;
+<script id="appver-js">window.APP_VERSION='2026.12.30-0010 beta'</script><script>(function(){var V=window.APP_VERSION;
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',function(){navigator.serviceWorker.register('sw.js')});
 // barra fissa in alto quando c'è una versione più recente
 function bar(){if(document.getElementById('updbar'))return;var d=document.createElement('div');d.id='updbar';d.setAttribute('style','position:fixed;top:0;left:0;right:0;z-index:99999;background:#5b3a8c;color:#fff;padding:10px 12px;display:flex;gap:10px;align-items:center;justify-content:center;font:600 15px system-ui;box-shadow:0 2px 8px #0008;padding-top:max(10px,env(safe-area-inset-top))');d.innerHTML='<span>Nuova versione disponibile</span><button style="font:inherit;padding:6px 14px;border-radius:8px;border:0;background:#fff;color:#2a1450">Ricarica</button>';d.querySelector('button').onclick=function(){location.reload()};document.body.appendChild(d)}

@@ -467,7 +467,9 @@ body.simple .gseg i.f{background:#58180d}
 body.simple .pfm{display:flex;flex-direction:column;gap:6px}
 body.simple .pfr{display:flex;align-items:center;gap:8px;flex-wrap:nowrap}
 body.simple .pfr .pl{flex:0 0 auto;font-variant:small-caps;color:#58180d;font-size:15px;min-width:84px}
-body.simple .pfr.pft{flex-wrap:wrap;row-gap:4px}
+body.simple .pfr.pft .pl{min-width:0}
+body.simple .pfr.pft{gap:6px}
+body.simple .pfr.pft .ib{width:28px;height:28px;font-size:14px;flex:0 0 auto}
 body.simple .pfr .pmax{font-size:15px;color:#444;margin-left:4px}
 body.simple .pfr .pml{font-size:13px;margin-left:4px}
 body.simple .stp{display:inline-flex;align-items:center;gap:4px}
@@ -1792,7 +1794,7 @@ function viewScheda(){const c=cur();
  const hp=`<div class="grid g4" style="margin-top:8px">
   <div class="box stat span2"><div class="lbl">Punti ferita</div><div class="row" style="flex-wrap:nowrap"><div style="flex:1"><div class="mini" style="text-align:center">attuali</div><input type="number" inputmode="numeric" data-b="hp.cur" data-num="1" class="big" value="${S.hp.cur}"></div><span class="w0 big">/</span><div style="flex:1"><div class="mini" style="text-align:center">massimi</div><input type="number" inputmode="numeric" data-b="hp.max" data-num="1" class="big hpmax" value="${S.hp.max}"></div></div>
   <div class="row" style="margin-top:4px"><input type="number" id="hpAmt" placeholder="n." inputmode="numeric"><button class="b sm w0" data-act="hp" data-k="dmg">Danno</button><button class="b sm w0" data-act="hp" data-k="heal">Cura</button></div>
-  <div class="lbl" style="margin-top:4px">PF temporanei <span class="mini">(Benedizione dell'Oscuro: max <b data-calc="tmax"></b>)</span></div><input type="number" inputmode="numeric" data-b="hp.temp" data-num="1" value="${S.hp.temp}"></div>
+  <div class="lbl" style="margin-top:4px">PF temporanei <span class="mini">max <b data-calc="tmax"></b></span></div><input type="number" inputmode="numeric" data-b="hp.temp" data-num="1" value="${S.hp.temp}"></div>
   <div class="box stat"><div class="lbl">Classe armatura</div><div class="big" data-calc="ac"></div>
    ${Sel('ac.mode',[['infernal','Difese infernali (10+DES+CAR)'],['manual','Valore manuale']],{rr:1})}
    ${S.ac.mode==='manual'?F('CA base',I('ac.manual',{t:'number'})):''}${F('Bonus (scudo, oggetti)',I('ac.bonus',{t:'number'}))}</div>
@@ -2396,7 +2398,7 @@ function mobPf(){const c=cur();
  return`<div class="pfm">
  <div class="pfr"><span class="pl">PF</span>${stp('hp.cur',S.hp.cur,`<span class="mxm"><small>MAX</small><b>${S.hp.max}</b></span>`)}</div>
  <div class="pfr"><input type="number" id="hpAmt" inputmode="numeric" placeholder="n." class="hpa"><button class="b sm w0" data-act="hp" data-k="dmg">Danno</button><button class="b sm w0" data-act="hp" data-k="heal">Cura</button></div>
- <div class="pfr pft"><span class="pl">Temporanei</span>${stp('hp.temp',S.hp.temp,`<span class="mxm"><small>MAX</small><b>${CALC.tmax()}</b></span><span data-expl="tmax"></span>`)}</div>
+ <div class="pfr pft"><span class="pl">PF temp.</span>${stp('hp.temp',S.hp.temp,`<span class="mxm"><small>MAX</small><b>${CALC.tmax()}</b></span><span data-expl="tmax" class="tmi"></span>`)}</div>
  <div class="pfr"><span class="pl">DV usati</span>${stp('hp.hdUsed',S.hp.hdUsed||0)}</div>
  <div class="mchips">${chip('CA','<span data-calc="ac"></span>')}${chip('Iniz.','<span data-calc="init"></span>')}${chip('CD','<span data-calc="dc"></span>')}${chip('Attacco','<span data-calc="atk"></span>')}${chip('Perc.','<span data-calc="pp"></span>')}${chip('Indag.','<span data-calc="pi"></span>')}${chip('DV rimasti','<span data-calc="hdleft"></span>')}${chip('Raggi','<span data-calc="beams"></span>')}${chip('Vel.',esc(S.speed||''))}</div>
  <div class="pfr"><span class="pl">Morte</span><span class="pml">✓</span>${pips(3,S.death.s,'death.s')}<span class="pml">✗</span>${pips(3,S.death.f,'death.f')}</div>
@@ -2538,7 +2540,7 @@ function chipify(h){const W=/^(Suppliche|Evocazioni)/,S=/^Metamagia/;
   const chip=k==='W'?'<span class="cp cw">War</span>':k==='S'?'<span class="cp cs">Str</span>':'<span class="cp cw">War</span><span class="cp cs">Str</span>';
   return'<div class="pt">'+t+'<span class="cps">'+chip+'</span></div>'})}
 </script>
-<script id="appver-js">window.APP_VERSION='2026.12.29-1700 beta'</script><script>(function(){var V=window.APP_VERSION;
+<script id="appver-js">window.APP_VERSION='2026.12.29-1710 beta'</script><script>(function(){var V=window.APP_VERSION;
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',function(){navigator.serviceWorker.register('sw.js')});
 // barra fissa in alto quando c'è una versione più recente
 function bar(){if(document.getElementById('updbar'))return;var d=document.createElement('div');d.id='updbar';d.setAttribute('style','position:fixed;top:0;left:0;right:0;z-index:99999;background:#5b3a8c;color:#fff;padding:10px 12px;display:flex;gap:10px;align-items:center;justify-content:center;font:600 15px system-ui;box-shadow:0 2px 8px #0008;padding-top:max(10px,env(safe-area-inset-top))');d.innerHTML='<span>Nuova versione disponibile</span><button style="font:inherit;padding:6px 14px;border-radius:8px;border:0;background:#fff;color:#2a1450">Ricarica</button>';d.querySelector('button').onclick=function(){location.reload()};document.body.appendChild(d)}

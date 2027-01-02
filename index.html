@@ -1797,7 +1797,88 @@ const SPCOMP={
 "vera metamorfosi":"V, S, M (una goccia di mercurio, una piccola quantità di resina e uno sbuffo di fumo)"
 };
 /* Vecchi nomi ancora cercabili nel filtro per nome della Guida: nome attuale -> nome precedente. */
-const SPALIAS={"previsione":"presagio"};
+const SPALIAS={};
+
+/* Rituali dell'SRD 5.1 di qualsiasi classe, per il Libro degli antichi segreti (Patto del Tomo): [nome, inglese, livello, classi che lo hanno in lista].
+   Elenco ricavato dal PDF dell'SRD 5.1 italiano (indicazione «rituale» e liste di classe), CC-BY-4.0, tag fonte srd 5.1. */
+const RIT_LIBRO=[["Allarme", "Alarm", 1, ["Mago", "Ranger"]], ["Comprensione dei linguaggi", "Comprehend Languages", 1, ["Bardo", "Mago", "Stregone", "Warlock"]], ["Disco fluttuante di Tenser", "Tenser's Floating Disk", 1, ["Mago"]], ["Identificare", "Identify", 1, ["Bardo", "Mago"]], ["Individuazione del magico", "Detect Magic", 1, ["Bardo", "Chierico", "Druido", "Mago", "Paladino", "Ranger", "Stregone"]], ["Individuazione delle malattie e dei veleni", "Detect Poison and Disease", 1, ["Chierico", "Druido", "Paladino", "Ranger"]], ["Parlare con gli animali", "Speak with Animals", 1, ["Bardo", "Druido", "Ranger"]], ["Purificare cibo e bevande", "Purify Food and Drink", 1, ["Chierico", "Druido", "Paladino"]], ["Scrittura illusoria", "Illusory Script", 1, ["Bardo", "Mago", "Warlock"]], ["Servitore inosservato", "Unseen Servant", 1, ["Bardo", "Mago", "Warlock"]], ["Trova famiglio", "Find Familiar", 1, ["Mago"]], ["Animale messaggero", "Animal Messenger", 2, ["Bardo", "Druido", "Ranger"]], ["Bocca magica", "Magic Mouth", 2, ["Bardo", "Mago"]], ["Localizza animali o vegetali", "Locate Animals or Plants", 2, ["Bardo", "Druido", "Ranger"]], ["Presagio", "Augury", 2, ["Chierico"]], ["Riposo inviolato", "Gentle Repose", 2, ["Chierico", "Mago"]], ["Silenzio", "Silence", 2, ["Bardo", "Chierico", "Ranger"]], ["Camminare sull'acqua", "Water Walk", 3, ["Chierico", "Druido", "Ranger", "Stregone"]], ["Capanna di Leomund", "Leomund's Tiny Hut", 3, ["Bardo", "Mago"]], ["Destriero fantomatico", "Phantom Steed", 3, ["Mago"]], ["Fondersi con la pietra", "Meld into Stone", 3, ["Chierico", "Druido"]], ["Respirare sott'acqua", "Water Breathing", 3, ["Druido", "Mago", "Ranger", "Stregone"]], ["Divinazione", "Divination", 4, ["Chierico"]], ["Comunione", "Commune", 5, ["Chierico"]], ["Comunione con la natura", "Commune with Nature", 5, ["Druido", "Ranger"]], ["Contattare altro piano", "Contact Other Plane", 5, ["Mago", "Warlock"]], ["Legame telepatico", "Telepathic Bond", 5, ["Mago"]], ["Evocazioni istantanee", "Drawmij's Instant Summons", 6, ["Mago"]], ["Proibizione", "Forbiddance", 6, ["Chierico"]]];
+Object.assign(SPELLINFO,{
+"individuazione delle malattie e dei veleni":["Div.", "1 azione (rituale) · incantatore · concentrazione, fino a 10 minuti", "Per 10 minuti percepisci veleni, creature velenose e malattie entro 9 m e ne riconosci il tipo. Lo bloccano 30 cm di pietra, 2,5 cm di metallo comune o una lamina di piombo."],
+"parlare con gli animali":["Div.", "1 azione (rituale) · incantatore · 10 minuti", "Per 10 minuti comprendi le bestie e comunichi a voce con loro, nei limiti della loro intelligenza."],
+"purificare cibo e bevande":["Trasm.", "1 azione (rituale) · 3 m · istantaneo", "Cibo e bevande non magici in una sfera di 1,5 m di raggio vengono liberati da veleni e malattie."],
+"animale messaggero":["Amm.", "1 azione (rituale) · 9 m · 24 ore", "Una bestia Minuscola porta un breve messaggio a un destinatario descritto, in un luogo che hai già visitato, entro 24 ore. Con slot più alti dura di più."],
+"bocca magica":["Illus.", "1 minuto (rituale) · 9 m · finché non dissolto", "Imprimi un messaggio (max 25 parole) in un oggetto non tenuto da altri: viene pronunciato quando si verifica la condizione che stabilisci. Dura finché non scatta o viene dissolto."],
+"localizza animali o vegetali":["Div.", "1 azione (rituale) · incantatore · istantaneo", "Nomini un tipo di bestia o pianta: senti direzione e distanza di quella più vicina entro 7,5 km."],
+"presagio":["Div.", "1 minuto (rituale) · incantatore · istantaneo", "Ricevi un segno (ventura, sventura, entrambi o nulla) sul risultato di ciò che intendi fare nei prossimi 30 minuti. Un secondo lancio senza riposo lungo può dare un responso casuale."],
+"riposo inviolato":["Necro.", "1 azione (rituale) · contatto · 10 giorni", "Una salma o dei resti toccati non si decompongono e non possono diventare non morti per 10 giorni; quei giorni non contano per il limite di tempo di Rianimare morti."],
+"destriero fantomatico":["Illus.", "1 minuto (rituale) · 9 m · 1 ora", "Compare una creatura Grande simile a un cavallo, con sella e briglie, che ti obbedisce per 1 ora: velocità 30 m, impossibile da ferire con danni fisici. Svanisce se scende a 0 PF."],
+"divinazione":["Div.", "1 azione (rituale) · incantatore · istantaneo", "Poni una domanda a una divinità o al suo servitore su eventi dei prossimi 7 giorni; il DM risponde con una frase, una rima o un presagio."],
+"comunione":["Div.", "1 minuto (rituale) · incantatore · 1 minuto", "Contatti la tua divinità e poni fino a 3 domande cui si risponde sì o no (o «ignoto»)."],
+"comunione con la natura":["Div.", "1 minuto (rituale) · incantatore · istantaneo", "Acquisisci conoscenza del territorio (fino a 4,5 km all'aperto, 90 m nel sottosuolo): fino a 3 fatti su terreno, acque, piante, creature, ecc."],
+"legame telepatico":["Div.", "1 azione (rituale) · 9 m · 1 ora", "Fino a 8 creature consenzienti entro 9 m si collegano telepaticamente per 1 ora e comunicano a qualunque distanza sullo stesso piano."],
+"evocazioni istantanee":["Evoc.", "1 minuto (rituale) · contatto · finché non dissolto", "Marchi un oggetto (max 5 kg) e annoti il suo nome su uno zaffiro: poi puoi richiamarlo nella tua mano con un'azione, a qualunque distanza sullo stesso piano."],
+"proibizione":["Abiur.", "10 minuti (rituale) · contatto · 1 giorno", "Area di 60 m di lato e 9 m di altezza protetta dai viaggi magici (niente teletrasporto né passaggi planari) e con danni a celestiali, folletti, immondi, elementali e non morti non autorizzati."]});
+Object.keys(SPELLINFO);
+(()=>{const C={
+"allarme":"V, S, M (un campanellino e un pezzo di prezioso filo d'argento)",
+"comprensione dei linguaggi":"V, S, M (un pizzico di fuliggine e di sale)",
+"disco fluttuante di tenser":"V, S, M (una goccia di mercurio)",
+"identificare":"V, S, M (una perla del valore di almeno 100 mo e una piuma di gufo)",
+"individuazione del magico":"V, S",
+"individuazione delle malattie e dei veleni":"V, S, M (una foglia di tasso)",
+"parlare con gli animali":"V, S",
+"purificare cibo e bevande":"V, S",
+"scrittura illusoria":"S, M (inchiostro a base di piombo del valore di almeno 10 mo, che l'incantesimo consuma)",
+"servitore inosservato":"V, S, M (un pezzo di spago e un pezzo di legno)",
+"trova famiglio":"V, S, M (carbone, incenso ed erbe del valore di 10 mo da bruciare in un braciere d'ottone)",
+"animale messaggero":"V, S, M (un boccone di cibo)",
+"bocca magica":"V, S, M (un frammento di favo e polvere di giada del valore di almeno 10 mo, che l'incantesimo consuma)",
+"localizza animali o vegetali":"V, S, M (un ciuffo di peli di un segugio)",
+"presagio":"V, S, M (bastoncini, ossa o oggetti simili dotati di contrassegni speciali, del valore di almeno 25 mo)",
+"riposo inviolato":"V, S, M (un pizzico di sale e due monete di rame da posizionare sugli occhi del cadavere, che deve rimanere in quella posizione per la durata dell'incantesimo)",
+"silenzio":"V, S",
+"camminare sull'acqua":"V, S, M (un pezzo di sughero)",
+"capanna di leomund":"V, S, M (un piccola perla di cristallo)",
+"destriero fantomatico":"V, S",
+"fondersi con la pietra":"V, S",
+"respirare sott'acqua":"V, S, M (un piccolo giunco o una pagliuzza)",
+"divinazione":"V, S, M (incenso e un'offerta sacrificale appropriata alla religione dell'incantatore del valore complessivo di almeno 25 mo, che l'incantesimo consuma)",
+"comunione":"V, S, M (incenso e una fiala di acqua santa o sacrilega)",
+"comunione con la natura":"V, S",
+"contattare altro piano":"V",
+"legame telepatico":"V, S, M (pezzi di gusci d'uovo di due tipi di creature diverse)",
+"evocazioni istantanee":"V, S, M (uno zaffiro del valore di 1.000 mo)",
+"proibizione":"V, S, M (uno spruzzo di acqua santa, incenso raro e polvere di rubino del valore di almeno 1.000 mo)"};for(const k in C)if(!SPCOMP[k])SPCOMP[k]=C[k];
+const E={"allarme":"Alarm",
+"comprensione dei linguaggi":"Comprehend Languages",
+"disco fluttuante di tenser":"Tenser's Floating Disk",
+"identificare":"Identify",
+"individuazione del magico":"Detect Magic",
+"individuazione delle malattie e dei veleni":"Detect Poison and Disease",
+"parlare con gli animali":"Speak with Animals",
+"purificare cibo e bevande":"Purify Food and Drink",
+"scrittura illusoria":"Illusory Script",
+"servitore inosservato":"Unseen Servant",
+"trova famiglio":"Find Familiar",
+"animale messaggero":"Animal Messenger",
+"bocca magica":"Magic Mouth",
+"localizza animali o vegetali":"Locate Animals or Plants",
+"presagio":"Augury",
+"riposo inviolato":"Gentle Repose",
+"silenzio":"Silence",
+"camminare sull'acqua":"Water Walk",
+"capanna di leomund":"Leomund's Tiny Hut",
+"destriero fantomatico":"Phantom Steed",
+"fondersi con la pietra":"Meld into Stone",
+"respirare sott'acqua":"Water Breathing",
+"divinazione":"Divination",
+"comunione":"Commune",
+"comunione con la natura":"Commune with Nature",
+"contattare altro piano":"Contact Other Plane",
+"legame telepatico":"Telepathic Bond",
+"evocazioni istantanee":"Drawmij's Instant Summons",
+"proibizione":"Forbiddance"};for(const k in E)if(!SPELL_EN[k])SPELL_EN[k]=E[k];
+RIT_LIBRO.forEach(x=>{const k=x[0].toLowerCase();if(!FONTI.spell[k])FONTI.spell[k]='srd:5.1'})})();
 
 const EXTRA_SPELLS=[
 {name:"Deflagrazione occulta",level:0,cls:"Warlock",notes:""},
@@ -2265,6 +2346,14 @@ function optCard(o,chosen){if(!o)return'<div class="box">Livello massimo raggiun
  <div class="mini">Nuova distribuzione: Warlock ${o.W} / Stregone ${o.S}. PF medi guadagnati: <b>+${gain}</b> (d${o.c==='W'?8:6} medio + COS) <span data-expl="hpgain:${o.c}"></span></div>
  <h4>Nuovi privilegi</h4>${feats}<h4>Cosa cambia</h4><ul style="margin:2px 0;padding-left:18px">${d||'<li>Nessuna variazione numerica.</li>'}</ul>
  <div class="row noprint"><button class="b alt w0" data-act="plan" data-k="${tot()+1}:${o.c}">Scegli nel piano</button><button class="b w0" data-act="levelup" data-k="${o.c}">Sali ora a ${lvlName(o.c)} ${o.lv}</button></div></div>`}
+
+/* Rituali per il Libro degli antichi segreti: tutti i rituali SRD di qualsiasi classe; trascrivibili se il livello è ≤ metà del livello da Warlock (arrotondata per eccesso). */
+function bookMax(){return Math.ceil((Number(S.levels.warlock)||0)/2)}
+function bookKnown(){return new Set((S.spells||[]).filter(s=>s.level>0&&(s.cls==='Tomo'||/Libro/i.test(s.notes||''))).map(s=>String(s.name||'').trim().toLowerCase()))}
+function bookRitHTML(){const mx=bookMax(),kn=bookKnown();let h=`<h2>Rituali per il Libro degli antichi segreti <span data-expl="bookrit"></span></h2><div class="mini">Rituali di qualsiasi classe (SRD 5.1). Trascrivibili fino al ${mx}° livello; rosso = già nel Libro.</div>`;
+ for(let lv=1;lv<=6;lv++){const ch=RIT_LIBRO.filter(x=>x[2]===lv&&(!ui.onlyMine||lv<=mx)&&spFMatch(x[0])).map(x=>{const k=x[0].toLowerCase(),nm=(x[0]+' '+x[1]).toLowerCase();return`<span data-act="spsel" data-k="${esc(k)}" class="chip hasi${ui.spSel===k?' sel':''}${kn.has(k)?' known':''}${lv<=mx?'':' dim'}" data-name="${esc(nm)}"${ui.spQ&&!nm.includes(ui.spQ)?' style="display:none"':''} title="${esc(x[1])}">${esc(x[0])}</span>`}).join('');if(ch)h+=`<h3>${ORD[lv]} livello</h3><div>${ch}</div>`}
+ return h}
+
 function viewProg(){const c=cur();const t=tot();const nxt=t<20?t+1:null;
  let h=`<h1>Progressione</h1><div class="grid g2" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))"><div class="box"><h3>Livelli attuali</h3><div class="row"><div>${F('Warlock',I('levels.warlock',{t:'number',min:0,max:20,rr:1}))}</div><div>${F('Stregone',I('levels.sorcerer',{t:'number',min:0,max:20,rr:1}))}</div></div><div class="mini"><b data-calc="summary"></b></div></div>
  <div class="box"><h3>Stato in breve</h3><div class="mini">Slot Patto: ${c.pn}×${c.pl||'-'}° · Slot stregone: ${c.sl.map((n,i)=>n?ORD[i+1]+'×'+n:'').filter(Boolean).join(' ')||'-'} · PS ${c.sp} · Suppliche ${c.inv} · Raggi ${c.beams}</div></div></div>`;
@@ -2307,7 +2396,7 @@ function viewGuida(){if(isSimple())ui.editRef=false;const tabs=[['S','Stregone']
   ['S','W'].forEach(cl=>{const c=cur();const acc=lv=>{if(lv===0)return true;if(cl==='S')return c.S>0&&c.sl[lv-1]>0;return(c.W>0&&lv<=c.pl)||c.arc.includes(lv)};
    h+=`<h2>${cl==='S'?'Lista Stregone':'Lista Warlock'}</h2>`;
    for(let lv=0;lv<=9;lv++){const chips=SP[cl][lv].filter(x=>(!ui.onlyMine||acc(lv))&&spFMatch(x[0])).map(x=>`<span${spInfo(x[0])?` data-act="spsel" data-k="${esc(x[0].toLowerCase())}"`:''} class="chip${spInfo(x[0])?' hasi':''}${ui.spSel===x[0].toLowerCase()?' sel':''}${mine.has(x[0].toLowerCase())||mine.has(x[1].toLowerCase())?' known':''}${acc(lv)?'':' dim'}" data-name="${esc(spNm(x))}"${ui.spQ&&!spNm(x).includes(ui.spQ)?' style="display:none"':''} title="${esc(x[1])}">${esc(x[0])}</span>`).join('');
-    if(chips)h+=`<h3>${lv===0?'Trucchetti':ORD[lv]+' livello'}${cl==='W'&&lv>=6?' <span class="tag d">Arcanum mistico</span>':''}</h3><div>${chips}</div>`}});const si=ui.spSel?spInfo(ui.spSel):null;if(si){const tr=spTraits(ui.spSel),cp=SPCOMP[ui.spSel];h+=`<div class="spcall" style="bottom:${isSimple()?72:8}px"><button class="b alt sm" data-act="spsel" data-k="${esc(ui.spSel)}" style="float:right" aria-label="Chiudi">✕</button><b>${esc(ui.spSel.replace(/^./,c=>c.toUpperCase()))}</b>${spMeta(ui.spSel)}<div class="mini"><b>${esc(si[0])}</b>${tr.rit?' · <b>rituale</b>':''}${tr.conc?' · <b>concentrazione</b>':''}<br>${esc(si[1])}</div>${cp?`<div class="mini">Componenti: ${esc(cp)}</div>`:''}<div>${esc(si[2])}</div></div>`}}
+    if(chips)h+=`<h3>${lv===0?'Trucchetti':ORD[lv]+' livello'}${cl==='W'&&lv>=6?' <span class="tag d">Arcanum mistico</span>':''}</h3><div>${chips}</div>`}});h+=bookRitHTML();const si=ui.spSel?spInfo(ui.spSel):null;if(si){const tr=spTraits(ui.spSel),cp=SPCOMP[ui.spSel];h+=`<div class="spcall" style="bottom:${isSimple()?72:8}px"><button class="b alt sm" data-act="spsel" data-k="${esc(ui.spSel)}" style="float:right" aria-label="Chiudi">✕</button><b>${esc(ui.spSel.replace(/^./,c=>c.toUpperCase()))}</b>${spMeta(ui.spSel)}<div class="mini"><b>${esc(si[0])}</b>${tr.rit?' · <b>rituale</b>':''}${tr.conc?' · <b>concentrazione</b>':''}<br>${esc(si[1])}</div>${cp?`<div class="mini">Componenti: ${esc(cp)}</div>`:''}${(()=>{const r=RIT_LIBRO.find(x=>x[0].toLowerCase()===ui.spSel);return r?`<div class="mini">Nelle liste di: ${esc(r[3].join(', '))}${r[2]<=bookMax()?'':' · non ancora trascrivibile nel Libro'}</div>`:''})()}<div>${esc(si[2])}</div></div>`}}
  else if(ui.ref==='inv'){h+=`<h2>Suppliche occulte</h2>`+table(['Supplica','Requisiti','Effetto in breve'],INVOCS.map(x=>`<tr>${td('Supplica','<b>'+esc(x[0])+'</b> '+srcB(x[0],'invoc'))}${td('Requisiti',esc(x[1]))}${td('Effetto',esc(x[2]))}</tr>`))+
   `<h2>Metamagia</h2>`+table(['Opzione','Costo (PS)','Tempo di lancio','Effetto in breve'],META.map(x=>`<tr>${td('Opzione','<b>'+esc(x[0])+'</b> '+srcB(x[0],'meta'))}${td('Costo',esc(x[1]))}${td('Tempo di lancio',esc(x[3]))}${td('Effetto',esc(x[2]))}</tr>`))}
  else{
@@ -2442,7 +2531,7 @@ function viewStampa(){const ps=ui.printState,c=cur(),t=tot();
 
 
 /* ---------- callout "come si calcola" ---------- */
-const EXPL_KEYS=new Set(['smod','mod','save','skill','prof','tot','summary','init','ac','dc','atk','pp','pi','hd','hdleft','tmax','beams','bdmg','spcount','invcount','mmcount','attcount','mmc','hpgain','pact','sorcslots','sp']);
+const EXPL_KEYS=new Set(['smod','mod','save','skill','prof','tot','summary','init','ac','dc','atk','pp','pi','hd','hdleft','tmax','beams','bdmg','spcount','invcount','mmcount','attcount','mmc','hpgain','pact','sorcslots','sp','bookrit']);
 function explain(key){const[k,a]=key.split(':');const AN=n=>(ABIL.find(x=>x[0]===n)||[0,n])[1];const c=cur();const W=S.levels.warlock,Sv=S.levels.sorcerer;
  const f=x=>x==null?0:x;
  switch(k){
@@ -2472,6 +2561,7 @@ function explain(key){const[k,a]=key.split(':');const AN=n=>(ABIL.find(x=>x[0]==
  case 'ring':{const u=S.ring.spells.reduce((n,x)=>n+(x.charged?Number(x.level)||0:0),0),cp=Number(S.ring.cap)||0;return{t:'Anello accumula incantesimi',f:'contiene fino a 5 livelli di incantesimo; ogni incantesimo occupa il livello dello slot usato per caricarlo',c:`Occupati <b>${u}/${cp}</b> · liberi <b>${cp-u}</b>`,n:'Ricarica: lanci un incantesimo di 1°–5° toccando l\'anello; lo slot si spende subito (l\'app lo scala) e l\'incantesimo resta dentro. Se manca spazio, è sprecato. Lancia: da sintonizzato lo lanci dall\'anello senza slot, con CD, bonus di attacco e caratteristica di chi l\'ha caricato; lo spazio torna libero. «Lo carica un altro»: nessuno slot scalato. Fonte: SRD 5.1 (anello raro, richiede sintonia).'}}
  case 'pact':return{t:'Slot del Patto',f:'tabella Warlock: numero e livello degli slot dipendono dal livello Warlock',c:`Warlock ${W} → <b>${c.pn} slot di ${c.pl||'-'}° livello</b>`,n:'Numero: 2 dal liv. 2, 3 dal 11, 4 dal 17. Livello: 2° al 3, 3° al 5, 4° al 7, 5° al 9. Si recuperano con un riposo breve.'};
  case 'sorcslots':return{t:'Slot da stregone',f:'tabella Stregone in base al livello Stregone',c:`Stregone ${Sv} → ${c.sl.map((n,i)=>n?ORD[i+1]+'×'+n:'').filter(Boolean).join(' ')||'nessuno'}`,n:'Nel multiclasse conta solo il livello da stregone: il warlock usa gli slot del Patto, separati. Si recuperano con un riposo lungo.'};
+ case 'bookrit':{const n=bookMax();return{t:'Rituali nel Libro degli antichi segreti',f:'livello massimo = metà del livello Warlock, arrotondata per eccesso',c:`⌈${W} ÷ 2⌉ = <b>${n}°</b>`,n:'Per trascrivere un rituale nel Libro servono 2 ore e 50 mo per ogni livello dell\'incantesimo. Il rituale si lancia senza slot, con il tempo di lancio + 10 minuti.'}}
  case 'sp':return{t:'Punti stregoneria',f:'livello Stregone (dal 2°) + punti extra dai talenti',c:`${Sv>=2?Sv:0} + ${Number(S.spBonus)||0} = <b>${c.sp}</b>`,n:'Il +2 viene da Adepto di metamagia. Il valore (+2) è fisso nella scheda e non si modifica dall\'interfaccia.'};
  }return null}
 let calloutFor=null;
@@ -2951,7 +3041,7 @@ function chipify(h){const W=/^(Suppliche|Evocazioni)/,S=/^Metamagia/;
   const chip=k==='W'?'<span class="cp cw">War</span>':k==='S'?'<span class="cp cs">Str</span>':'<span class="cp cw">War</span><span class="cp cs">Str</span>';
   return'<div class="pt">'+t+'<span class="cps">'+chip+'</span></div>'})}
 </script>
-<script id="appver-js">window.APP_VERSION='2027.01.02-2000 beta'</script><script>(function(){var V=window.APP_VERSION;
+<script id="appver-js">window.APP_VERSION='2027.01.02-2030 beta'</script><script>(function(){var V=window.APP_VERSION;
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',function(){navigator.serviceWorker.register('sw.js')});
 // barra fissa in alto quando c'è una versione più recente
 function bar(){if(document.getElementById('updbar'))return;var d=document.createElement('div');d.id='updbar';d.setAttribute('style','position:fixed;top:0;left:0;right:0;z-index:99999;background:#5b3a8c;color:#fff;padding:10px 12px;display:flex;gap:10px;align-items:center;justify-content:center;font:600 15px system-ui;box-shadow:0 2px 8px #0008;padding-top:max(10px,env(safe-area-inset-top))');d.innerHTML='<span>Nuova versione disponibile</span><button style="font:inherit;padding:6px 14px;border-radius:8px;border:0;background:#fff;color:#2a1450">Ricarica</button>';d.querySelector('button').onclick=function(){location.reload()};document.body.appendChild(d)}

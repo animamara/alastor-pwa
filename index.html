@@ -723,7 +723,7 @@ body.simple .smc .sm-st .stat:nth-child(1)>input{width:100%}
 .chr select{flex:1 1 5em;width:auto;min-width:0}
 .chr .b{flex:0 0 auto;white-space:nowrap}
 body.simple .mchips .inspc{margin:0;min-height:38px;padding:3px 8px;gap:6px;border-radius:6px}
-body.simple .mchips .inspc .pl{font-size:14px;font-variant:small-caps;color:#58180d;flex:1 1 auto}
+body.simple .mchips .inspc .pl{font-size:14px;font-variant:small-caps;flex:1 1 auto}
 }
 </style></head>
 <body><div id="app"></div>
@@ -3111,7 +3111,7 @@ function chipify(h){const W=/^(Suppliche|Evocazioni)/,S=/^Metamagia/;
   const chip=k==='W'?'<span class="cp cw">War</span>':k==='S'?'<span class="cp cs">Str</span>':'<span class="cp cw">War</span><span class="cp cs">Str</span>';
   return'<div class="pt">'+t+'<span class="cps">'+chip+'</span></div>'})}
 </script>
-<script id="appver-js">window.APP_VERSION='2027.01.02-2300 beta'</script><script>(function(){var V=window.APP_VERSION;
+<script id="appver-js">window.APP_VERSION='2027.01.02-2310 beta'</script><script>(function(){var V=window.APP_VERSION;
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',function(){navigator.serviceWorker.register('sw.js')});
 // barra fissa in alto quando c'è una versione più recente
 function bar(){if(document.getElementById('updbar'))return;var d=document.createElement('div');d.id='updbar';d.setAttribute('style','position:fixed;top:0;left:0;right:0;z-index:99999;background:#5b3a8c;color:#fff;padding:10px 12px;display:flex;gap:10px;align-items:center;justify-content:center;font:600 15px system-ui;box-shadow:0 2px 8px #0008;padding-top:max(10px,env(safe-area-inset-top))');d.innerHTML='<span>Nuova versione disponibile</span><button style="font:inherit;padding:6px 14px;border-radius:8px;border:0;background:#fff;color:#2a1450">Ricarica</button>';d.querySelector('button').onclick=function(){location.reload()};document.body.appendChild(d)}

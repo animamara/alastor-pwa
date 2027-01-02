@@ -935,7 +935,7 @@ const SP={W:{
 6:[["Portale arcano","Arcane Gate"],["Cerchio di morte","Circle of Death"],["Evocare folletto","Conjure Fey"],["Creare non morti","Create Undead"],["Morso dell'occhio","Eyebite"],["Carne in pietra","Flesh to Stone"],["Suggestione di massa","Mass Suggestion"],["Visione del vero","True Seeing"]],
 7:[["Eterealità","Etherealness"],["Dito della morte","Finger of Death"],["Gabbia di forza","Forcecage"],["Spostamento planare","Plane Shift"]],
 8:[["Semipiano","Demiplane"],["Dominare mostri","Dominate Monster"],["Indebolimento mentale","Feeblemind"],["Loquacità","Glibness"],["Parola del potere: stordire","Power Word Stun"]],
-9:[["Proiezione astrale","Astral Projection"],["Presagio","Foresight"],["Imprigionamento","Imprisonment"],["Parola del potere: uccidere","Power Word Kill"],["Vera metamorfosi","True Polymorph"]]},
+9:[["Proiezione astrale","Astral Projection"],["Previsione","Foresight"],["Imprigionamento","Imprisonment"],["Parola del potere: uccidere","Power Word Kill"],["Vera metamorfosi","True Polymorph"]]},
 S:{
 0:[["Spruzzo acido","Acid Splash"],["Tocco gelido","Chill Touch"],["Luci danzanti","Dancing Lights"],["Dardo di fuoco","Fire Bolt"],["Luce","Light"],["Mano magica","Mage Hand"],["Riparare","Mending"],["Messaggio","Message"],["Illusione minore","Minor Illusion"],["Spruzzo velenoso","Poison Spray"],["Prestidigitazione","Prestidigitation"],["Raggio di gelo","Ray of Frost"],["Stretta folgorante","Shocking Grasp"],["Colpo accurato","True Strike"]],
 1:[["Mani brucianti","Burning Hands"],["Charme su persone","Charm Person"],["Spruzzo colorato","Color Spray"],["Comprensione dei linguaggi","Comprehend Languages"],["Individuazione del magico","Detect Magic"],["Camuffare se stesso","Disguise Self"],["Ritirata veloce","Expeditious Retreat"],["Falsa vita","False Life"],["Caduta morbida","Feather Fall"],["Nube di nebbia","Fog Cloud"],["Saltare","Jump"],["Armatura magica","Mage Armor"],["Dardo incantato","Magic Missile"],["Raggio di malattia","Ray of Sickness"],["Scudo","Shield"],["Immagine silenziosa","Silent Image"],["Sonno","Sleep"],["Onda tonante","Thunderwave"],["Dardo stregato","Witch Bolt"]],
@@ -1117,7 +1117,7 @@ spell:{
  "portale":"srd:5.1",
  "portale arcano":"official:PHB",
  "potenziare caratteristica":"srd:5.1",
- "presagio":"official:PHB",
+ "previsione":"srd:5.1",
  "prestidigitazione":"srd:5.1",
  "proiezione astrale":"srd:5.1",
  "protezione dal bene e dal male":"srd:5.1",
@@ -1390,7 +1390,7 @@ const SPELL_EN={
  "portale":"Gate",
  "portale arcano":"Arcane Gate",
  "potenziare caratteristica":"Enhance Ability",
- "presagio":"Foresight",
+ "previsione":"Foresight",
  "prestidigitazione":"Prestidigitation",
  "proiezione astrale":"Astral Projection",
  "protezione dal bene e dal male":"Protection from Evil and Good",
@@ -1522,7 +1522,7 @@ function weaponRange(w){const o=[];if(!w.r)o.push('mischia 1,5 m');if(w.l)o.push
 function weaponFor(name){const n=String(name||'').toLowerCase();let b=null;WEAPONS.forEach(w=>{if(n.indexOf(w.n.toLowerCase())===0&&(!b||w.n.length>b.n.length))b=w});return b}
 
 /* Schede degli incantesimi delle liste Stregone e Warlock (tutti i 147).
-   Dati di regola (scuola, tempo, gittata, durata, componenti) dal System Reference Document 5.1 (CC-BY-4.0), tag fonte: srd 5.1; per i 4 incantesimi non presenti nell'SRD (Dardo stregato, Raggio di malattia, Portale arcano, Presagio; tag official:PHB) solo dati di regola e riassunto proprio.
+   Dati di regola (scuola, tempo, gittata, durata, componenti) dal System Reference Document 5.1 (CC-BY-4.0), tag fonte: srd 5.1; per i 3 incantesimi non presenti nell'SRD (Dardo stregato, Raggio di malattia, Portale arcano; tag official:PHB) solo dati di regola e riassunto proprio.
    Le descrizioni sono riassunti propri. Formato come SPELLINFO: [scuola, "tempo · gittata · durata", effetto]. */
 Object.assign(SPELLINFO,{
 "spruzzo acido":["Evoc.", "1 azione · 18 m · istantaneo", "Proiettile d'acido su 1 o 2 creature adiacenti entro gittata: TS Destrezza o 1d6 acido (2d6 al 5°, 3d6 all'11°, 4d6 al 17°)."],
@@ -1643,7 +1643,7 @@ Object.assign(SPELLINFO,{
 "indebolimento mentale":["Amm.", "1 azione · 45 m · istantaneo", "TS Intelligenza: 4d6 psichici e Intelligenza e Carisma scendono a 1 finché non viene annullato (con Desiderio e simili); ripete il TS ogni 30 giorni."],
 "loquacità":["Trasm.", "1 azione · incantatore · 1 ora", "Per 1 ora i tiri di Carisma di 15 o meno contano 15 e la magia che giudica la verità non rileva le tue bugie."],
 "proiezione astrale":["Necro.", "1 ora · 3 m · speciale", "Il tuo corpo astrale viaggia nei piani (il corpo rimane in animazione sospesa); fino a 8 creature consenzienti possono accompagnarti."],
-"presagio":["Div.", "1 minuto · contatto · 8 ore", "Una creatura consenziente toccata per 8 ore non può essere sorpresa e ha vantaggio a tiri per colpire, prove e TS, mentre gli attacchi contro di lei hanno svantaggio."],
+"previsione":["Div.", "1 minuto · contatto · 8 ore", "Una creatura consenziente toccata per 8 ore non può essere sorpresa e ha vantaggio a tiri per colpire, prove e TS, mentre gli attacchi contro di lei hanno svantaggio."],
 "imprigionamento":["Abiur.", "1 minuto · 9 m · finché non viene dissolto", "Una creatura entro 9 m: TS Saggezza o viene immobilizzata (sepoltura, catene, ecc.) finché l'incantesimo non viene dissolto."],
 "vera metamorfosi":["Trasm.", "1 azione · 9 m · concentrazione, fino a 1 ora", "Trasformi una creatura (TS Saggezza) in un'altra creatura, o un oggetto in creatura o viceversa; dopo 1 ora di concentrazione diventa permanente."]});
 /* Componenti (V, S, M) per ogni incantesimo delle liste; chiave = nome italiano in minuscolo. */
@@ -1792,10 +1792,12 @@ const SPCOMP={
 "indebolimento mentale":"V, S, M (una manciata di argilla, cristallo, vetro o sfere di minerali)",
 "loquacità":"V",
 "proiezione astrale":"V, S, M (per ogni creatura influenzata da questo incantesimo, l'incantatore deve fornire un giacinto del valore di almeno 1.000 mo e un lingotto d'argento finemente decorato del valore di almeno 100 mo, che l'incantesimo consuma)",
-"presagio":"V, S, M (una piuma di colibrì)",
+"previsione":"V, S, M (una piuma di colibrì)",
 "imprigionamento":"V, S, M (un ritratto su pergamena o una statuetta intagliata con le fattezze del bersaglio e una componente speciale che varia in base alla versione dell'incantesimo scelta, del valore di almeno 500 mo per ogni Dado Vita del bersaglio)",
 "vera metamorfosi":"V, S, M (una goccia di mercurio, una piccola quantità di resina e uno sbuffo di fumo)"
 };
+/* Vecchi nomi ancora cercabili nel filtro per nome della Guida: nome attuale -> nome precedente. */
+const SPALIAS={"previsione":"presagio"};
 
 const EXTRA_SPELLS=[
 {name:"Deflagrazione occulta",level:0,cls:"Warlock",notes:""},
@@ -2241,6 +2243,7 @@ function summCatalog(){return`<div class="box noprint" style="margin-top:6px"><d
 const spInfo=n=>SPELLINFO[String(n||'').trim().toLowerCase()];
 /* Filtri della lista incantesimi in Guida: rituale, concentrazione, tempo di lancio (a=azione, b=azione bonus, r=reazione, l=più lungo). Si ricavano dalla scheda (SPELLINFO). */
 function spTraits(n){const x=spInfo(n);if(!x)return{};const c=String(x[1]).split(' · ')[0];return{rit:/\(rituale\)/i.test(c),conc:/concentrazione/i.test(x[1]),t:/^1 azione bonus/i.test(c)?'b':/^1 azione/i.test(c)?'a':/^1 reazione/i.test(c)?'r':'l'}}
+const spNm=x=>(x[0]+' '+x[1]+' '+(SPALIAS[x[0].toLowerCase()]||'')).toLowerCase();
 function spF(){return ui.spF||(ui.spF={rit:false,conc:false,t:[]})}
 function spFOn(k){const f=spF();return k==='rit'?f.rit:k==='conc'?f.conc:f.t.includes(k.slice(2))}
 function spFAny(){const f=spF();return f.rit||f.conc||f.t.length>0}
@@ -2303,7 +2306,7 @@ function viewGuida(){if(isSimple())ui.editRef=false;const tabs=[['S','Stregone']
   <div class="fchips noprint">${[['rit','Rituale'],['conc','Concentrazione'],['t:a','Azione'],['t:b','Azione bonus'],['t:r','Reazione'],['t:l','Più lungo']].map(([k,l])=>`<button type="button" data-act="spf" data-k="${k}" class="fchip${spFOn(k)?' on':''}" aria-pressed="${spFOn(k)?'true':'false'}">${l}</button>`).join('')}${spFAny()?`<button type="button" data-act="spf" data-k="off" class="fchip clr">Azzera</button>`:''}</div><div class="mini">Rosso = già nella tua lista. Sfumato = non ancora accessibile col livello attuale. Tocca un incantesimo per leggerne la scheda. Gli incantesimi non SRD (es. Armatura di Agathys) si aggiungono a mano nella scheda.</div>`;
   ['S','W'].forEach(cl=>{const c=cur();const acc=lv=>{if(lv===0)return true;if(cl==='S')return c.S>0&&c.sl[lv-1]>0;return(c.W>0&&lv<=c.pl)||c.arc.includes(lv)};
    h+=`<h2>${cl==='S'?'Lista Stregone':'Lista Warlock'}</h2>`;
-   for(let lv=0;lv<=9;lv++){const chips=SP[cl][lv].filter(x=>(!ui.onlyMine||acc(lv))&&spFMatch(x[0])).map(x=>`<span${spInfo(x[0])?` data-act="spsel" data-k="${esc(x[0].toLowerCase())}"`:''} class="chip${spInfo(x[0])?' hasi':''}${ui.spSel===x[0].toLowerCase()?' sel':''}${mine.has(x[0].toLowerCase())||mine.has(x[1].toLowerCase())?' known':''}${acc(lv)?'':' dim'}" data-name="${esc((x[0]+' '+x[1]).toLowerCase())}"${ui.spQ&&!(x[0]+' '+x[1]).toLowerCase().includes(ui.spQ)?' style="display:none"':''} title="${esc(x[1])}">${esc(x[0])}</span>`).join('');
+   for(let lv=0;lv<=9;lv++){const chips=SP[cl][lv].filter(x=>(!ui.onlyMine||acc(lv))&&spFMatch(x[0])).map(x=>`<span${spInfo(x[0])?` data-act="spsel" data-k="${esc(x[0].toLowerCase())}"`:''} class="chip${spInfo(x[0])?' hasi':''}${ui.spSel===x[0].toLowerCase()?' sel':''}${mine.has(x[0].toLowerCase())||mine.has(x[1].toLowerCase())?' known':''}${acc(lv)?'':' dim'}" data-name="${esc(spNm(x))}"${ui.spQ&&!spNm(x).includes(ui.spQ)?' style="display:none"':''} title="${esc(x[1])}">${esc(x[0])}</span>`).join('');
     if(chips)h+=`<h3>${lv===0?'Trucchetti':ORD[lv]+' livello'}${cl==='W'&&lv>=6?' <span class="tag d">Arcanum mistico</span>':''}</h3><div>${chips}</div>`}});const si=ui.spSel?spInfo(ui.spSel):null;if(si){const tr=spTraits(ui.spSel),cp=SPCOMP[ui.spSel];h+=`<div class="spcall" style="bottom:${isSimple()?72:8}px"><button class="b alt sm" data-act="spsel" data-k="${esc(ui.spSel)}" style="float:right" aria-label="Chiudi">✕</button><b>${esc(ui.spSel.replace(/^./,c=>c.toUpperCase()))}</b>${spMeta(ui.spSel)}<div class="mini"><b>${esc(si[0])}</b>${tr.rit?' · <b>rituale</b>':''}${tr.conc?' · <b>concentrazione</b>':''}<br>${esc(si[1])}</div>${cp?`<div class="mini">Componenti: ${esc(cp)}</div>`:''}<div>${esc(si[2])}</div></div>`}}
  else if(ui.ref==='inv'){h+=`<h2>Suppliche occulte</h2>`+table(['Supplica','Requisiti','Effetto in breve'],INVOCS.map(x=>`<tr>${td('Supplica','<b>'+esc(x[0])+'</b> '+srcB(x[0],'invoc'))}${td('Requisiti',esc(x[1]))}${td('Effetto',esc(x[2]))}</tr>`))+
   `<h2>Metamagia</h2>`+table(['Opzione','Costo (PS)','Tempo di lancio','Effetto in breve'],META.map(x=>`<tr>${td('Opzione','<b>'+esc(x[0])+'</b> '+srcB(x[0],'meta'))}${td('Costo',esc(x[1]))}${td('Tempo di lancio',esc(x[3]))}${td('Effetto',esc(x[2]))}</tr>`))}
@@ -2948,7 +2951,7 @@ function chipify(h){const W=/^(Suppliche|Evocazioni)/,S=/^Metamagia/;
   const chip=k==='W'?'<span class="cp cw">War</span>':k==='S'?'<span class="cp cs">Str</span>':'<span class="cp cw">War</span><span class="cp cs">Str</span>';
   return'<div class="pt">'+t+'<span class="cps">'+chip+'</span></div>'})}
 </script>
-<script id="appver-js">window.APP_VERSION='2027.01.02-1930 beta'</script><script>(function(){var V=window.APP_VERSION;
+<script id="appver-js">window.APP_VERSION='2027.01.02-2000 beta'</script><script>(function(){var V=window.APP_VERSION;
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',function(){navigator.serviceWorker.register('sw.js')});
 // barra fissa in alto quando c'è una versione più recente
 function bar(){if(document.getElementById('updbar'))return;var d=document.createElement('div');d.id='updbar';d.setAttribute('style','position:fixed;top:0;left:0;right:0;z-index:99999;background:#5b3a8c;color:#fff;padding:10px 12px;display:flex;gap:10px;align-items:center;justify-content:center;font:600 15px system-ui;box-shadow:0 2px 8px #0008;padding-top:max(10px,env(safe-area-inset-top))');d.innerHTML='<span>Nuova versione disponibile</span><button style="font:inherit;padding:6px 14px;border-radius:8px;border:0;background:#fff;color:#2a1450">Ricarica</button>';d.querySelector('button').onclick=function(){location.reload()};document.body.appendChild(d)}

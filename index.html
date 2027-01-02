@@ -711,6 +711,20 @@ body.simple .smc .sm-st .stat:nth-child(1)>.lbl,body.simple .smc .sm-st .stat:nt
 body.simple .smc .sm-st .stat:nth-child(1)>input{width:100%}
 @media print{.smc::before{display:none}}
 .figpk{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 6px;margin-top:6px;font-size:11px;opacity:.85;color:#5a4a2a}.figpk .figc{display:flex;align-items:center;gap:4px;margin-left:auto}.figpk select{font-size:11px;padding:1px 2px;width:auto;flex:0 0 auto}.figpk .b{font-size:11px;padding:2px 7px;min-height:0;width:auto;flex:0 0 auto}.figpk .figerr{flex:1 0 100%;color:#9a1c0c;text-align:right}
+
+/* Righe compatte (regola UI 2027-01-02): un valore breve sta accanto alla sua etichetta */
+@media screen{
+.fi{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:nowrap}
+.fi>label.f,.fi>b{flex:0 1 auto;margin:0;min-width:0;line-height:1.2}
+.fi>input[type=number]{flex:0 0 4.5em;width:4.5em;min-width:0}
+.fi.fis>input{flex:0 1 7.5em;width:7.5em;min-width:0}
+.feat.fi{justify-content:flex-start}
+.chr{display:flex;align-items:center;gap:4px;margin-top:3px;flex-wrap:wrap}
+.chr select{flex:1 1 5em;width:auto;min-width:0}
+.chr .b{flex:0 0 auto;white-space:nowrap}
+body.simple .mchips .inspc{margin:0;min-height:38px;padding:3px 8px;gap:6px;border-radius:6px}
+body.simple .mchips .inspc .pl{font-size:14px;font-variant:small-caps;color:#58180d;flex:1 1 auto}
+}
 </style></head>
 <body><div id="app"></div>
 <script>/* Dati congelati per le migrazioni v1->v16. Generato da tools/dump_frozen.mjs dal file baseline: NON modificare a mano.
@@ -2170,7 +2184,11 @@ const T=(p,rows)=>`<textarea data-b="${p}" rows="${rows||3}">${esc(getP(p))}</te
 const Sel=(p,opts,o={})=>`<select ${attr(p,o)}>${opts.map(([v,l])=>`<option value="${esc(v)}"${String(getP(p))===String(v)?' selected':''}>${esc(l)}</option>`).join('')}</select>`;
 function inspIcon(n){return `<svg class="insic" width="${n}" height="${n}" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 3L42 13.5V34.5L24 45L6 34.5V13.5Z" fill="#f2c25a" stroke="#6b430a" stroke-width="1.8" stroke-linejoin="round"/><path d="M24 3V12M24 12L6 13.5M24 12L42 13.5M13 31L6 13.5M13 31L6 34.5M13 31L24 45M35 31L42 13.5M35 31L42 34.5M35 31L24 45" fill="none" stroke="#6b430a" stroke-width="1.1" stroke-linejoin="round"/><path d="M24 12L13 31H35Z" fill="#8a1c0a" stroke="#6b430a" stroke-width="1.1"/><g transform="translate(24 24) scale(.52)"><path d="M0 -20C2 -12 10 -9 10 0C10 8 5 12 0 12C-5 12 -10 8 -10 0C-10 -5 -6 -8 -5 -13C-2 -10 -1 -14 0 -20Z" fill="#ff8a1f"/><path d="M0 -6C1 -2 5 -1 5 4C5 8 3 10 0 10C-3 10 -5 8 -5 4C-5 1 -2 -1 0 -6Z" fill="#ffe27a"/></g></svg>`}
 const Chk=p=>`<input type="checkbox" data-b="${p}" data-bool="1"${getP(p)?' checked':''}>`;
-const F=(label,inner)=>`<div><label class="f">${label}</label>${inner}</div>`;
+const F=(label,inner)=>`<div${/type="number"/.test(inner)?' class="fi"':''}><label class="f">${label}</label>${inner}</div>`;
+/* Regola UI «righe compatte»: un campo con un solo valore breve (numero, velocità) sta accanto alla sua etichetta e non occupa tutta la riga. F() lo fa da sola per gli input numerici; FS() per un testo breve. */
+/* FV(): etichetta sopra il campo, per i casi con colonne strette (monete). */
+const FV=(label,inner)=>`<div><label class="f">${label}</label>${inner}</div>`;
+const FS=(label,inner)=>`<div class="fi fis"><label class="f">${label}</label>${inner}</div>`;
 const calc=k=>`<span data-calc="${k}"></span>`;
 const pips=(max,used,key)=>{let h='<span class="pips'+(max>0&&used>=max?' full':'')+'">';for(let i=1;i<=max;i++)h+=`<span class="pip${i<=used?' used':''}" data-act="pip" data-k="${key}" data-n="${i}"></span>`;return h+'</span>'};
 const NAVIC={"pf":"<path d='M16 27S4 19 4 11a6 6 0 0112-2 6 6 0 0112 2c0 8-12 16-12 16z'/>","slot": "<circle cx='16' cy='16' r='10'/><circle cx='16' cy='16' r='3.5'/><path d='M16 4v4M16 24v4M4 16h4M24 16h4'/>", "abil": "<path d='M16 3l3.5 8 8.5.8-6.4 5.7 1.9 8.5L16 21.6 8.5 26l1.9-8.5L4 11.8l8.5-.8z'/>", "atk": "<path d='M6 26L22 10M22 10l4-6-6 4M26 26L10 10M10 10L6 4l6 4'/><path d='M5 27l3-3M27 27l-3-3'/>", "sens": "<path d='M2 16c4-7 8-10 14-10s10 3 14 10c-4 7-8 10-14 10S6 23 2 16z'/><circle cx='16' cy='16' r='4.5'/>", "mag": "<circle cx='11' cy='21' r='6'/><path d='M8 14l3-4 3 4M20 4l8 8M18 14L26 6'/>", "summ": "<path d='M9 14c0-6 3-9 7-9s7 3 7 9v5c0 2-1 3-2 4v3H11v-3c-1-1-2-2-2-4z'/><path d='M11 12l3 3M14 12l-3 3M18 12l3 3M21 12l-3 3'/><path d='M12 22.5h8M13.8 22.5v2.2M16 22.5v2.2M18.2 22.5v2.2'/><path d='M10.5 8.5l5-1.2M12 7l1 3M15 6.5l.8 2.5'/>", "spell": "<path d='M16 3c5 5 9 8 9 14a9 9 0 01-18 0c0-3 2-5 3-7 1 3 3 4 4 4 0-4-1-7 2-11z'/>", "feat": "<path d='M4 24l3-14 6 6 3-10 3 10 6-6 3 14z'/><path d='M4 28h24'/>", "eq": "<path d='M9 10a7 7 0 0114 0'/><path d='M7 10h18l2 17H5z'/><path d='M12 17h8'/>", "tes": "<ellipse cx='16' cy='9' rx='9' ry='4'/><path d='M7 9v6c0 2.2 4 4 9 4s9-1.8 9-4V9M7 15v6c0 2.2 4 4 9 4s9-1.8 9-4v-6'/>", "pers": "<path d='M26 4C14 6 8 14 7 25M26 4c0 8-4 14-12 16M7 25l-3 3M12 20l6 0'/>"},NAVLAB=[["pf","Salute"],["slot", "Risorse"], ["abil", "Abilità"], ["atk", "Attacchi"], ["sens", "Sensi"], ["mag", "Anello"], ["summ", "Evoc."], ["spell", "Magie"], ["feat", "Privilegi"], ["eq", "Zaino"], ["tes", "Tesoro"], ["pers", "Note"]];
@@ -2255,11 +2273,11 @@ function viewScheda(){const c=cur();
  const hp=`<div class="grid g4" style="margin-top:8px">
   <div class="box stat span2"><div class="lbl">Punti ferita</div><div class="row" style="flex-wrap:nowrap"><div style="flex:1"><div class="mini" style="text-align:center">attuali</div><input type="number" inputmode="numeric" data-b="hp.cur" data-num="1" class="big" value="${S.hp.cur}"></div><span class="w0 big">/</span><div style="flex:1"><div class="mini" style="text-align:center">massimi</div><input type="number" inputmode="numeric" data-b="hp.max" data-num="1" class="big hpmax" value="${S.hp.max}"></div></div>
   <div class="row" style="margin-top:4px"><input type="number" id="hpAmt" placeholder="n." inputmode="numeric"><button class="b sm w0" data-act="hp" data-k="dmg">Danno</button><button class="b sm w0" data-act="hp" data-k="heal">Cura</button></div>
-  <div class="lbl" style="margin-top:4px">PF temporanei <span class="mini">max <b data-calc="tmax"></b></span></div><input type="number" inputmode="numeric" data-b="hp.temp" data-num="1" value="${S.hp.temp}"></div>
+  <div class="fi" style="margin-top:4px"><label class="f">PF temporanei <span class="mini">max <b data-calc="tmax"></b></span></label><input type="number" inputmode="numeric" data-b="hp.temp" data-num="1" value="${S.hp.temp}"></div></div>
   <div class="box stat"><div class="lbl">Classe armatura</div><div class="big" data-calc="ac"></div>
    ${Sel('ac.mode',[['infernal','Difese infernali (10+DES+CAR)'],['manual','Valore manuale']],{rr:1})}
    ${S.ac.mode==='manual'?F('CA base',I('ac.manual',{t:'number'})):''}${F('Bonus (scudo, oggetti)',I('ac.bonus',{t:'number'}))}</div>
-  <div class="box stat"><div class="lbl">Iniziativa</div><div class="big" data-calc="init"></div>${F('Bonus extra',I('initBonus',{t:'number'}))}<div class="lbl" style="margin-top:6px">Velocità</div>${I('speed')}</div>
+  <div class="box stat"><div class="lbl">Iniziativa</div><div class="big" data-calc="init"></div>${F('Bonus extra',I('initBonus',{t:'number'}))}${FS('Velocità',I('speed'))}</div>
   <div class="box stat"><div class="lbl">Incantesimi</div><div class="mini">CD</div><div class="big" data-calc="dc"></div><div class="mini">Attacco</div><div class="big" data-calc="atk"></div>${F('Bonus oggetto (bastone)',I('spellItemBonus',{t:'number'}))}${itemInactiveFor('bastone')?'<div class="mini" style="color:#9a1c0c">⚠ Bastone non sintonizzato: il +1 non vale.</div>':''}</div></div>
   <div class="grid g4" style="margin-top:10px">
   <div class="box stat"><div class="lbl">Dadi vita</div><div data-calc="hd"></div><div class="mini">rimasti <span data-calc="hdleft"></span></div>${F('Usati',I('hp.hdUsed',{t:'number',min:0}))}</div>
@@ -2320,11 +2338,11 @@ function viewStaff(){const T=S.staff,rem=Math.max(0,(Number(T.max)||0)-(Number(T
 function viewOggetti(){return`<datalist id="spl">${[...new Set(S.spells.filter(s=>s.level>=1&&s.level<=5).map(s=>s.name))].map(n=>`<option value="${esc(n)}">`).join('')}</datalist><div class="grid g2">${viewRing()}${viewStaff()}</div>${favItems(false)}`}
 function viewSens(){const rows=(p,arr)=>arr.map((m,i)=>`<tr>${td('Nome',I(p+'.'+i+'.name'))}${td('Valore',I(p+'.'+i+'.val'))}${td('Note',isSimple()?T(p+'.'+i+'.notes',2):I(p+'.'+i+'.notes'))}${td('',`<button class="x" data-act="del" data-k="${p}:${i}">✕</button>`)}</tr>`);
  const itu=10+md('wis')+(S.skills.itu||0)*pb()+(Number(S.skillBonus.itu)||0);
- return`<div class="grid g2"><div class="box"><h3>Movimento</h3><div class="feat"><b>Velocità base (camminare)</b> ${I('speed')}</div>${table(['Tipo (volo, scavare, nuoto…)','Velocità','Note',''],rows('sens.moves',S.sens.moves))}<button class="b alt sm w0 noprint" data-act="add" data-k="sens.moves">+ Movimento</button><div class="mini">Famiglio e evocazioni hanno la propria velocità nella sezione Evocazioni.</div></div>
+ return`<div class="grid g2"><div class="box"><h3>Movimento</h3><div class="feat fi fis"><b>Velocità base (camminare)</b> ${I('speed')}</div>${table(['Tipo (volo, scavare, nuoto…)','Velocità','Note',''],rows('sens.moves',S.sens.moves))}<button class="b alt sm w0 noprint" data-act="add" data-k="sens.moves">+ Movimento</button><div class="mini">Famiglio e evocazioni hanno la propria velocità nella sezione Evocazioni.</div></div>
  <div class="box"><h3>Sensi</h3><div class="row" style="gap:14px;flex-wrap:wrap"><div class="stat"><div class="lbl">Percezione passiva</div><b data-calc="pp"></b></div><div class="stat"><div class="lbl">Indagare passivo</div><b data-calc="pi"></b></div><div class="stat"><div class="lbl">Intuizione passiva</div><b>${itu}</b></div></div>${table(['Senso','Raggio','Note',''],rows('sens.senses',S.sens.senses))}<button class="b alt sm w0 noprint" data-act="add" data-k="sens.senses">+ Senso</button></div></div>`}
 function viewTesoro(){
  const COINS=[['pp','Platino'],['gp','Oro'],['ep','Electrum'],['sp','Argento'],['cp','Rame']];
- const cg=(path,cols)=>`<div class="grid g6"${cols?' style="grid-template-columns:repeat('+cols+',1fr)!important"':''}>${COINS.map(([k,l])=>F(l,I(path+'.'+k,{t:'number'}))).join('')}</div>`;
+ const cg=(path,cols)=>`<div class="grid g6"${cols?' style="grid-template-columns:repeat('+cols+',1fr)!important"':''}>${COINS.map(([k,l])=>FV(l,I(path+'.'+k,{t:'number'}))).join('')}</div>`;
  const rowsFor=(path,withType)=>getP(path).map((g,i)=>`<div class="row tr-row" style="flex-wrap:${isSimple()?'wrap':'nowrap'};margin:3px 0">${withType?Sel(path+'.'+i+'.type',TREASURE_TYPES.map(x=>[x,x])):''}<input data-b="${path}.${i}.name" value="${esc(g.name)}" placeholder="Voce" style="flex:3;min-width:${isSimple()?'55%':'0'}"><input type="number" data-b="${path}.${i}.qty" data-num="1" value="${esc(g.qty)}" placeholder="q.tà" title="Quantità" style="flex:0 0 54px"><input type="number" data-b="${path}.${i}.value" data-num="1" value="${esc(g.value)}" placeholder="mo" title="Valore unitario (mo)" style="flex:0 0 70px"><b class="w0" style="min-width:64px;text-align:right" data-calc="tes_row:${path}.${i}"></b><input data-b="${path}.${i}.notes" value="${esc(g.notes||'')}" placeholder="Note" style="flex:2;min-width:${isSimple()?'55%':'0'}"><button class="x" data-act="del" data-k="${path}:${i}" style="flex:0 0 24px">✕</button></div>`).join('');
  return`<div class="grid g2">
  <div class="box"><h3>Monete con me</h3>${cg('coins')}<div class="mini" style="margin-top:4px">Valore in monete d'oro (mo): <b data-calc="tes_me"></b></div></div>
@@ -2921,9 +2939,9 @@ function mobPf(){const c=cur();
  <div class="pfr"><input type="number" id="hpAmt" inputmode="numeric" placeholder="n." class="hpa"><button class="b sm w0" data-act="hp" data-k="dmg">Danno</button><button class="b sm w0" data-act="hp" data-k="heal">Cura</button></div>
  <div class="pfr pft"><span class="pl">PF temp.</span>${stp('hp.temp',S.hp.temp,`<span class="mxm"><small>MAX</small><b>${CALC.tmax()}</b></span><span data-expl="tmax" class="tmi"></span>`)}</div>
  <div class="pfr"><span class="pl">DV usati</span>${stp('hp.hdUsed',S.hp.hdUsed||0)}</div>
- <div class="mchips">${chip('CA','<span data-calc="ac"></span>')}${chip('Iniz.','<span data-calc="init"></span>')}${chip('CD','<span data-calc="dc"></span>')}${chip('Attacco','<span data-calc="atk"></span>')}${chip('Perc.','<span data-calc="pp"></span>')}${chip('Indag.','<span data-calc="pi"></span>')}${chip('DV rimasti','<span data-calc="hdleft"></span>')}${chip('Raggi','<span data-calc="beams"></span>')}${chip('Vel.',esc(S.speed||''))}</div>
+ <div class="mchips">${chip('CA','<span data-calc="ac"></span>')}${chip('Iniz.','<span data-calc="init"></span>')}${chip('CD','<span data-calc="dc"></span>')}${chip('Attacco','<span data-calc="atk"></span>')}${chip('Perc.','<span data-calc="pp"></span>')}${chip('Indag.','<span data-calc="pi"></span>')}${chip('DV rimasti','<span data-calc="hdleft"></span>')}${chip('Raggi','<span data-calc="beams"></span>')}${chip('Vel.',esc(S.speed||''))}<label class="insp inspd inspc">${inspIcon(30)}<span class="pl">Ispirazione</span><input type="checkbox" class="insck" data-b="inspiration" data-bool="1" ${S.inspiration?'checked':''}></label></div>
  <div class="pfr"><span class="pl">Morte</span><span class="pml">✓</span>${pips(3,S.death.s,'death.s')}<span class="pml">✗</span>${pips(3,S.death.f,'death.f')}</div>
- <label class="insp inspd">${inspIcon(44)}<span class="pl">Ispirazione</span><input type="checkbox" class="insck" data-b="inspiration" data-bool="1" ${S.inspiration?'checked':''}></label></div>`}
+</div>`}
 function mobAtk(){const c=cur();return S.attacks.map((a,i)=>{const n=a.auto==='beams'?c.beams:a.n;
  const det=kv('Attacchi per round',n)+kv('Tiro',hitOf(a))+kv('Danno',a.dmg)+(a.dt?kv('Tipo',a.dt):'')+(a.rg?kv('Distanze',a.rg):'')+(a.notes?`<div class="mnote">${esc(a.notes)}</div>`:'');
  return mrow('atk:'+i,`<span class="mn">${esc(a.name)}</span>`,`<span class="mb">${esc(hitOf(a))}</span><span class="mb d">${esc(a.dmg||'')}</span>`,det,'▾',true)}).join('')}
@@ -3065,7 +3083,7 @@ function ensureLinks(){if(!S.ord)S.ord={sep:false,d:[],m:[]};let ch=false;if(!S.
 function itemCh(i){const it=S.items[i],ri=S.resources.findIndex(r=>r.item===it.id);
  if(ri<0)return`<button class="b alt sm w0 noprint" data-act="itemch" data-k="${i}">+ cariche</button>`;
  const r=S.resources[ri],mx=Number(r.max)||0,u=Number(r.used)||0,out=mx>0&&u>=mx;
- return`<div class="cnt"><span class="cl mini">usi</span><b class="cv"${out?' style="color:#9a1c0c"':''}>${Math.max(0,mx-u)}</b><span class="sl">/</span><input type="number" data-b="resources.${ri}.max" data-num="1" data-rr="1" value="${esc(r.max)}"></div><select data-b="resources.${ri}.reset" style="width:100%;margin-top:3px">${[['short','breve'],['long','lungo'],['dawn','alba'],['manual','manuale']].map(([k,l])=>`<option value="${k}"${r.reset===k?' selected':''}>${l}</option>`).join('')}</select>${out?'<div class="mini" style="color:#9a1c0c"><b>Esaurito</b></div>':''}<button class="b alt sm w0 noprint" data-act="itemchdel" data-k="${i}" title="Rimuovi le cariche da questo oggetto">✕ cariche</button>`}
+ return`<div class="cnt"><span class="cl mini">usi</span><b class="cv"${out?' style="color:#9a1c0c"':''}>${Math.max(0,mx-u)}</b><span class="sl">/</span><input type="number" data-b="resources.${ri}.max" data-num="1" data-rr="1" value="${esc(r.max)}"></div><div class="chr"><select data-b="resources.${ri}.reset">${[['short','breve'],['long','lungo'],['dawn','alba'],['manual','manuale']].map(([k,l])=>`<option value="${k}"${r.reset===k?' selected':''}>${l}</option>`).join('')}</select><button class="b alt sm w0 noprint" data-act="itemchdel" data-k="${i}" title="Rimuovi le cariche da questo oggetto">✕ cariche</button></div>${out?'<div class="mini" style="color:#9a1c0c"><b>Esaurito</b></div>':''}`}
 
 function objects2(ps){
  const isCons=it=>/^(pozione|pergamena)|munizion|frecc|dardi/i.test(it.name||'');
@@ -3093,7 +3111,7 @@ function chipify(h){const W=/^(Suppliche|Evocazioni)/,S=/^Metamagia/;
   const chip=k==='W'?'<span class="cp cw">War</span>':k==='S'?'<span class="cp cs">Str</span>':'<span class="cp cw">War</span><span class="cp cs">Str</span>';
   return'<div class="pt">'+t+'<span class="cps">'+chip+'</span></div>'})}
 </script>
-<script id="appver-js">window.APP_VERSION='2027.01.02-2215 beta'</script><script>(function(){var V=window.APP_VERSION;
+<script id="appver-js">window.APP_VERSION='2027.01.02-2300 beta'</script><script>(function(){var V=window.APP_VERSION;
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',function(){navigator.serviceWorker.register('sw.js')});
 // barra fissa in alto quando c'è una versione più recente
 function bar(){if(document.getElementById('updbar'))return;var d=document.createElement('div');d.id='updbar';d.setAttribute('style','position:fixed;top:0;left:0;right:0;z-index:99999;background:#5b3a8c;color:#fff;padding:10px 12px;display:flex;gap:10px;align-items:center;justify-content:center;font:600 15px system-ui;box-shadow:0 2px 8px #0008;padding-top:max(10px,env(safe-area-inset-top))');d.innerHTML='<span>Nuova versione disponibile</span><button style="font:inherit;padding:6px 14px;border-radius:8px;border:0;background:#fff;color:#2a1450">Ricarica</button>';d.querySelector('button').onclick=function(){location.reload()};document.body.appendChild(d)}

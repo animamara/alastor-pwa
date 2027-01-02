@@ -687,6 +687,7 @@ body.simple .insp.inspd{min-height:56px;padding:6px 12px;margin-top:0}
 .sheet .cnc{display:block}.sheet .cnc .sr{gap:2.5mm}.sheet .cnc .wr{background:#fff}.sheet .cnc b{white-space:nowrap}
 
 .fchips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.fchip{border:1px solid var(--line);background:#fbf3e0;color:inherit;border-radius:14px;padding:5px 11px;font:inherit;font-size:13px;cursor:pointer}.fchip.on{background:var(--red);color:#fff;border-color:#2e0a05}.fchip.clr{border-style:dashed}body.simple .fchip{padding:9px 14px;font-size:15px}
+body.simple .spcall>div:last-child{padding-right:70px}
 </style></head>
 <body><div id="app"></div>
 <script>/* Dati congelati per le migrazioni v1->v16. Generato da tools/dump_frozen.mjs dal file baseline: NON modificare a mano.
@@ -1036,7 +1037,7 @@ spell:{
  "creazione":"srd:5.1",
  "dardo di fuoco":"srd:5.1",
  "dardo incantato":"srd:5.1",
- "dardo stregato":"srd:5.1",
+ "dardo stregato":"official:PHB",
  "deflagrazione occulta":"srd:5.1",
  "desiderio":"srd:5.1",
  "disco fluttuante di tenser":"srd:5.1",
@@ -1114,16 +1115,16 @@ spell:{
  "piaga di insetti":"srd:5.1",
  "porta dimensionale":"srd:5.1",
  "portale":"srd:5.1",
- "portale arcano":"srd:5.1",
+ "portale arcano":"official:PHB",
  "potenziare caratteristica":"srd:5.1",
- "presagio":"srd:5.1",
+ "presagio":"official:PHB",
  "prestidigitazione":"srd:5.1",
  "proiezione astrale":"srd:5.1",
  "protezione dal bene e dal male":"srd:5.1",
  "protezione dall'energia":"srd:5.1",
  "raggio di gelo":"srd:5.1",
  "raggio di indebolimento":"srd:5.1",
- "raggio di malattia":"srd:5.1",
+ "raggio di malattia":"official:PHB",
  "raggio di sole":"srd:5.1",
  "raggio rovente":"srd:5.1",
  "ragnatela":"srd:5.1",
@@ -1521,7 +1522,7 @@ function weaponRange(w){const o=[];if(!w.r)o.push('mischia 1,5 m');if(w.l)o.push
 function weaponFor(name){const n=String(name||'').toLowerCase();let b=null;WEAPONS.forEach(w=>{if(n.indexOf(w.n.toLowerCase())===0&&(!b||w.n.length>b.n.length))b=w});return b}
 
 /* Schede degli incantesimi delle liste Stregone e Warlock (tutti i 147).
-   Dati di regola (scuola, tempo, gittata, durata, componenti) dal System Reference Document 5.1 (CC-BY-4.0), tag fonte: srd 5.1.
+   Dati di regola (scuola, tempo, gittata, durata, componenti) dal System Reference Document 5.1 (CC-BY-4.0), tag fonte: srd 5.1; per i 4 incantesimi non presenti nell'SRD (Dardo stregato, Raggio di malattia, Portale arcano, Presagio; tag official:PHB) solo dati di regola e riassunto proprio.
    Le descrizioni sono riassunti propri. Formato come SPELLINFO: [scuola, "tempo · gittata · durata", effetto]. */
 Object.assign(SPELLINFO,{
 "spruzzo acido":["Evoc.", "1 azione · 18 m · istantaneo", "Proiettile d'acido su 1 o 2 creature adiacenti entro gittata: TS Destrezza o 1d6 acido (2d6 al 5°, 3d6 all'11°, 4d6 al 17°)."],
@@ -1751,7 +1752,7 @@ const SPCOMP={
 "globo di invulnerabilità":"V, S, M (una perla di vetro o cristallo che si frantuma al termine dell'incantesimo)",
 "suggestione di massa":"V, M (una lingua di serpente e un elemento a scelta tra un frammento di alveare e una goccia di olio dolce)",
 "spostare terreno":"V, S, M (una lama di ferro e un sacchetto contenente un misto di terre: argilla, terriccio e sabbia)",
-"raggio di sole":"V, S, M (una lente d'ingrandimento e una goccia di nafta)",
+"raggio di sole":"V, S, M (una lente d'ingrandimento)",
 "visione del vero":"V, S, M (un unguento per gli occhi del costo di 25 mo, realizzato con polvere di funghi, zafferano e grasso, che l'incantesimo consuma)",
 "palla di fuoco ritardata":"V, S, M (una pallina di guano di pipistrello e zolfo)",
 "eterealità":"V, S",
@@ -2947,7 +2948,7 @@ function chipify(h){const W=/^(Suppliche|Evocazioni)/,S=/^Metamagia/;
   const chip=k==='W'?'<span class="cp cw">War</span>':k==='S'?'<span class="cp cs">Str</span>':'<span class="cp cw">War</span><span class="cp cs">Str</span>';
   return'<div class="pt">'+t+'<span class="cps">'+chip+'</span></div>'})}
 </script>
-<script id="appver-js">window.APP_VERSION='2027.01.02-1900 beta'</script><script>(function(){var V=window.APP_VERSION;
+<script id="appver-js">window.APP_VERSION='2027.01.02-1930 beta'</script><script>(function(){var V=window.APP_VERSION;
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',function(){navigator.serviceWorker.register('sw.js')});
 // barra fissa in alto quando c'è una versione più recente
 function bar(){if(document.getElementById('updbar'))return;var d=document.createElement('div');d.id='updbar';d.setAttribute('style','position:fixed;top:0;left:0;right:0;z-index:99999;background:#5b3a8c;color:#fff;padding:10px 12px;display:flex;gap:10px;align-items:center;justify-content:center;font:600 15px system-ui;box-shadow:0 2px 8px #0008;padding-top:max(10px,env(safe-area-inset-top))');d.innerHTML='<span>Nuova versione disponibile</span><button style="font:inherit;padding:6px 14px;border-radius:8px;border:0;background:#fff;color:#2a1450">Ricarica</button>';d.querySelector('button').onclick=function(){location.reload()};document.body.appendChild(d)}

@@ -675,8 +675,9 @@ body.simple.mobsch.fight .page{padding-top:0}
 .inspd{display:flex;align-items:center;gap:10px;cursor:pointer;margin-top:6px;border:1px solid #d9c58d;border-radius:8px;padding:4px 8px;background:#fffaf0;position:relative}
 .inspd .isl,.inspd .pl{flex:1;font-weight:bold}.inspd small.iss,.inspd .iss{display:block;font-size:12px;font-weight:normal;color:#7a6b45}
 .inspd .insck{position:absolute;opacity:0;width:100%;height:100%;left:0;top:0;margin:0;cursor:pointer}
+.inspd:not(:has(.insck:checked)){background:#ececec;border-color:#bdbdbd;color:#8a8a8a}
+.inspd:not(:has(.insck:checked)) .isl,.inspd:not(:has(.insck:checked)) .pl{color:#8a8a8a}
 .inspd .insic{flex:none;filter:grayscale(1) opacity(.45);transition:filter .15s}
-.inspd .iss:after{content:'Non disponibile'}
 .inspd:has(.insck:checked){border-color:#e69a28;background:linear-gradient(90deg,#fff3d2,#fffaf0);box-shadow:0 0 10px #e69a2899}
 .inspd:has(.insck:checked) .insic{filter:none}
 .inspd:has(.insck:checked) .iss{color:#9a5a00}.inspd:has(.insck:checked) .iss:after{content:'Disponibile'}
@@ -2620,7 +2621,7 @@ function chipify(h){const W=/^(Suppliche|Evocazioni)/,S=/^Metamagia/;
   const chip=k==='W'?'<span class="cp cw">War</span>':k==='S'?'<span class="cp cs">Str</span>':'<span class="cp cw">War</span><span class="cp cs">Str</span>';
   return'<div class="pt">'+t+'<span class="cps">'+chip+'</span></div>'})}
 </script>
-<script id="appver-js">window.APP_VERSION='2027.01.02-1547 beta'</script><script>(function(){var V=window.APP_VERSION;
+<script id="appver-js">window.APP_VERSION='2027.01.02-1553 beta'</script><script>(function(){var V=window.APP_VERSION;
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',function(){navigator.serviceWorker.register('sw.js')});
 // barra fissa in alto quando c'è una versione più recente
 function bar(){if(document.getElementById('updbar'))return;var d=document.createElement('div');d.id='updbar';d.setAttribute('style','position:fixed;top:0;left:0;right:0;z-index:99999;background:#5b3a8c;color:#fff;padding:10px 12px;display:flex;gap:10px;align-items:center;justify-content:center;font:600 15px system-ui;box-shadow:0 2px 8px #0008;padding-top:max(10px,env(safe-area-inset-top))');d.innerHTML='<span>Nuova versione disponibile</span><button style="font:inherit;padding:6px 14px;border-radius:8px;border:0;background:#fff;color:#2a1450">Ricarica</button>';d.querySelector('button').onclick=function(){location.reload()};document.body.appendChild(d)}

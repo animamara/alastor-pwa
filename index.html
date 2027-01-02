@@ -695,7 +695,7 @@ const SCHEMA_FROZEN={"EXTRA_RES":[{"name":"Magia drow: Luminescenza","type":"raz
    una sola volta, nel passo 13. Il passo 17 assegna gli id stabili. */
 (function(){
 const F=SCHEMA_FROZEN;
-const CURRENT=24;
+const CURRENT=25;
 const clone=o=>JSON.parse(JSON.stringify(o));
 function swapHadar(o){const sp=o.spells||[];const i=sp.findIndex(s=>/^Braccia di Hadar$/i.test(s.name)&&s.cls==="Warlock");if(i<0||sp.some(s=>/^Trama ipnotica$/i.test(s.name)))return false;sp[i]={name:"Trama ipnotica",level:3,cls:"Warlock",notes:"Concentrazione; sostituisce Braccia di Hadar al liv. 11"};(o.history||[]).forEach(e=>{if(Number(e.lv)===11&&!/Trama ipnotica/.test(e.ch||""))e.ch=(e.ch||"")+" Sostituito Braccia di Hadar con Trama ipnotica (3°)."});return true}
 function applyL11(o){if(!o.levels||o.levels.warlock!==5||o.levels.sorcerer!==5||(o.history||[]).some(e=>Number(e.lv)===11))return;
@@ -767,6 +767,7 @@ const STEPS=[
   if(String(a.hit||'').trim().replace('−','-')===txt)a.calc=Object.assign({},c)})}}
 ,{to:23,run(o){const M=[[/^Deflagrazione occulta/i,'Forza: danno magico puro, non dipende dall\'arma.','Gittata 36 m (120 ft), un bersaglio per raggio.'],[/^Pugnale$/i,'Perforanti: colpi di punta. Usato in mischia o lanciato.','Mischia 1,5 m; lanciato 6 m normale / 18 m massima (20/60 ft).'],[/^Scimitarra ruidium/i,'Taglio: colpi di lama.','Solo mischia: portata 1,5 m.']];(o.attacks||[]).forEach(a=>{if(!a)return;const m=M.find(x=>x[0].test(String(a.name||'').trim()));if(a.dt==null)a.dt=m?m[1]:'';if(a.rg==null)a.rg=m?m[2]:''})}}
 ,{to:24,run(o){o.items=o.items||[];if(!o.items.some(i=>i&&/^Arco corto/i.test(i.name||'')))o.items.push({id:'i'+Math.random().toString(36).slice(2,9),name:'Arco corto',req:false,att:false,where:'Zaino',notes:'',lore:''})}}
+,{to:25,run(o){o.items=o.items||[];const id=()=>'i'+Math.random().toString(36).slice(2,9);if(!o.items.some(i=>i&&/^Bandoliera/i.test(i.name||'')))o.items.push({id:id(),name:'Bandoliera',req:false,att:false,where:'Cintura',notes:'Tiene 3 pugnali.',lore:''});if(!o.items.some(i=>i&&/^Pugnale/i.test(i.name||'')))o.items.push({id:id(),name:'Pugnale',req:false,att:false,where:'Cintura',notes:'3 pugnali, nella bandoliera.',lore:''})}}
 ];
 
 /* L'esportazione JSON aggiunge una busta meta {appVersion, exportedAt}: non fa parte dello stato, migrate() la scarta. */
@@ -1621,7 +1622,9 @@ items:[
 {name:"Scimitarra ruidium",req:false,att:false,where:"Zaino",notes:""},
 {name:"Borsa conservante",req:false,att:false,where:"",notes:""},
 {name:"Sfera elastica di Otiluke",req:false,att:false,where:"Zaino",notes:""},
-{name:"Arco corto",req:false,att:false,where:"Zaino",notes:""}],
+{name:"Arco corto",req:false,att:false,where:"Zaino",notes:""},
+{name:"Bandoliera",req:false,att:false,where:"Cintura",notes:"Tiene 3 pugnali."},
+{name:"Pugnale",req:false,att:false,where:"Cintura",notes:"3 pugnali, nella bandoliera."}],
 summons:[
 {name:"Elementale della sabbia",src:"Bastone dell'Eterna Notte · Evoca elementale della sabbia (4 cariche)",item:"bastone",ac:17,hp:126,hpMax:126,speed:"9 m, scavare 9 m",ab:{str:20,dex:8,con:20,int:5,wis:10,cha:5},defs:"Segue le regole dell'Elementale della terra (SRD): Grande, neutrale, GS 5. Vulnerabilità: tuono. Resistenze: contundente, perforante e tagliente da attacchi non magici. Immunità: veleno; avvelenato, indebolimento, paralizzato, pietrificato, privo di sensi.",senses:"Percezione tellurica 18 m, scurovisione 18 m, Percezione passiva 10. Linguaggi: Terran.",traits:"Mostro da assedio: danni doppi a oggetti e strutture. Scivolare nella terra: scava terra e pietra non magiche e non lavorate senza disturbarle.",actions:"Multiattacco: due attacchi di Schianto. Schianto: mischia +8, portata 3 m, 14 (2d8+5) contundenti.",notes:"Scheda: statistiche dell'Elementale della terra dell'SRD (qui lo chiami sempre Elementale della sabbia; CA, PF e attacchi verificati). Durata e controllo come Evoca elementale (SRD 5.1, confermato da Oreste il 29/12): concentrazione fino a 1 ora; è amichevole, tira l'iniziativa e obbedisce ai tuoi comandi verbali senza azione; senza comandi si difende. Scompare a 0 PF. Se la concentrazione viene meno NON scompare: perdi il controllo, diventa ostile verso di te e i tuoi compagni e non puoi congedarlo; scompare 1 ora dopo l'evocazione."},
 {name:"Zombie",src:"Fischietto «Evocatore Notturno» · 1 a settimana, da un cadavere (zombie o scheletro)",item:"evocatore",ac:8,hp:22,hpMax:22,speed:"6 m",ab:{str:13,dex:6,con:16,int:3,wis:6,cha:5},defs:"Immunità: veleno; avvelenato. TS Saggezza +0.",senses:"Scurovisione 18 m, Percezione passiva 8. Comprende le lingue conosciute in vita ma non parla.",traits:"Natura non morta: non ha bisogno di aria, cibo, bevande o sonno. Tempra dei non morti: se il danno lo porta a 0 PF, TS Costituzione CD 5 + danno subito (non per danno radiante o colpo critico); se riesce scende a 1 PF.",actions:"Schianto: mischia +3, 1d6+1 contundenti.",notes:""},
@@ -2654,7 +2657,7 @@ function chipify(h){const W=/^(Suppliche|Evocazioni)/,S=/^Metamagia/;
   const chip=k==='W'?'<span class="cp cw">War</span>':k==='S'?'<span class="cp cs">Str</span>':'<span class="cp cw">War</span><span class="cp cs">Str</span>';
   return'<div class="pt">'+t+'<span class="cps">'+chip+'</span></div>'})}
 </script>
-<script id="appver-js">window.APP_VERSION='2027.01.02-1700 beta'</script><script>(function(){var V=window.APP_VERSION;
+<script id="appver-js">window.APP_VERSION='2027.01.02-1715 beta'</script><script>(function(){var V=window.APP_VERSION;
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',function(){navigator.serviceWorker.register('sw.js')});
 // barra fissa in alto quando c'è una versione più recente
 function bar(){if(document.getElementById('updbar'))return;var d=document.createElement('div');d.id='updbar';d.setAttribute('style','position:fixed;top:0;left:0;right:0;z-index:99999;background:#5b3a8c;color:#fff;padding:10px 12px;display:flex;gap:10px;align-items:center;justify-content:center;font:600 15px system-ui;box-shadow:0 2px 8px #0008;padding-top:max(10px,env(safe-area-inset-top))');d.innerHTML='<span>Nuova versione disponibile</span><button style="font:inherit;padding:6px 14px;border-radius:8px;border:0;background:#fff;color:#2a1450">Ricarica</button>';d.querySelector('button').onclick=function(){location.reload()};document.body.appendChild(d)}

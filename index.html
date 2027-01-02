@@ -689,10 +689,26 @@ body.simple .insp.inspd{min-height:56px;padding:6px 12px;margin-top:0}
 .fchips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.fchip{border:1px solid var(--line);background:#fbf3e0;color:inherit;border-radius:14px;padding:5px 11px;font:inherit;font-size:13px;cursor:pointer}.fchip.on{background:var(--red);color:#fff;border-color:#2e0a05}.fchip.clr{border-style:dashed}body.simple .fchip{padding:9px 14px;font-size:15px}
 body.simple .spcall>div:last-child{padding-right:70px}
 
-/* figura di sfondo dei servitori (variante A: piccola, in alto a destra, grigio leggero; non copre il testo) */
-.smc{position:relative;isolation:isolate}
-.smc::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:var(--fig,none) no-repeat right 10px top 12px/120px 120px;opacity:.16}
-.smc.figimg::before{opacity:.22;background-size:auto 150px;background-position:right 14px top 10px}
+/* figura di sfondo dei servitori (variante A: piccola, in alto a destra, grigio leggero; non copre il testo).
+   Nome e fonte (.smh) lasciano a destra la colonna --figc per la figura; tasti ▲▼✕ in alto a destra, figura sotto; CA stretta accanto ai PF. */
+.smc{position:relative;isolation:isolate;--figc:88px}
+.smc::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:var(--fig,none) no-repeat right 10px top 10px/72px 72px;opacity:.18}
+body:not(.simple) .smc::before{background-position:right 10px top 42px}
+.smc.figimg::before{opacity:.24;background-size:auto 72px}
+.smh{margin-right:var(--figc);min-height:78px}
+body:not(.simple) .smh{min-height:108px}
+body.simple .smh{min-height:62px}
+body.simple .smc::before{background-size:62px 62px;background-position:right 10px top 8px}
+body.simple .smc.figimg::before{background-size:auto 62px}
+.smh .row{display:block}
+.smh textarea{width:100%}
+.smc>.smh .row .x{position:absolute;top:6px}
+.smc>.smh .row .x:nth-of-type(1){right:76px}.smc>.smh .row .x:nth-of-type(2){right:42px}.smc>.smh .row .x:nth-of-type(3){right:8px}
+.smc .sm-st,body.simple .smc .sm-st{display:grid!important;grid-template-columns:72px minmax(0,1fr)!important;gap:4px 10px!important}
+.smc .sm-st .stat:nth-child(3),body.simple .smc .sm-st .stat:nth-child(3){grid-column:1/-1}
+body.simple .smc .sm-st .stat:nth-child(1),body.simple .smc .sm-st .stat:nth-child(2){display:block;border-bottom:0}
+body.simple .smc .sm-st .stat:nth-child(1)>.lbl,body.simple .smc .sm-st .stat:nth-child(2)>.lbl{display:block;flex:none;margin-bottom:2px}
+body.simple .smc .sm-st .stat:nth-child(1)>input{width:100%}
 @media print{.smc::before{display:none}}
 .figpk{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 6px;margin-top:6px;font-size:11px;opacity:.85;color:#5a4a2a}.figpk .figc{display:flex;align-items:center;gap:4px;margin-left:auto}.figpk select{font-size:11px;padding:1px 2px;width:auto;flex:0 0 auto}.figpk .b{font-size:11px;padding:2px 7px;min-height:0;width:auto;flex:0 0 auto}.figpk .figerr{flex:1 0 100%;color:#9a1c0c;text-align:right}
 </style></head>
@@ -2343,8 +2359,8 @@ function figLoad(f,i){const err=m=>{ui.figErr=ui.figErr||{};ui.figErr[i]=m;rende
 function viewSummons(){const ps=ui.printState;
  const cards=S.summons.map((m,i)=>{const warn=m.item&&itemInactiveFor(m.item);
   const abl=ABIL.map(([k])=>`<div style="text-align:center"><div class="mini al">${k.toUpperCase()}</div><input type="number" inputmode="numeric" data-b="summons.${i}.ab.${k}" data-num="1" value="${esc(m.ab[k])}" style="padding:2px 0"><div><b data-calc="smod:${i}.${k}"></b></div></div>`).join('');
-  return`<div class="box smc${m.img?' figimg':''}" style="${figStyle(m)}"><div class="row" style="flex-wrap:nowrap"><input data-b="summons.${i}.name" value="${esc(m.name)}" style="font-weight:bold;font-size:16px"><button class="x noprint" data-act="summmv" data-k="${i}:-1" title="Sposta su (più in alto = stampata per prima)"${i===0?' disabled':''}>▲</button><button class="x noprint" data-act="summmv" data-k="${i}:1" title="Sposta giù"${i===S.summons.length-1?' disabled':''}>▼</button><button class="x" data-act="del" data-k="summons:${i}">✕</button></div>
-  <input data-b="summons.${i}.src" value="${esc(m.src)}" class="mini" placeholder="Fonte">
+  return`<div class="box smc${m.img?' figimg':''}" style="${figStyle(m)}"><div class="smh"><div class="row" style="flex-wrap:nowrap"><textarea class="wrapn" rows="1" data-b="summons.${i}.name" style="font-weight:bold;font-size:16px">${esc(m.name)}</textarea><button class="x noprint" data-act="summmv" data-k="${i}:-1" title="Sposta su (più in alto = stampata per prima)"${i===0?' disabled':''}>▲</button><button class="x noprint" data-act="summmv" data-k="${i}:1" title="Sposta giù"${i===S.summons.length-1?' disabled':''}>▼</button><button class="x" data-act="del" data-k="summons:${i}">✕</button></div>
+  <textarea data-b="summons.${i}.src" class="mini wrapn" rows="1" placeholder="Fonte">${esc(m.src)}</textarea></div>
   ${warn?'<div class="mini" style="color:#9a1c0c"><b>⚠ L\'oggetto che la evoca non è sintonizzato: non utilizzabile.</b></div>':''}
   <div class="grid g3 sm-st" style="gap:6px;margin:6px 0"><div class="stat"><div class="lbl">CA</div><input type="number" inputmode="numeric" data-b="summons.${i}.ac" data-num="1" value="${esc(m.ac)}"></div>
    <div class="stat"><div class="lbl">PF attuali / max</div><div class="row" style="flex-wrap:nowrap;gap:2px"><input type="number" inputmode="numeric" data-b="summons.${i}.hp" data-num="1" value="${esc(m.hp)}"><span class="w0">/</span><input type="number" inputmode="numeric" data-b="summons.${i}.hpMax" data-num="1" value="${esc(m.hpMax)}"></div></div>
@@ -3077,7 +3093,7 @@ function chipify(h){const W=/^(Suppliche|Evocazioni)/,S=/^Metamagia/;
   const chip=k==='W'?'<span class="cp cw">War</span>':k==='S'?'<span class="cp cs">Str</span>':'<span class="cp cw">War</span><span class="cp cs">Str</span>';
   return'<div class="pt">'+t+'<span class="cps">'+chip+'</span></div>'})}
 </script>
-<script id="appver-js">window.APP_VERSION='2027.01.02-2145 beta'</script><script>(function(){var V=window.APP_VERSION;
+<script id="appver-js">window.APP_VERSION='2027.01.02-2215 beta'</script><script>(function(){var V=window.APP_VERSION;
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',function(){navigator.serviceWorker.register('sw.js')});
 // barra fissa in alto quando c'è una versione più recente
 function bar(){if(document.getElementById('updbar'))return;var d=document.createElement('div');d.id='updbar';d.setAttribute('style','position:fixed;top:0;left:0;right:0;z-index:99999;background:#5b3a8c;color:#fff;padding:10px 12px;display:flex;gap:10px;align-items:center;justify-content:center;font:600 15px system-ui;box-shadow:0 2px 8px #0008;padding-top:max(10px,env(safe-area-inset-top))');d.innerHTML='<span>Nuova versione disponibile</span><button style="font:inherit;padding:6px 14px;border-radius:8px;border:0;background:#fff;color:#2a1450">Ricarica</button>';d.querySelector('button').onclick=function(){location.reload()};document.body.appendChild(d)}

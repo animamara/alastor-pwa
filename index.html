@@ -685,6 +685,8 @@ body.simple .insp.inspd{min-height:56px;padding:6px 12px;margin-top:0}
 
 .sheet .cnc{margin:1.5mm 0;gap:4mm;padding:1.2mm 2mm;border:1.6px solid #111;background:#efe9da;-webkit-print-color-adjust:exact;print-color-adjust:exact}.sheet .cnc b{font-size:9pt;letter-spacing:.04em}.sheet .cnb{display:inline-flex;align-items:center;gap:1.5mm;font-weight:bold;font-size:10pt}.sheet .cnb i{display:inline-block;width:7mm;height:7mm;border:1.6px solid #111;background:#fff}
 .sheet .cnc{display:block}.sheet .cnc .sr{gap:2.5mm}.sheet .cnc .wr{background:#fff}.sheet .cnc b{white-space:nowrap}
+
+.fchips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.fchip{border:1px solid var(--line);background:#fbf3e0;color:inherit;border-radius:14px;padding:5px 11px;font:inherit;font-size:13px;cursor:pointer}.fchip.on{background:var(--red);color:#fff;border-color:#2e0a05}.fchip.clr{border-style:dashed}body.simple .fchip{padding:9px 14px;font-size:15px}
 </style></head>
 <body><div id="app"></div>
 <script>/* Dati congelati per le migrazioni v1->v16. Generato da tools/dump_frozen.mjs dal file baseline: NON modificare a mano.
@@ -1518,6 +1520,282 @@ const fmtM=v=>String(v).replace('.',',');
 function weaponRange(w){const o=[];if(!w.r)o.push('mischia 1,5 m');if(w.l)o.push('lanciata '+fmtM(w.l[0])+' m normale / '+fmtM(w.l[1])+' m massima');if(w.g)o.push('gittata '+fmtM(w.g[0])+' m normale / '+fmtM(w.g[1])+' m massima');const s=o.join('; ');return s.charAt(0).toUpperCase()+s.slice(1)}
 function weaponFor(name){const n=String(name||'').toLowerCase();let b=null;WEAPONS.forEach(w=>{if(n.indexOf(w.n.toLowerCase())===0&&(!b||w.n.length>b.n.length))b=w});return b}
 
+/* Schede degli incantesimi delle liste Stregone e Warlock (tutti i 147).
+   Dati di regola (scuola, tempo, gittata, durata, componenti) dal System Reference Document 5.1 (CC-BY-4.0), tag fonte: srd 5.1.
+   Le descrizioni sono riassunti propri. Formato come SPELLINFO: [scuola, "tempo · gittata · durata", effetto]. */
+Object.assign(SPELLINFO,{
+"spruzzo acido":["Evoc.", "1 azione · 18 m · istantaneo", "Proiettile d'acido su 1 o 2 creature adiacenti entro gittata: TS Destrezza o 1d6 acido (2d6 al 5°, 3d6 all'11°, 4d6 al 17°)."],
+"luce":["Invoc.", "1 azione · contatto · 1 ora", "Un oggetto di max 3 m emette luce intensa per 6 m e fioca per altri 6 m, del colore che scegli. Se lo regge una creatura ostile, TS Destrezza per annullarlo."],
+"riparare":["Trasm.", "1 minuto · contatto · istantaneo", "Ripari una rottura o uno strappo (non oltre 1 m) in un oggetto toccato. Non funziona su oggetti magici né su creature."],
+"spruzzo velenoso":["Evoc.", "1 azione · 3 m · istantaneo", "TS Costituzione: 1d12 veleno (2d12 al 5°, 3d12 all'11°, 4d12 al 17°)."],
+"raggio di gelo":["Invoc.", "1 azione · 18 m · istantaneo", "Attacco a distanza con incantesimo: 1d8 freddo (2d8 al 5°, 3d8 all'11°, 4d8 al 17°). La velocità del bersaglio cala di 3 m fino all'inizio del tuo prossimo turno."],
+"stretta folgorante":["Invoc.", "1 azione · contatto · istantaneo", "Attacco in mischia con incantesimo (vantaggio se il bersaglio ha armatura di metallo): 1d8 fulmine (2d8 al 5°, 3d8 all'11°, 4d8 al 17°). Il bersaglio non può fare reazioni fino all'inizio del suo turno."],
+"mani brucianti":["Invoc.", "1 azione · incantatore (cono di 4,5 m) · istantaneo", "Cono di 4,5 m: TS Destrezza, 3d6 fuoco (metà se superato); incendia gli oggetti infiammabili non indossati. +1d6 per ogni slot sopra il 1°."],
+"charme su persone":["Amm.", "1 azione · 9 m · 1 ora", "Umanoide: TS Saggezza (vantaggio se sta combattendo contro di te o i tuoi alleati). Se fallisce ti considera un amico per 1 ora e, alla fine, sa di essere stato ammaliato. +1 bersaglio per ogni slot sopra il 1°."],
+"spruzzo colorato":["Illus.", "1 azione · incantatore (cono di 4,5 m) · 1 round", "Cono di 4,5 m: tira 6d10; le creature con PF attuali inferiori al totale (dalla più bassa) sono accecate fino alla fine del tuo prossimo turno. +2d10 per ogni slot sopra il 1°."],
+"camuffare se stesso":["Illus.", "1 azione · incantatore · 1 ora", "Cambi il tuo aspetto, vestiti ed equipaggiamento compresi, per 1 ora. Un esame fisico o una prova di Indagare contro la tua CD svela l'inganno."],
+"ritirata veloce":["Trasm.", "1 azione bonus · incantatore · concentrazione, fino a 10 minuti", "Per tutta la durata puoi usare Scatto come azione bonus in ogni tuo turno."],
+"falsa vita":["Necro.", "1 azione · incantatore · 1 ora", "Ottieni 1d4+4 PF temporanei per 1 ora. +5 PF temporanei per ogni slot sopra il 1°."],
+"caduta morbida":["Trasm.", "1 reazione (tu o una creatura entro 18 m cade) · 18 m · 1 minuto", "Fino a 5 creature in caduta entro 18 m rallentano a 18 m per round e non subiscono danni da caduta se atterrano prima della fine dell'incantesimo."],
+"nube di nebbia":["Evoc.", "1 azione · 36 m · concentrazione, fino a 1 ora", "Sfera di nebbia di 6 m di raggio: area molto oscurata; si disperde con vento moderato o forte. +6 m di raggio per ogni slot sopra il 1°."],
+"saltare":["Trasm.", "1 azione · contatto · 1 minuto", "Una creatura toccata triplica la distanza dei suoi salti per 1 minuto."],
+"armatura magica":["Abiur.", "1 azione · contatto · 8 ore", "Una creatura consenziente senza armatura ha CA base 13 + mod. Destrezza per 8 ore."],
+"dardo incantato":["Invoc.", "1 azione · 36 m · istantaneo", "3 dardi di forza che colpiscono sempre: 1d4+1 forza ciascuno, anche su bersagli diversi. +1 dardo per ogni slot sopra il 1°."],
+"raggio di malattia":["Necro.", "1 azione · 18 m · istantaneo", "Attacco a distanza con incantesimo: 2d8 veleno e TS Costituzione, se fallito il bersaglio è avvelenato fino alla fine del tuo prossimo turno. +1d8 per ogni slot sopra il 1°."],
+"immagine silenziosa":["Illus.", "1 azione · 18 m · concentrazione, fino a 10 minuti", "Immagine di un oggetto, creatura o fenomeno in un cubo di 4,5 m, senza suoni né odori. Un'azione di indagare (prova di Intelligenza) la rivela illusoria."],
+"onda tonante":["Invoc.", "1 azione · incantatore (cubo con spigolo di 4,5 m) · istantaneo", "Cubo di 4,5 m: TS Costituzione, 2d8 tuono e spinta di 3 m (metà danni e niente spinta se superato). Si sente fino a 90 m. +1d8 per ogni slot sopra il 1°."],
+"dardo stregato":["Invoc.", "1 azione · 9 m · concentrazione, fino a 1 minuto", "Attacco a distanza con incantesimo: 1d12 fulmine. Finché concentri e il bersaglio resta entro 9 m, ogni turno puoi infliggere 1d12 fulmine con un'azione. +1d12 al primo colpo per ogni slot sopra il 1°."],
+"alterare se stesso":["Trasm.", "1 azione · incantatore · concentrazione, fino a 1 ora", "Scegli una forma: adattamento acquatico (respiri e nuoti sott'acqua), cambio di aspetto, oppure armi naturali (1d6 + mod., magiche)."],
+"cecità/sordità":["Necro.", "1 azione · 9 m · 1 minuto", "TS Costituzione: il bersaglio è accecato o assordato (scegli) per 1 minuto, ripete il TS a fine turno. +1 bersaglio per ogni slot sopra il 2°."],
+"offuscare":["Illus.", "1 azione · incantatore · concentrazione, fino a 1 minuto", "Il tuo profilo si sfoca: gli attacchi contro di te hanno svantaggio, tranne per chi non si affida alla vista."],
+"scurovisione":["Trasm.", "1 azione · contatto · 8 ore", "Una creatura toccata ottiene scurovisione 18 m per 8 ore."],
+"individuazione dei pensieri":["Div.", "1 azione · incantatore · concentrazione, fino a 1 minuto", "Percepisci pensieri entro 9 m; con un'azione leggi i pensieri superficiali di una creatura (TS Saggezza per resistere a una lettura più profonda)."],
+"potenziare caratteristica":["Trasm.", "1 azione · contatto · concentrazione, fino a 1 ora", "Una creatura toccata ottiene vantaggio alle prove di una caratteristica a scelta, con un effetto extra legato a quella caratteristica. +1 bersaglio per ogni slot sopra il 2°."],
+"ingrandire/ridurre":["Trasm.", "1 azione · 9 m · concentrazione, fino a 1 minuto", "Una creatura o oggetto cresce o si riduce di una taglia: ingrandita +1d4 ai danni delle armi e vantaggio in Forza, ridotta -1d4 e svantaggio. TS Costituzione se non consenziente."],
+"folata di vento":["Invoc.", "1 azione · incantatore (linea di 18 m) · concentrazione, fino a 1 minuto", "Linea di 18 m larga 3 m: TS Forza o spinti di 4,5 m; muoversi contro il vento costa il doppio; spegne le fiamme libere. Con azione bonus sposti la linea."],
+"blocca persone":["Amm.", "1 azione · 18 m · concentrazione, fino a 1 minuto", "Umanoide: TS Saggezza o paralizzato per 1 minuto (ripete il TS a fine turno). +1 bersaglio per ogni slot sopra il 2°."],
+"scassinare":["Trasm.", "1 azione · 18 m · istantaneo", "Apre o scioglie un oggetto chiuso o bloccato (serratura, sbarra, catene). Produce un forte rumore udibile a 90 m."],
+"levitazione":["Trasm.", "1 azione · 18 m · concentrazione, fino a 10 minuti", "Una creatura o un oggetto (fino a 250 kg) sale fino a 6 m e resta sospeso; con azione lo sposti di 6 m. TS Costituzione se non consenziente."],
+"vedere invisibile":["Div.", "1 azione · incantatore · 1 ora", "Per 1 ora vedi creature e oggetti invisibili come se fossero visibili, e vedi nel Piano Etereo."],
+"frantumare":["Invoc.", "1 azione · 18 m · istantaneo", "Sfera di 3 m di raggio: TS Costituzione, 3d8 tuono (metà se superato; svantaggio per i materiali inorganici). +1d8 per ogni slot sopra il 2°."],
+"ragnatela":["Evoc.", "1 azione · 18 m · concentrazione, fino a 1 ora", "Cubo di 6 m di tele: terreno difficile; TS Destrezza o trattenuti (prova di Forza per liberarsi). Le tele bruciano (2d4 fuoco)."],
+"intermittenza":["Trasm.", "1 azione · incantatore · 1 minuto", "A fine di ogni tuo turno tira d20: con 11 o più sparisci nel Piano Etereo fino all'inizio del tuo turno successivo."],
+"chiaroveggenza":["Div.", "10 minuti · 1,5 km · concentrazione, fino a 10 minuti", "Crei un sensore invisibile (fino a 1,5 km) in un luogo noto o ovvio: vedi o senti attraverso di esso, cambiando con un'azione."],
+"luce diurna":["Invoc.", "1 azione · 18 m · 1 ora", "Sfera di luce intensa di 18 m di raggio (fioca per altri 18 m); dissolve l'oscurità magica di 3° livello o inferiore."],
+"dissolvi magie":["Abiur.", "1 azione · 36 m · istantaneo", "Termina un incantesimo di 3° livello o inferiore; per uno superiore prova di caratteristica da incantatore, CD 10 + livello. Con slot più alto termina automaticamente incantesimi fino a quel livello."],
+"paura":["Illus.", "1 azione · incantatore (cono di 9 m) · concentrazione, fino a 1 minuto", "Cono di 9 m: TS Saggezza o la creatura lascia cadere ciò che regge, è spaventata e deve Scattare lontano; ripete il TS a fine turno."],
+"volare":["Trasm.", "1 azione · contatto · concentrazione, fino a 10 minuti", "Una creatura toccata ottiene velocità di volo 18 m per 10 minuti. +1 bersaglio per ogni slot sopra il 3°."],
+"velocità":["Trasm.", "1 azione · 9 m · concentrazione, fino a 1 minuto", "Una creatura: velocità doppia, +2 CA, vantaggio ai TS Destrezza e un'azione extra limitata. A fine incantesimo è spossata (non si muove né agisce) per un turno."],
+"fulmine":["Invoc.", "1 azione · incantatore (linea di 30 m) · istantaneo", "Linea di 30 m larga 1,5 m: TS Destrezza, 8d6 fulmine (metà se superato); incendia oggetti infiammabili. +1d6 per ogni slot sopra il 3°."],
+"immagine maggiore":["Illus.", "1 azione · 36 m · concentrazione, fino a 10 minuti", "Illusione in un cubo di 6 m con immagine, suono, odore e temperatura. Un'azione di indagare la rivela. Con slot 6° o superiore dura fino a dissolto, senza concentrazione."],
+"protezione dall'energia":["Abiur.", "1 azione · contatto · concentrazione, fino a 1 ora", "Una creatura toccata ottiene resistenza a un tipo di danno a scelta: acido, freddo, fuoco, fulmine o tuono."],
+"tempesta di nevischio":["Evoc.", "1 azione · 45 m · concentrazione, fino a 1 minuto", "Cilindro di 6 m di raggio: area molto oscurata, terreno difficile e ghiacciato; TS Destrezza o cadi prono; chi concentra: TS Costituzione. Spegne le fiamme."],
+"lentezza":["Trasm.", "1 azione · 36 m · concentrazione, fino a 1 minuto", "Fino a 6 creature in un cubo di 12 m: TS Saggezza o velocità dimezzata, -2 a CA e TS Destrezza, niente reazioni e una sola azione o azione bonus per turno."],
+"nube maleodorante":["Evoc.", "1 azione · 27 m · concentrazione, fino a 1 minuto", "Sfera di 6 m di raggio di gas: area molto oscurata; TS Costituzione o la creatura è nauseata e perde la sua azione."],
+"lingue":["Div.", "1 azione · contatto · 1 ora", "Una creatura toccata capisce ogni linguaggio parlato e può essere capita da chiunque, per 1 ora."],
+"respirare sott'acqua":["Trasm.", "1 azione (rituale) · 9 m · 24 ore", "Fino a 10 creature consenzienti entro 9 m respirano sott'acqua per 24 ore (senza perdere la capacità di respirare aria)."],
+"camminare sull'acqua":["Trasm.", "1 azione (rituale) · 9 m · 1 ora", "Fino a 10 creature consenzienti camminano su superfici liquide come se fossero terra solida per 1 ora."],
+"esilio":["Abiur.", "1 azione · 18 m · concentrazione, fino a 1 minuto", "Una creatura entro 18 m: TS Carisma o viene bandita in un semipiano innocuo (o nel suo piano natale). Se resta via per tutta la concentrazione, non torna."],
+"inaridire":["Necro.", "1 azione · 9 m · istantaneo", "TS Costituzione: 8d8 necrotici (metà se superato); piante con svantaggio e danni massimi, non morti e costrutti immuni. +1d8 per ogni slot sopra il 4°."],
+"confusione":["Amm.", "1 azione · 27 m · concentrazione, fino a 1 minuto", "Sfera di 3 m di raggio: TS Saggezza o confusa (un d10 decide il comportamento di ogni turno); ripete il TS a fine turno. +1,5 m di raggio per ogni slot sopra il 4°."],
+"porta dimensionale":["Evoc.", "1 azione · 150 m · istantaneo", "Ti teletrasporti fino a 150 m in un punto che vedi, descrivi o indichi con distanza; puoi portare con te una creatura consenziente. Se il punto è occupato, subite 4d6 forza."],
+"dominare bestie":["Amm.", "1 azione · 18 m · concentrazione, fino a 1 minuto", "Una bestia entro 18 m: TS Saggezza o la controlli telepaticamente. Durata più lunga con slot 5° (10 minuti), 6° (1 ora), 7°+ (8 ore)."],
+"invisibilità superiore":["Illus.", "1 azione · contatto · concentrazione, fino a 1 minuto", "Una creatura toccata è invisibile per 1 minuto, anche se attacca o lancia incantesimi."],
+"tempesta di ghiaccio":["Invoc.", "1 azione · 90 m · istantaneo", "Cilindro di 6 m di raggio: TS Destrezza, 2d8 contundenti + 4d6 freddo (metà se superato); terreno difficile fino a fine turno successivo. +1d8 contundenti per ogni slot sopra il 4°."],
+"metamorfosi":["Trasm.", "1 azione · 18 m · concentrazione, fino a 1 ora", "Una creatura entro 18 m (TS Saggezza se non consenziente) diventa una bestia di GS pari o inferiore al suo livello/GS; assume i PF della nuova forma e li perde a 0."],
+"pelle di pietra":["Abiur.", "1 azione · contatto · concentrazione, fino a 1 ora", "Una creatura consenziente toccata ottiene resistenza ai danni contundenti, perforanti e taglienti non magici per 1 ora."],
+"muro di fuoco":["Invoc.", "1 azione · 36 m · concentrazione, fino a 1 minuto", "Muro fino a 18 m × 6 m × 30 cm (o anello di 6 m di raggio): TS Destrezza, 5d8 fuoco sul lato scelto (metà se superato). +1d8 per ogni slot sopra il 4°."],
+"animare oggetti":["Trasm.", "1 azione · 36 m · concentrazione, fino a 1 minuto", "Fino a 10 oggetti Piccoli (meno se più grandi) diventano creature alle tue dipendenze; con azione bonus li comandi entro 150 m. +2 oggetti Piccoli per ogni slot sopra il 5°."],
+"nube mortale":["Evoc.", "1 azione · 36 m · concentrazione, fino a 10 minuti", "Sfera di 6 m di raggio di gas velenoso che si sposta di 3 m per round: TS Costituzione, 5d8 veleno (metà se superato). +1d8 per ogni slot sopra il 5°."],
+"cono di freddo":["Invoc.", "1 azione · incantatore (cono di 18 m) · istantaneo", "Cono di 18 m: TS Costituzione, 8d8 freddo (metà se superato); chi muore diventa una statua di ghiaccio. +1d8 per ogni slot sopra il 5°."],
+"creazione":["Illus.", "1 minuto · 9 m · speciale", "Crei un oggetto non vivente in un cubo di 1,5 m; la durata dipende dal materiale (da 1 giorno per i tessuti a 1 minuto per i più rari). +1,5 m di cubo per ogni slot sopra il 5°."],
+"dominare persone":["Amm.", "1 azione · 18 m · concentrazione, fino a 1 minuto", "Un umanoide: TS Saggezza o lo controlli telepaticamente. Durata più lunga con slot 6° (10 minuti), 7° (1 ora), 8°+ (8 ore)."],
+"blocca mostri":["Amm.", "1 azione · 27 m · concentrazione, fino a 1 minuto", "Una creatura: TS Saggezza o paralizzata per 1 minuto (ripete il TS a fine turno). +1 bersaglio per ogni slot sopra il 5°."],
+"piaga di insetti":["Evoc.", "1 azione · 90 m · concentrazione, fino a 10 minuti", "Sfera di 6 m di raggio di locuste: terreno difficile, visibilità ridotta; TS Costituzione, 4d10 perforanti (metà se superato). +1d10 per ogni slot sopra il 5°."],
+"aspetto illusorio":["Illus.", "1 azione · 9 m · 8 ore", "Cambi l'aspetto di ogni creatura entro gittata che vedi (TS Carisma se non consenziente): l'illusione dura 8 ore e cade solo con un esame fisico."],
+"telecinesi":["Trasm.", "1 azione · 18 m · concentrazione, fino a 10 minuti", "Muovi una creatura (gara tra la tua caratteristica da incantatore e la sua Forza) o un oggetto (fino a 500 kg) entro 18 m, di 9 m per turno."],
+"cerchio di teletrasporto":["Evoc.", "1 minuto · 3 m · 1 round", "Disegni un cerchio di 3 m di raggio collegato a un cerchio permanente noto: le creature al suo interno vengono teletrasportate."],
+"muro di pietra":["Invoc.", "1 azione · 36 m · concentrazione, fino a 10 minuti", "Muro di pietra fino a 30 m × 3 m × 15 cm (10 pannelli). Dopo 10 minuti di concentrazione diventa permanente."],
+"portale arcano":["Evoc.", "1 azione · 150 m · concentrazione, fino a 10 minuti", "Crei due portali collegati (uno vicino a te, l'altro entro 150 m) che permettono il passaggio in entrambi i versi; puoi bloccarli."],
+"catena di fulmini":["Invoc.", "1 azione · 45 m · istantaneo", "Un bersaglio entro 45 m: TS Destrezza, 10d8 fulmine (metà se superato); poi archi su fino a 3 creature entro 9 m. +1 arco per ogni slot sopra il 6°."],
+"disintegrazione":["Trasm.", "1 azione · 18 m · istantaneo", "TS Destrezza o 10d6+40 forza; a 0 PF la creatura diventa polvere. Distrugge gli oggetti non magici. +3d6 per ogni slot sopra il 6°."],
+"morso dell'occhio":["Necro.", "1 azione · incantatore · concentrazione, fino a 1 minuto", "Per 1 minuto con un'azione scegli una creatura entro 18 m (TS Saggezza): addormentata, spaventata o malata, a tua scelta."],
+"carne in pietra":["Trasm.", "1 azione · 18 m · concentrazione, fino a 1 minuto", "TS Costituzione contro una creatura entro 18 m: dopo 3 fallimenti diventa pietra (1 minuto di concentrazione: permanente). Trattenuta nel frattempo."],
+"globo di invulnerabilità":["Abiur.", "1 azione · incantatore (raggio di 3 m) · concentrazione, fino a 1 minuto", "Sfera di 3 m di raggio: gli incantesimi di 5° livello o inferiore non la superano né hanno effetto al suo interno. +1 livello per ogni slot sopra il 6°."],
+"suggestione di massa":["Amm.", "1 azione · 18 m · 24 ore", "Fino a 12 creature: TS Saggezza, seguono una linea d'azione ragionevole per 24 ore (10 giorni con slot 7°, 30 con 8°, 1 anno con 9°)."],
+"spostare terreno":["Trasm.", "1 azione · 36 m · concentrazione, fino a 2 ore", "Rimodelli un'area di 12 m di lato (alzi, abbassi, crei fosse o muri); il terreno cambia lentamente e le modifiche restano."],
+"raggio di sole":["Invoc.", "1 azione · incantatore (linea di 18 m) · concentrazione, fino a 1 minuto", "Linea di 18 m larga 1,5 m: TS Costituzione, 6d8 radiosi e accecamento (metà danni e niente cecità se superato); luce intensa; puoi ripetere con un'azione."],
+"visione del vero":["Div.", "1 azione · contatto · 1 ora", "Una creatura toccata ottiene visione del vero (36 m) per 1 ora: vede nel buio, le creature invisibili, le illusioni, le forme originali e il Piano Etereo."],
+"palla di fuoco ritardata":["Invoc.", "1 azione · 45 m · concentrazione, fino a 1 minuto", "Sfera di fuoco che esplode alla fine della concentrazione o al contatto: TS Destrezza, 12d6 fuoco (+1d6 per ogni round di ritardo). +1d6 per ogni slot sopra il 7°."],
+"eterealità":["Trasm.", "1 azione · incantatore · fino a 8 ore", "Entri nel Piano Etereo, dove vedi il Piano Materiale come in una nebbia. Per 8 ore (con slot sopra il 7°, altre creature consenzienti entro 3 m)."],
+"dito della morte":["Necro.", "1 azione · 18 m · istantaneo", "TS Costituzione: 7d8+30 necrotici (metà se superato); chi muore risorge come zombi sotto il tuo controllo."],
+"tempesta di fuoco":["Invoc.", "1 azione · 45 m · istantaneo", "Fino a 10 cubi di 3 m: TS Destrezza, 7d10 fuoco (metà se superato); incendia la vegetazione."],
+"spostamento planare":["Evoc.", "1 azione · contatto · istantaneo", "Porti fino a 8 creature consenzienti (mano nella mano) in un altro piano, oppure bandisci una creatura con un attacco in mischia (TS Carisma)."],
+"spruzzo prismatico":["Invoc.", "1 azione · incantatore (cono di 18 m) · istantaneo", "Cono di 18 m: ogni creatura tira un d8 per il suo raggio colorato (10d6 di acido, fuoco, fulmine, veleno o freddo; trattenuta, accecata o due raggi)."],
+"gravità inversa":["Trasm.", "1 azione · 30 m · concentrazione, fino a 1 minuto", "Cilindro di 15 m di raggio e 30 m di altezza: creature e oggetti liberi cadono verso l'alto (TS Destrezza per afferrarsi); a fine durata ricadono."],
+"teletrasporto":["Evoc.", "1 azione · 3 m · istantaneo", "Tu e fino a 8 creature consenzienti (o un oggetto) andate in un luogo sullo stesso piano; la familiarità col luogo determina la precisione."],
+"dominare mostri":["Amm.", "1 azione · 18 m · concentrazione, fino a 1 ora", "Una creatura entro 18 m: TS Saggezza o la controlli telepaticamente. Con slot 9° dura 8 ore."],
+"terremoto":["Invoc.", "1 azione · 150 m · concentrazione, fino a 1 minuto", "Scossa in un cerchio di 30 m di raggio: terreno difficile, crepacci, edifici che crollano e creature a terra."],
+"nube incendiaria":["Evoc.", "1 azione · 45 m · concentrazione, fino a 1 minuto", "Sfera di 6 m di raggio di fumo e brace che si sposta di 3 m per round: TS Destrezza, 10d8 fuoco (metà se superato); area molto oscurata."],
+"parola del potere: stordire":["Amm.", "1 azione · 18 m · istantaneo", "Una creatura con 150 PF o meno è stordita (TS Costituzione a fine turno per terminare); oltre 150 PF non ha effetto."],
+"esplosione solare":["Invoc.", "1 azione · 45 m · istantaneo", "Sfera di 18 m di raggio: TS Costituzione, 12d6 radiosi e accecamento per 1 minuto (metà danni e niente cecità se superato); dissolve l'oscurità magica."],
+"portale":["Evoc.", "1 azione · 18 m · concentrazione, fino a 1 minuto", "Apri un portale verso un punto preciso di un altro piano entro 18 m; puoi anche nominare una creatura per farla passare."],
+"sciame di meteore":["Invoc.", "1 azione · 1,5 km · istantaneo", "Quattro meteore su punti diversi: TS Destrezza, 20d6 fuoco + 20d6 contundenti in sfera di 12 m (metà se superato)."],
+"parola del potere: uccidere":["Amm.", "1 azione · 18 m · istantaneo", "Una creatura con 100 PF o meno muore all'istante; oltre 100 PF non ha effetto."],
+"fermare il tempo":["Trasm.", "1 azione · incantatore · istantaneo", "Il tempo si ferma per tutti tranne te: ottieni 1d4+1 turni consecutivi. Termina se tocchi o colpisci altre creature."],
+"desiderio":["Evoc.", "1 azione · incantatore · istantaneo", "Duplica un incantesimo di 8° livello o inferiore senza condizioni, oppure un effetto più grande a discrezione del DM (con rischi)."],
+"scrittura illusoria":["Illus.", "1 minuto (rituale) · contatto · 10 giorni", "Scrivi un testo che solo le creature da te indicate possono leggere: per gli altri è illeggibile o sembra un altro testo, per 10 giorni."],
+"protezione dal bene e dal male":["Abiur.", "1 azione · contatto · concentrazione, fino a 10 minuti", "Una creatura toccata è protetta da aberrazioni, celestiali, elementali, folletti, immondi e non morti: svantaggio ai loro attacchi contro di lei, niente charme, paura o possessione da parte loro."],
+"servitore inosservato":["Evoc.", "1 azione (rituale) · 18 m · 1 ora", "Forza invisibile e senza mente (CA 10, 1 PF) che esegue compiti semplici entro 18 m; si muove di 4,5 m e non attacca."],
+"raggio di indebolimento":["Necro.", "1 azione · 18 m · concentrazione, fino a 1 minuto", "Attacco a distanza con incantesimo: il bersaglio infligge metà danni con le armi basate su Forza. TS Costituzione a fine turno per terminarlo."],
+"cerchio magico":["Abiur.", "1 minuto · 3 m · 1 ora", "Cilindro di 3 m di raggio e 6 m di altezza: un tipo di creatura a scelta (celestiali, elementali, folletti, immondi, non morti) non può entrarvi e ha svantaggio agli attacchi. +1 ora per ogni slot sopra il 3°."],
+"rimuovi maledizione":["Abiur.", "1 azione · contatto · istantaneo", "Tutte le maledizioni su una creatura o un oggetto toccato terminano; per un oggetto maledetto cade il legame con chi lo possiede."],
+"tocco vampirico":["Necro.", "1 azione · incantatore · concentrazione, fino a 1 minuto", "Attacco in mischia con incantesimo: 3d6 necrotici e recuperi metà dei danni inflitti; con un'azione ripeti l'attacco ogni turno. +1d6 per ogni slot sopra il 3°."],
+"terreno illusorio":["Illus.", "10 minuti · 90 m · 24 ore", "Fai sembrare un terreno di 45 m di lato un altro tipo di terreno per 24 ore. L'esame fisico o una prova di Indagare rivela l'inganno."],
+"contattare altro piano":["Div.", "1 minuto (rituale) · incantatore · 1 minuto", "Contatti un'entità di un altro piano e poni fino a 5 domande (risposte sì/no); TS Intelligenza CD 15: se fallisci subisci 6d6 psichici e follia fino a un riposo lungo."],
+"sogno":["Illus.", "1 minuto · speciale · 8 ore", "Una creatura a te nota entra in un sogno: ricevi o invii messaggi, oppure provochi un incubo (3d6 psichici e niente riposo)."],
+"scrutare":["Div.", "10 minuti · incantatore · concentrazione, fino a 10 minuti", "Spii una creatura sullo stesso piano (TS Saggezza, con modificatori per familiarità): vedi e senti attraverso un sensore invisibile per 10 minuti."],
+"evocare folletto":["Evoc.", "1 minuto · 27 m · concentrazione, fino a 1 ora", "Evochi una creatura folletto di GS massimo 6 entro 27 m: amichevole e obbediente; se la concentrazione cade, diventa ostile."],
+"creare non morti":["Necro.", "1 minuto · 3 m · istantaneo", "Rianimi fino a 3 ghoul da cadaveri entro 3 m: li comandi con azione bonus per 24 ore. Con slot più alti più ghoul o non morti più forti."],
+"gabbia di forza":["Invoc.", "1 azione · 30 m · 1 ora", "Gabbia o scatola invisibile di forza di 6 m: nessuno può entrare o uscire, immune ai danni; chi usa teletrasporto per uscire fa un TS Carisma."],
+"semipiano":["Evoc.", "1 azione · 18 m · 1 ora", "Crei una stanza di 9 m di lato in un altro piano, a cui si accede da una porta, per 1 ora."],
+"indebolimento mentale":["Amm.", "1 azione · 45 m · istantaneo", "TS Intelligenza: 4d6 psichici e Intelligenza e Carisma scendono a 1 finché non viene annullato (con Desiderio e simili); ripete il TS ogni 30 giorni."],
+"loquacità":["Trasm.", "1 azione · incantatore · 1 ora", "Per 1 ora i tiri di Carisma di 15 o meno contano 15 e la magia che giudica la verità non rileva le tue bugie."],
+"proiezione astrale":["Necro.", "1 ora · 3 m · speciale", "Il tuo corpo astrale viaggia nei piani (il corpo rimane in animazione sospesa); fino a 8 creature consenzienti possono accompagnarti."],
+"presagio":["Div.", "1 minuto · contatto · 8 ore", "Una creatura consenziente toccata per 8 ore non può essere sorpresa e ha vantaggio a tiri per colpire, prove e TS, mentre gli attacchi contro di lei hanno svantaggio."],
+"imprigionamento":["Abiur.", "1 minuto · 9 m · finché non viene dissolto", "Una creatura entro 9 m: TS Saggezza o viene immobilizzata (sepoltura, catene, ecc.) finché l'incantesimo non viene dissolto."],
+"vera metamorfosi":["Trasm.", "1 azione · 9 m · concentrazione, fino a 1 ora", "Trasformi una creatura (TS Saggezza) in un'altra creatura, o un oggetto in creatura o viceversa; dopo 1 ora di concentrazione diventa permanente."]});
+/* Componenti (V, S, M) per ogni incantesimo delle liste; chiave = nome italiano in minuscolo. */
+const SPCOMP={
+"spruzzo acido":"V, S",
+"tocco gelido":"V, S",
+"luci danzanti":"V, S, M (un frammento di fosforo, di legno wych o una lucciola)",
+"dardo di fuoco":"V, S",
+"luce":"V, M (una lucciola o del muschio fosforescente)",
+"mano magica":"V, S",
+"riparare":"V, S, M (due calamite)",
+"messaggio":"V, S, M (un piccolo pezzo di filo di rame)",
+"illusione minore":"S, M (un ciuffo di lana)",
+"spruzzo velenoso":"V, S",
+"prestidigitazione":"V, S",
+"raggio di gelo":"V, S",
+"stretta folgorante":"V, S",
+"colpo accurato":"S",
+"mani brucianti":"V, S",
+"charme su persone":"V, S",
+"spruzzo colorato":"V, S, M (un pizzico di polvere o sabbia di colore rosso, giallo e blu)",
+"comprensione dei linguaggi":"V, S, M (un pizzico di fuliggine e di sale)",
+"individuazione del magico":"V, S",
+"camuffare se stesso":"V, S",
+"ritirata veloce":"V, S",
+"falsa vita":"V, S, M (una piccola quantità di alcol o liquori distillati)",
+"caduta morbida":"V, M (una piccola piuma)",
+"nube di nebbia":"V, S",
+"saltare":"V, S, M (la zampa posteriore di una cavalletta)",
+"armatura magica":"V, S, M (un pezzo di cuoio trattato)",
+"dardo incantato":"V, S",
+"raggio di malattia":"V, S",
+"scudo":"V, S",
+"immagine silenziosa":"V, S, M (un ciuffo di lana)",
+"sonno":"V, S, M (un pizzico di sabbia finissima, petali di rosa o un grillo)",
+"onda tonante":"V, S",
+"dardo stregato":"V, S, M (un ramoscello di un albero colpito da un fulmine)",
+"alterare se stesso":"V, S",
+"cecità/sordità":"V",
+"offuscare":"V",
+"oscurità":"V, M (pelo di pipistrello e una goccia di pece o un pezzo di carbone)",
+"scurovisione":"V, S, M (un pizzico di carota essiccata o un'agata)",
+"individuazione dei pensieri":"V, S, M (una moneta di rame)",
+"potenziare caratteristica":"V, S, M (un ciuffo di pelliccia o una piuma strappata a una bestia)",
+"ingrandire/ridurre":"V, S, M (un pizzico di polvere di ferro)",
+"folata di vento":"V, S, M (un seme di legume)",
+"blocca persone":"V, S, M (un piccola sbarra di ferro)",
+"invisibilità":"V, S, M (un ciglio ricoperto da uno strato di resina)",
+"scassinare":"V",
+"levitazione":"V, S, M (un piccolo cappio di cuoio o un sottile cavo dorato piegato a forma di coppa con un lungo manico a un'estremità)",
+"immagine speculare":"V, S",
+"passo velato":"V",
+"raggio rovente":"V, S",
+"vedere invisibile":"V, S, M (un pizzico di talco e una spolverata di polvere d'argento)",
+"frantumare":"V, S, M (un frammento di mica)",
+"movimenti del ragno":"V, S, M (una goccia di bitume e un ragno)",
+"suggestione":"V, M (una lingua di serpente e un elemento a scelta tra un frammento di alveare e una goccia di olio dolce)",
+"ragnatela":"V, S, M (un frammento di ragnatela comune)",
+"intermittenza":"V, S",
+"chiaroveggenza":"V, S, M (un focus del valore di almeno 100 mo, a scelta tra un cornetto acustico incastonato di gemme o un occhio di vetro per la vista)",
+"controincantesimo":"S",
+"luce diurna":"V, S",
+"dissolvi magie":"V, S",
+"paura":"V, S, M (una piuma bianca o un cuore di pollo)",
+"palla di fuoco":"V, S, M (una pallina di guano di pipistrello e zolfo)",
+"volare":"V, S, M (la piuma dell'ala di un qualsiasi uccello)",
+"forma gassosa":"V, S, M (un frammento di garza e un filo di fumo)",
+"velocità":"V, S, M (una scaglia di radice di liquirizia)",
+"trama ipnotica":"S, M (un bastoncino d'incenso acceso o una fiala di cristallo piena di materiale fosforescente)",
+"fulmine":"V, S, M (un ciuffo di pelo e una verga d'ambra, di cristallo o di vetro)",
+"immagine maggiore":"V, S, M (un ciuffo di lana)",
+"protezione dall'energia":"V, S",
+"tempesta di nevischio":"V, S, M (un pizzico di polvere e qualche goccia d'acqua)",
+"lentezza":"V, S, M (una goccia di melassa)",
+"nube maleodorante":"V, S, M (un uovo marcio o alcune foglie di cavolo puzzola)",
+"lingue":"V, M (una piccola riproduzione in argilla di una ziggurat)",
+"respirare sott'acqua":"V, S, M (un piccolo giunco o una pagliuzza)",
+"camminare sull'acqua":"V, S, M (un pezzo di sughero)",
+"esilio":"V, S, M (un oggetto sgradito al bersaglio)",
+"inaridire":"V, S",
+"confusione":"V, S, M (tre gusci di noce)",
+"porta dimensionale":"V",
+"dominare bestie":"V, S",
+"invisibilità superiore":"V, S",
+"tempesta di ghiaccio":"V, S, M (un pizzico di polvere e qualche goccia d'acqua)",
+"metamorfosi":"V, S, M (il bozzolo di un bruco)",
+"pelle di pietra":"V, S, M (polvere di diamante del valore di 100 mo, che l'incantesimo consuma)",
+"muro di fuoco":"V, S, M (un frammento di fosforo)",
+"animare oggetti":"V, S",
+"nube mortale":"V, S",
+"cono di freddo":"V, S, M (un piccolo cono di cristallo o vetro)",
+"creazione":"V, S, M (un minuscolo frammento di materia dello stesso tipo dell'oggetto che l'incantatore desidera creare)",
+"dominare persone":"V, S",
+"blocca mostri":"V, S, M (un piccola sbarra di ferro)",
+"piaga di insetti":"V, S, M (qualche granello di zucchero, alcuni chicchi di grano e uno sbaffo di grasso)",
+"aspetto illusorio":"V, S",
+"telecinesi":"V, S",
+"cerchio di teletrasporto":"V, M (gessetti e inchiostri rari infusi di gemme preziose del valore di 50 mo, che l'incantesimo consuma)",
+"muro di pietra":"V, S, M (un piccolo blocco di granito)",
+"portale arcano":"V, S, M (un pezzo di vetro cristallino, un frammento di metallo)",
+"catena di fulmini":"V, S, M (un ciuffo di pelliccia; un frammento d'ambra, di vetro o di una verga di cristallo e tre spilli d'argento)",
+"cerchio di morte":"V, S, M (polvere ricavata da una perla nera, del valore di almeno 500 mo)",
+"disintegrazione":"V, S, M (una calamita e un pizzico di polvere)",
+"morso dell'occhio":"V, S",
+"carne in pietra":"V, S, M (un pizzico di calce, acqua e terra)",
+"globo di invulnerabilità":"V, S, M (una perla di vetro o cristallo che si frantuma al termine dell'incantesimo)",
+"suggestione di massa":"V, M (una lingua di serpente e un elemento a scelta tra un frammento di alveare e una goccia di olio dolce)",
+"spostare terreno":"V, S, M (una lama di ferro e un sacchetto contenente un misto di terre: argilla, terriccio e sabbia)",
+"raggio di sole":"V, S, M (una lente d'ingrandimento e una goccia di nafta)",
+"visione del vero":"V, S, M (un unguento per gli occhi del costo di 25 mo, realizzato con polvere di funghi, zafferano e grasso, che l'incantesimo consuma)",
+"palla di fuoco ritardata":"V, S, M (una pallina di guano di pipistrello e zolfo)",
+"eterealità":"V, S",
+"dito della morte":"V, S",
+"tempesta di fuoco":"V, S",
+"spostamento planare":"V, S, M (una verga di metallo biforcuta del valore di almeno 250 mo, in sintonia con un particolare piano di esistenza)",
+"spruzzo prismatico":"V, S",
+"gravità inversa":"V, S, M (una calamita e limatura di ferro)",
+"teletrasporto":"V",
+"dominare mostri":"V, S",
+"terremoto":"V, S, M (un pizzico di terriccio, un frammento di roccia e un pezzo d'argilla)",
+"nube incendiaria":"V, S",
+"parola del potere: stordire":"V",
+"esplosione solare":"V, S, M (fuoco e un frammento di pietra del sole)",
+"portale":"V, S, M (un diamante del valore di almeno 5.000 mo)",
+"sciame di meteore":"V, S",
+"parola del potere: uccidere":"V",
+"fermare il tempo":"V",
+"desiderio":"V",
+"deflagrazione occulta":"V, S",
+"intimorire infernale":"V, S",
+"scrittura illusoria":"S, M (inchiostro a base di piombo del valore di almeno 10 mo, che l'incantesimo consuma)",
+"protezione dal bene e dal male":"V, S, M (acqua santa o polvere d'argento e ferro, che l'incantesimo consuma)",
+"servitore inosservato":"V, S, M (un pezzo di spago e un pezzo di legno)",
+"raggio di indebolimento":"V, S",
+"cerchio magico":"V, S, M (acqua santa o polvere d'argento e di ferro del valore di almeno 100 mo, che l'incantesimo consuma)",
+"rimuovi maledizione":"V, S",
+"tocco vampirico":"V, S",
+"terreno illusorio":"V, S, M (una pietra, un rametto e un frammento di un vegetale florido)",
+"contattare altro piano":"V",
+"sogno":"V, S, M (una manciata di sabbia, una goccia d'inchiostro e un penna strappata a un uccello addormentato)",
+"scrutare":"V, S, M (un focus del valore di almeno 1.000 mo, come una sfera di cristallo, uno specchio d'argento o un bacile pieno di acqua santa)",
+"evocare folletto":"V, S",
+"creare non morti":"V, S, M (un vaso d'argilla colmo di terra raccolta in un cimitero, un vaso d'argilla colmo d'acqua salmastra e una pietra onice nera del valore di 150 mo per ogni cadavere)",
+"gabbia di forza":"V, S, M (polvere di rubino del valore di 1.500 mo)",
+"semipiano":"S",
+"indebolimento mentale":"V, S, M (una manciata di argilla, cristallo, vetro o sfere di minerali)",
+"loquacità":"V",
+"proiezione astrale":"V, S, M (per ogni creatura influenzata da questo incantesimo, l'incantatore deve fornire un giacinto del valore di almeno 1.000 mo e un lingotto d'argento finemente decorato del valore di almeno 100 mo, che l'incantesimo consuma)",
+"presagio":"V, S, M (una piuma di colibrì)",
+"imprigionamento":"V, S, M (un ritratto su pergamena o una statuetta intagliata con le fattezze del bersaglio e una componente speciale che varia in base alla versione dell'incantesimo scelta, del valore di almeno 500 mo per ogni Dado Vita del bersaglio)",
+"vera metamorfosi":"V, S, M (una goccia di mercurio, una piccola quantità di resina e uno sbuffo di fumo)"
+};
+
 const EXTRA_SPELLS=[
 {name:"Deflagrazione occulta",level:0,cls:"Warlock",notes:""},
 {name:"Interdizione alle lame",level:0,cls:"Warlock",notes:""},
@@ -1960,6 +2238,12 @@ function atkCatalog(){const used=new Set(S.attacks.map(a=>String(a.name||'').toL
 function summCatalog(){return`<div class="box noprint" style="margin-top:6px"><div class="mini">Schede dell'SRD 5.1 (riassunti propri) e quelle attuali di Alastor. Toccane una per aggiungerla; per toglierla usa ✕ sulla scheda: dal catalogo la riprendi quando vuoi.</div>${SUMM_GROUPS.map(([g,t])=>`<div class="mini" style="margin-top:6px"><b>${t}</b></div><div class="row" style="flex-wrap:wrap;gap:4px;margin-top:2px">${SUMM_CAT.map((c,i)=>[c,i]).filter(([c])=>c.g===g).map(([c,i])=>{const n=S.summons.filter(m=>m.name===(c.def||c.name)&&(c.def||m.src===c.src)).length;return`<button class="b alt sm" data-act="summadd" data-k="${i}" title="${esc(c.src||'')}">${esc(c.label||c.name||c.def)}${n?' ✓'+(n>1?n:''):''}</button>`}).join('')}</div>`).join('')}</div>`}
 
 const spInfo=n=>SPELLINFO[String(n||'').trim().toLowerCase()];
+/* Filtri della lista incantesimi in Guida: rituale, concentrazione, tempo di lancio (a=azione, b=azione bonus, r=reazione, l=più lungo). Si ricavano dalla scheda (SPELLINFO). */
+function spTraits(n){const x=spInfo(n);if(!x)return{};const c=String(x[1]).split(' · ')[0];return{rit:/\(rituale\)/i.test(c),conc:/concentrazione/i.test(x[1]),t:/^1 azione bonus/i.test(c)?'b':/^1 azione/i.test(c)?'a':/^1 reazione/i.test(c)?'r':'l'}}
+function spF(){return ui.spF||(ui.spF={rit:false,conc:false,t:[]})}
+function spFOn(k){const f=spF();return k==='rit'?f.rit:k==='conc'?f.conc:f.t.includes(k.slice(2))}
+function spFAny(){const f=spF();return f.rit||f.conc||f.t.length>0}
+function spFMatch(n){const f=spF();if(!spFAny())return true;const t=spTraits(n);if(f.rit&&!t.rit)return false;if(f.conc&&!t.conc)return false;if(f.t.length&&!f.t.includes(t.t))return false;return true}
 const SRC_CATS=['featW','featS','race','talent','invoc','meta','spell'];
 function srcB(n,cat){for(const c of (cat?[cat]:SRC_CATS)){const f=fonte(c,String(n||'').trim());if(f){const lb=f.t==='srd'?'SRD '+f.ref:f.t==='homebrew'?'Homebrew':(f.ref||SRC_LABEL[f.t]);return `<span class="src s-${f.t}" title="${esc(fonteTxt(c,String(n).trim()))}">${esc(lb)}${f.chk?'?':''}</span>`}}return''}
 function enT(n){const e=TITLE_EN[n];return e&&e!==n?`<i class="en">${esc(e)}</i>`:''}
@@ -2014,11 +2298,12 @@ function viewGuida(){if(isSimple())ui.editRef=false;const tabs=[['S','Stregone']
   if(c==='W')h+=`<h3>Patrono Immondo: incantesimi aggiuntivi</h3><div class="mini">Si aggiungono alla lista tra cui scegliere (nomi, dal manuale del giocatore):</div>`+FIEND_SPELLS.map(x=>`<span class="chip">${x[0]}: ${x[1]}</span>`).join('');
   if(c==='S')h+=`<div class="box note" style="margin-top:8px"><b>Punti stregoneria e slot:</b> converti slot→punti (1 punto per livello dello slot) o punti→slot (1°: 2 punti, 2°: 3, 3°: 5, 4°: 6, 5°: 7). Nessuno slot oltre il 5° si crea.</div>`}
  else if(ui.ref==='sp'){const mine=new Set(S.spells.map(s=>s.name.toLowerCase()));
-  h+=`<div class="row noprint" style="margin:6px 0"><input id="flt" placeholder="Filtra per nome (italiano o inglese)…" style="max-width:340px"><label class="w0"><input type="checkbox" id="onlyMine" ${ui.onlyMine?'checked':''}> Solo accessibili ora</label></div><div class="mini">Rosso = già nella tua lista. Sfumato = non ancora accessibile col livello attuale. Incantesimi non presenti nel SRD (es. Armatura di Agathys) si aggiungono a mano nella scheda.</div>`;
+  h+=`<div class="row noprint" style="margin:6px 0"><input id="flt" value="${esc(ui.spQ||'')}" placeholder="Filtra per nome (italiano o inglese)…" style="max-width:340px"><label class="w0"><input type="checkbox" id="onlyMine" ${ui.onlyMine?'checked':''}> Solo accessibili ora</label></div>
+  <div class="fchips noprint">${[['rit','Rituale'],['conc','Concentrazione'],['t:a','Azione'],['t:b','Azione bonus'],['t:r','Reazione'],['t:l','Più lungo']].map(([k,l])=>`<button type="button" data-act="spf" data-k="${k}" class="fchip${spFOn(k)?' on':''}" aria-pressed="${spFOn(k)?'true':'false'}">${l}</button>`).join('')}${spFAny()?`<button type="button" data-act="spf" data-k="off" class="fchip clr">Azzera</button>`:''}</div><div class="mini">Rosso = già nella tua lista. Sfumato = non ancora accessibile col livello attuale. Tocca un incantesimo per leggerne la scheda. Gli incantesimi non SRD (es. Armatura di Agathys) si aggiungono a mano nella scheda.</div>`;
   ['S','W'].forEach(cl=>{const c=cur();const acc=lv=>{if(lv===0)return true;if(cl==='S')return c.S>0&&c.sl[lv-1]>0;return(c.W>0&&lv<=c.pl)||c.arc.includes(lv)};
    h+=`<h2>${cl==='S'?'Lista Stregone':'Lista Warlock'}</h2>`;
-   for(let lv=0;lv<=9;lv++){const chips=SP[cl][lv].filter(x=>!ui.onlyMine||acc(lv)).map(x=>`<span${spInfo(x[0])?` data-act="spsel" data-k="${esc(x[0].toLowerCase())}"`:''} class="chip${spInfo(x[0])?' hasi':''}${ui.spSel===x[0].toLowerCase()?' sel':''}${mine.has(x[0].toLowerCase())||mine.has(x[1].toLowerCase())?' known':''}${acc(lv)?'':' dim'}" data-name="${esc((x[0]+' '+x[1]).toLowerCase())}" title="${esc(x[1])}">${esc(x[0])}</span>`).join('');
-    if(chips)h+=`<h3>${lv===0?'Trucchetti':ORD[lv]+' livello'}${cl==='W'&&lv>=6?' <span class="tag d">Arcanum mistico</span>':''}</h3><div>${chips}</div>`}});const si=ui.spSel?spInfo(ui.spSel):null;if(si)h+=`<div class="spcall" style="bottom:${isSimple()?72:8}px"><button class="b alt sm" data-act="spsel" data-k="${esc(ui.spSel)}" style="float:right" aria-label="Chiudi">✕</button><b>${esc(ui.spSel.replace(/^./,c=>c.toUpperCase()))}</b><div class="mini">${esc(si[0])} · ${esc(si[1])}</div><div>${esc(si[2])}</div></div>`}
+   for(let lv=0;lv<=9;lv++){const chips=SP[cl][lv].filter(x=>(!ui.onlyMine||acc(lv))&&spFMatch(x[0])).map(x=>`<span${spInfo(x[0])?` data-act="spsel" data-k="${esc(x[0].toLowerCase())}"`:''} class="chip${spInfo(x[0])?' hasi':''}${ui.spSel===x[0].toLowerCase()?' sel':''}${mine.has(x[0].toLowerCase())||mine.has(x[1].toLowerCase())?' known':''}${acc(lv)?'':' dim'}" data-name="${esc((x[0]+' '+x[1]).toLowerCase())}"${ui.spQ&&!(x[0]+' '+x[1]).toLowerCase().includes(ui.spQ)?' style="display:none"':''} title="${esc(x[1])}">${esc(x[0])}</span>`).join('');
+    if(chips)h+=`<h3>${lv===0?'Trucchetti':ORD[lv]+' livello'}${cl==='W'&&lv>=6?' <span class="tag d">Arcanum mistico</span>':''}</h3><div>${chips}</div>`}});const si=ui.spSel?spInfo(ui.spSel):null;if(si){const tr=spTraits(ui.spSel),cp=SPCOMP[ui.spSel];h+=`<div class="spcall" style="bottom:${isSimple()?72:8}px"><button class="b alt sm" data-act="spsel" data-k="${esc(ui.spSel)}" style="float:right" aria-label="Chiudi">✕</button><b>${esc(ui.spSel.replace(/^./,c=>c.toUpperCase()))}</b>${spMeta(ui.spSel)}<div class="mini"><b>${esc(si[0])}</b>${tr.rit?' · <b>rituale</b>':''}${tr.conc?' · <b>concentrazione</b>':''}<br>${esc(si[1])}</div>${cp?`<div class="mini">Componenti: ${esc(cp)}</div>`:''}<div>${esc(si[2])}</div></div>`}}
  else if(ui.ref==='inv'){h+=`<h2>Suppliche occulte</h2>`+table(['Supplica','Requisiti','Effetto in breve'],INVOCS.map(x=>`<tr>${td('Supplica','<b>'+esc(x[0])+'</b> '+srcB(x[0],'invoc'))}${td('Requisiti',esc(x[1]))}${td('Effetto',esc(x[2]))}</tr>`))+
   `<h2>Metamagia</h2>`+table(['Opzione','Costo (PS)','Tempo di lancio','Effetto in breve'],META.map(x=>`<tr>${td('Opzione','<b>'+esc(x[0])+'</b> '+srcB(x[0],'meta'))}${td('Costo',esc(x[1]))}${td('Tempo di lancio',esc(x[3]))}${td('Effetto',esc(x[2]))}</tr>`))}
  else{
@@ -2037,6 +2322,7 @@ function viewGuida(){if(isSimple())ui.editRef=false;const tabs=[['S','Stregone']
   <div class="box"><h3>Fonte di magia</h3><div class="feat">Incantesimi flessibili permette di spendere slot per ottenere punti stregoneria e viceversa. Secondo i chiarimenti ufficiali puoi convertire anche gli slot del Patto; gli slot che crei sono normali slot da stregone. Se il DM ha dubbi, concordalo con lui.</div></div>
   <div class="box"><h3>Competenza e dadi vita</h3><div class="feat">Il bonus di competenza dipende dal livello totale. I dadi vita sono d8 per il warlock e d6 per lo stregone.</div><div class="feat">Un aumento di punteggi o un talento arriva ai livelli di classe 4, 8, 12, 16 e 19 per ciascuna classe, non al livello totale.</div></div>
   <div class="box"><h3>Compromessi da ricordare</h3><div class="feat">Gli Arcanum mistici (6°–9°) richiedono Warlock 11, 13, 15 e 17. Slot di livello 6°+ da stregone richiedono Stregone 11+. Deflagrazione occulta guadagna raggi al livello totale 5, 11 e 17.</div></div></div>`}
+ h+=`<div class="mini noprint" style="margin-top:14px">Questo lavoro include materiale tratto dal System Reference Document 5.1 («SRD 5.1») di Wizards of the Coast LLC, disponibile su https://dnd.wizards.com/it/resources/systems-reference-document. L'SRD 5.1 è concesso in licenza ai sensi della licenza Creative Commons Attribuzione 4.0 Internazionale (https://creativecommons.org/licenses/by/4.0/legalcode.it).</div>`;
  return h}
 
 
@@ -2226,7 +2512,7 @@ function applyInput(el){const p=el.dataset.b;let v;
  if(el.dataset.num&&v===''&&!/skillBonus/.test(p))v=0;setP(p,v);if(/^items\.\d+\.name$/.test(p)){const nit=S.items[+p.split('.')[1]];if(nit)S.resources.forEach(r=>{if(r.item===nit.id)r.name=v})}save()}
 document.addEventListener('input',e=>{const el=e.target;
  if(el.id==='bgAl'||el.id==='bgAl2'){bgAlpha=el.value/100;try{storeSet(AKEY,bgAlpha)}catch(x){}applyAlpha();$$('.bgal').forEach(s=>{if(s!==el)s.value=el.value});return}
- if(el.id==='flt'){const q=el.value.toLowerCase();$$('.chip[data-name]').forEach(c=>c.style.display=c.dataset.name.includes(q)?'':'none');return}
+ if(el.id==='flt'){const q=el.value.toLowerCase();ui.spQ=q;$$('.chip[data-name]').forEach(c=>c.style.display=c.dataset.name.includes(q)?'':'none');return}
  if(el.dataset&&el.dataset.b){applyInput(el);if(!el.dataset.rr)derived()}});
 document.addEventListener('change',e=>{const el=e.target;
  if(el.id==='imp'){importJson(el.files[0]);return}
@@ -2254,6 +2540,7 @@ document.addEventListener('click',e=>{if(calloutFor&&!e.target.closest('#callout
  else if(a==='scen'){S.scenSel=k;save();render()}
  else if(a==='ref'){ui.ref=k;render()}
  else if(a==='resf'){ui.resF=k;render()}
+ else if(a==='spf'){const f=spF();if(k==='off'){f.rit=false;f.conc=false;f.t=[]}else if(k==='rit')f.rit=!f.rit;else if(k==='conc')f.conc=!f.conc;else{const t=k.slice(2);f.t=f.t.includes(t)?f.t.filter(y=>y!==t):f.t.concat(t)}render()}
  else if(a==='spsel'){ui.spSel=ui.spSel===k?'':k;render()}
  else if(a==='ordsep'){const o=S.ord=S.ord||{sep:false,d:[],m:[]};if(!o.sep){const l=ordList('d');o.d=l.slice();o.m=l.slice();o.sep=true;ui.ordTab=ordMode()}else{o.sep=false;o.d=ordList(ui.ordTab||ordMode())}save();render()}
  else if(a==='ordtab'){ui.ordTab=k;render()}
@@ -2660,7 +2947,7 @@ function chipify(h){const W=/^(Suppliche|Evocazioni)/,S=/^Metamagia/;
   const chip=k==='W'?'<span class="cp cw">War</span>':k==='S'?'<span class="cp cs">Str</span>':'<span class="cp cw">War</span><span class="cp cs">Str</span>';
   return'<div class="pt">'+t+'<span class="cps">'+chip+'</span></div>'})}
 </script>
-<script id="appver-js">window.APP_VERSION='2027.01.02-1820 beta'</script><script>(function(){var V=window.APP_VERSION;
+<script id="appver-js">window.APP_VERSION='2027.01.02-1900 beta'</script><script>(function(){var V=window.APP_VERSION;
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',function(){navigator.serviceWorker.register('sw.js')});
 // barra fissa in alto quando c'è una versione più recente
 function bar(){if(document.getElementById('updbar'))return;var d=document.createElement('div');d.id='updbar';d.setAttribute('style','position:fixed;top:0;left:0;right:0;z-index:99999;background:#5b3a8c;color:#fff;padding:10px 12px;display:flex;gap:10px;align-items:center;justify-content:center;font:600 15px system-ui;box-shadow:0 2px 8px #0008;padding-top:max(10px,env(safe-area-inset-top))');d.innerHTML='<span>Nuova versione disponibile</span><button style="font:inherit;padding:6px 14px;border-radius:8px;border:0;background:#fff;color:#2a1450">Ricarica</button>';d.querySelector('button').onclick=function(){location.reload()};document.body.appendChild(d)}

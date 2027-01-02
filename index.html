@@ -695,7 +695,7 @@ const SCHEMA_FROZEN={"EXTRA_RES":[{"name":"Magia drow: Luminescenza","type":"raz
    una sola volta, nel passo 13. Il passo 17 assegna gli id stabili. */
 (function(){
 const F=SCHEMA_FROZEN;
-const CURRENT=23;
+const CURRENT=24;
 const clone=o=>JSON.parse(JSON.stringify(o));
 function swapHadar(o){const sp=o.spells||[];const i=sp.findIndex(s=>/^Braccia di Hadar$/i.test(s.name)&&s.cls==="Warlock");if(i<0||sp.some(s=>/^Trama ipnotica$/i.test(s.name)))return false;sp[i]={name:"Trama ipnotica",level:3,cls:"Warlock",notes:"Concentrazione; sostituisce Braccia di Hadar al liv. 11"};(o.history||[]).forEach(e=>{if(Number(e.lv)===11&&!/Trama ipnotica/.test(e.ch||""))e.ch=(e.ch||"")+" Sostituito Braccia di Hadar con Trama ipnotica (3°)."});return true}
 function applyL11(o){if(!o.levels||o.levels.warlock!==5||o.levels.sorcerer!==5||(o.history||[]).some(e=>Number(e.lv)===11))return;
@@ -766,6 +766,7 @@ const STEPS=[
   // solo se il valore scritto coincide con quello calcolato: un valore diverso (scritto a mano dall'utente) resta manuale
   if(String(a.hit||'').trim().replace('−','-')===txt)a.calc=Object.assign({},c)})}}
 ,{to:23,run(o){const M=[[/^Deflagrazione occulta/i,'Forza: danno magico puro, non dipende dall\'arma.','Gittata 36 m (120 ft), un bersaglio per raggio.'],[/^Pugnale$/i,'Perforanti: colpi di punta. Usato in mischia o lanciato.','Mischia 1,5 m; lanciato 6 m normale / 18 m massima (20/60 ft).'],[/^Scimitarra ruidium/i,'Taglio: colpi di lama.','Solo mischia: portata 1,5 m.']];(o.attacks||[]).forEach(a=>{if(!a)return;const m=M.find(x=>x[0].test(String(a.name||'').trim()));if(a.dt==null)a.dt=m?m[1]:'';if(a.rg==null)a.rg=m?m[2]:''})}}
+,{to:24,run(o){o.items=o.items||[];if(!o.items.some(i=>i&&/^Arco corto/i.test(i.name||'')))o.items.push({id:'i'+Math.random().toString(36).slice(2,9),name:'Arco corto',req:false,att:false,where:'Zaino',notes:'',lore:''})}}
 ];
 
 /* L'esportazione JSON aggiunge una busta meta {appVersion, exportedAt}: non fa parte dello stato, migrate() la scarta. */
@@ -1485,6 +1486,34 @@ Object.assign(_sc('Zombie','Zombie',8,22,'6 m',[13,6,16,3,6,5],'Scurovisione 18 
 {def:'Xoras (gufo)',g:'def'}
 ];
 
+/* Catalogo delle armi per «+ Attacco». Fonte: SRD 5.1, riassunti propri; distanze convertite in metri (5 ft = 1,5 m).
+   p = competenza di Alastor (armi semplici del Warlock + stocco, spada corta, balestra a mano del drow). f = finezza. r = a distanza.
+   l = lancio [normale, massima] in m; g = gittata [normale, massima] in m. */
+const WEAPON_SRC='srd:5.1';
+const WEAPONS=[
+{n:'Bastone ferrato',en:'Quarterstaff',d:'1d6',t:'contundenti',p:1,pr:'versatile 1d8'},
+{n:'Pugnale',en:'Dagger',d:'1d4',t:'perforanti',p:1,f:1,l:[6,18],pr:'finezza, leggera, lancio'},
+{n:'Randello',en:'Club',d:'1d4',t:'contundenti',p:1,pr:'leggera'},
+{n:'Giavellotto',en:'Javelin',d:'1d6',t:'perforanti',p:1,l:[9,36],pr:'lancio'},
+{n:'Ascia',en:'Handaxe',d:'1d6',t:'taglio',p:1,l:[6,18],pr:'leggera, lancio'},
+{n:'Mazza',en:'Mace',d:'1d6',t:'contundenti',p:1,pr:''},
+{n:'Lancia',en:'Spear',d:'1d6',t:'perforanti',p:1,l:[6,18],pr:'lancio, versatile 1d8'},
+{n:'Falcetto',en:'Sickle',d:'1d4',t:'taglio',p:1,pr:'leggera'},
+{n:'Martello leggero',en:'Light hammer',d:'1d4',t:'contundenti',p:1,l:[6,18],pr:'leggera, lancio'},
+{n:'Arco corto',en:'Shortbow',d:'1d6',t:'perforanti',p:1,r:1,g:[24,96],pr:'munizioni, a due mani'},
+{n:'Balestra leggera',en:'Light crossbow',d:'1d8',t:'perforanti',p:1,r:1,g:[24,96],pr:'munizioni, ricarica, a due mani'},
+{n:'Fionda',en:'Sling',d:'1d4',t:'contundenti',p:1,r:1,g:[9,36],pr:'munizioni'},
+{n:'Dardo',en:'Dart',d:'1d4',t:'perforanti',p:1,f:1,r:1,g:[6,18],pr:'finezza, lancio'},
+{n:'Stocco',en:'Rapier',d:'1d8',t:'perforanti',p:1,f:1,pr:'finezza (addestramento drow)'},
+{n:'Spada corta',en:'Shortsword',d:'1d6',t:'perforanti',p:1,f:1,pr:'finezza, leggera (addestramento drow)'},
+{n:'Balestra a mano',en:'Hand crossbow',d:'1d6',t:'perforanti',p:1,r:1,g:[9,36],pr:'munizioni, leggera, ricarica (addestramento drow)'},
+{n:'Scimitarra',en:'Scimitar',d:'1d6',t:'taglio',p:0,f:1,pr:'finezza, leggera (arma da guerra: senza competenza)'}
+];
+const WEAPON_TYPE={contundenti:'Contundenti: colpi che schiacciano.',perforanti:'Perforanti: colpi di punta.',taglio:'Taglio: colpi di lama.'};
+const fmtM=v=>String(v).replace('.',',');
+function weaponRange(w){const o=[];if(!w.r)o.push('mischia 1,5 m');if(w.l)o.push('lanciata '+fmtM(w.l[0])+' m normale / '+fmtM(w.l[1])+' m massima');if(w.g)o.push('gittata '+fmtM(w.g[0])+' m normale / '+fmtM(w.g[1])+' m massima');const s=o.join('; ');return s.charAt(0).toUpperCase()+s.slice(1)}
+function weaponFor(name){const n=String(name||'').toLowerCase();let b=null;WEAPONS.forEach(w=>{if(n.indexOf(w.n.toLowerCase())===0&&(!b||w.n.length>b.n.length))b=w});return b}
+
 const EXTRA_SPELLS=[
 {name:"Deflagrazione occulta",level:0,cls:"Warlock",notes:""},
 {name:"Interdizione alle lame",level:0,cls:"Warlock",notes:""},
@@ -1591,7 +1620,8 @@ items:[
 {name:"Medaglione della Tartaruga",req:false,att:false,where:"",notes:"+5 CA per 1 round."},
 {name:"Scimitarra ruidium",req:false,att:false,where:"Zaino",notes:""},
 {name:"Borsa conservante",req:false,att:false,where:"",notes:""},
-{name:"Sfera elastica di Otiluke",req:false,att:false,where:"Zaino",notes:""}],
+{name:"Sfera elastica di Otiluke",req:false,att:false,where:"Zaino",notes:""},
+{name:"Arco corto",req:false,att:false,where:"Zaino",notes:""}],
 summons:[
 {name:"Elementale della sabbia",src:"Bastone dell'Eterna Notte · Evoca elementale della sabbia (4 cariche)",item:"bastone",ac:17,hp:126,hpMax:126,speed:"9 m, scavare 9 m",ab:{str:20,dex:8,con:20,int:5,wis:10,cha:5},defs:"Segue le regole dell'Elementale della terra (SRD): Grande, neutrale, GS 5. Vulnerabilità: tuono. Resistenze: contundente, perforante e tagliente da attacchi non magici. Immunità: veleno; avvelenato, indebolimento, paralizzato, pietrificato, privo di sensi.",senses:"Percezione tellurica 18 m, scurovisione 18 m, Percezione passiva 10. Linguaggi: Terran.",traits:"Mostro da assedio: danni doppi a oggetti e strutture. Scivolare nella terra: scava terra e pietra non magiche e non lavorate senza disturbarle.",actions:"Multiattacco: due attacchi di Schianto. Schianto: mischia +8, portata 3 m, 14 (2d8+5) contundenti.",notes:"Scheda: statistiche dell'Elementale della terra dell'SRD (qui lo chiami sempre Elementale della sabbia; CA, PF e attacchi verificati). Durata e controllo come Evoca elementale (SRD 5.1, confermato da Oreste il 29/12): concentrazione fino a 1 ora; è amichevole, tira l'iniziativa e obbedisce ai tuoi comandi verbali senza azione; senza comandi si difende. Scompare a 0 PF. Se la concentrazione viene meno NON scompare: perdi il controllo, diventa ostile verso di te e i tuoi compagni e non puoi congedarlo; scompare 1 ora dopo l'evocazione."},
 {name:"Zombie",src:"Fischietto «Evocatore Notturno» · 1 a settimana, da un cadavere (zombie o scheletro)",item:"evocatore",ac:8,hp:22,hpMax:22,speed:"6 m",ab:{str:13,dex:6,con:16,int:3,wis:6,cha:5},defs:"Immunità: veleno; avvelenato. TS Saggezza +0.",senses:"Scurovisione 18 m, Percezione passiva 8. Comprende le lingue conosciute in vita ma non parla.",traits:"Natura non morta: non ha bisogno di aria, cibo, bevande o sonno. Tempra dei non morti: se il danno lo porta a 0 PF, TS Costituzione CD 5 + danno subito (non per danno radiante o colpo critico); se riesce scende a 1 PF.",actions:"Schianto: mischia +3, 1d6+1 contundenti.",notes:""},
@@ -1856,7 +1886,7 @@ function viewScheda(){const c=cur();
  const sk=SKILLS.map(([k,n,a])=>`<div class="sk">${Sel('skills.'+k,[[0,'—'],[1,'Comp'],[2,'Maestria']],{num:1})}<span class="vv"><b data-calc="skill:${k}"></b></span><span>${n} <small class="mini">(${a.toUpperCase()})</small></span><input type="number" data-b="skillBonus.${k}" data-num="1" placeholder="±" inputmode="numeric" value="${esc(S.skillBonus[k]||'')}"></div>`).join('');
  const abil=`<div class="grid g6">${ab}</div><div class="box" style="margin-top:10px"><h3>Abilità</h3><div class="grid g2" style="gap:0 20px">${sk}</div><div class="mini">Colonna di destra: bonus extra. Comp = competenza, Maestria = doppia competenza.</div></div>`;
  // attacchi
- const atk=`${table(['Attacco','N. per round','Tiro','Danno','Tipo di danno','Distanze','Note',''],S.attacks.map((a,i)=>`<tr>${td('Attacco',`<input data-b="attacks.${i}.name" value="${esc(a.name)}">`)}${td('N. per round',a.auto==='beams'?'<b><span data-calc="beams"></span> raggi</b>':`<input data-b="attacks.${i}.n" value="${esc(a.n)}" style="width:56px" title="Numero di attacchi per round">`)}${td('Tiro',a.calc?`<b data-calc="hit:${i}"></b> <button class="b alt sm noprint" data-act="hitman" data-k="${i}" title="Passa al valore scritto a mano">✎</button>`:`<input data-b="attacks.${i}.hit" value="${esc(a.hit)}" style="width:70px">`)}${td('Danno',`<input data-b="attacks.${i}.dmg" value="${esc(a.dmg)}">`)}${td('Tipo di danno',`<input data-b="attacks.${i}.dt" value="${esc(a.dt||'')}" title="Tipo di danno con breve spiegazione">`)}${td('Distanze',`<input data-b="attacks.${i}.rg" value="${esc(a.rg||'')}" title="Portata in mischia, gittata normale/massima">`)}${td('Note',`<input data-b="attacks.${i}.notes" value="${esc(a.notes)}">`)}${td('',`<button class="x" data-act="del" data-k="attacks:${i}">✕</button>`)}</tr>`))}<button class="b alt sm noprint" data-act="add" data-k="attacks">+ Attacco</button>`;
+ const atk=`${table(['Attacco','N. per round','Tiro','Danno','Tipo di danno','Distanze','Note',''],S.attacks.map((a,i)=>`<tr>${td('Attacco',`<input data-b="attacks.${i}.name" value="${esc(a.name)}">`)}${td('N. per round',a.auto==='beams'?'<b><span data-calc="beams"></span> raggi</b>':`<input data-b="attacks.${i}.n" value="${esc(a.n)}" style="width:56px" title="Numero di attacchi per round">`)}${td('Tiro',a.calc?`<b data-calc="hit:${i}"></b> <button class="b alt sm noprint" data-act="hitman" data-k="${i}" title="Passa al valore scritto a mano">✎</button>`:`<input data-b="attacks.${i}.hit" value="${esc(a.hit)}" style="width:70px">`)}${td('Danno',`<input data-b="attacks.${i}.dmg" value="${esc(a.dmg)}">`)}${td('Tipo di danno',`<input data-b="attacks.${i}.dt" value="${esc(a.dt||'')}" title="Tipo di danno con breve spiegazione">`)}${td('Distanze',`<input data-b="attacks.${i}.rg" value="${esc(a.rg||'')}" title="Portata in mischia, gittata normale/massima">`)}${td('Note',`<input data-b="attacks.${i}.notes" value="${esc(a.notes)}">`)}${td('',`<button class="x" data-act="del" data-k="attacks:${i}">✕</button>`)}</tr>`))}<button class="b alt sm noprint" data-act="atkcat">+ Attacco</button>${ui.atkCat?atkCatalog():''}`;
  // incantesimi
  const SCH=n=>{const x=spInfo(n);return x?x[0]:''};
  const SPCOLS=7;let lastLv=-1;
@@ -1920,6 +1950,7 @@ function viewSummons(){const ps=ui.printState;
   <div class="grid g6 sm-ab" style="gap:4px">${abl}</div>
   ${[['defs','Difese',2],['senses','Sensi e linguaggi',2],['traits','Tratti',4],['actions','Azioni',3],['notes','Note',2]].map(([f,l,r])=>`<label class="f" style="margin-top:4px">${l}</label><textarea data-b="summons.${i}.${f}" rows="${r}">${esc(m[f]||'')}</textarea>`).join('')}</div>`}).join('');
  return`${summWarn()}<div class="mini">Schede sintetiche delle creature che evochi o controlli. La stampa ne riporta al massimo 3 (famiglio + 2 seguaci): usa ▲▼ per scegliere l'ordine. Aggiorna i PF attuali durante lo scontro.</div><div class="grid g3 summg" style="margin-top:6px">${cards}</div><div class="noprint" style="margin-top:6px"><button class="b alt sm" data-act="add" data-k="summons">+ Creatura vuota</button> <button class="b alt sm" data-act="summpick">${ui.summPick?'Chiudi catalogo':'+ Dal catalogo'}</button></div>${ui.summPick?summCatalog():''}`}
+function atkCatalog(){const used=new Set(S.attacks.map(a=>String(a.name||'').toLowerCase()));const its=(S.items||[]).map(i=>[i,weaponFor(i.name)]).filter(x=>x[1]);return`<div class="box noprint" style="margin-top:6px"><div class="mini">Armi presenti nell'Equipaggiamento (SRD 5.1). Toccane una: l'attacco nasce già compilato, con tiro per colpire automatico, danno, tipo di danno e distanze.</div><div class="row" style="flex-wrap:wrap;gap:4px;margin-top:4px">${its.map(([i,w])=>`<button class="b alt sm" data-act="atkadd" data-k="${esc(i.id||i.name)}" title="${esc(w.en)}">${esc(i.name)}${used.has(String(i.name).toLowerCase())?' ✓':''}</button>`).join('')||'<span class="mini">Nessuna arma nell\'Equipaggiamento.</span>'}<button class="b sm" data-act="add" data-k="attacks">Voce vuota</button></div></div>`}
 function summCatalog(){return`<div class="box noprint" style="margin-top:6px"><div class="mini">Schede dell'SRD 5.1 (riassunti propri) e quelle attuali di Alastor. Toccane una per aggiungerla; per toglierla usa ✕ sulla scheda: dal catalogo la riprendi quando vuoi.</div>${SUMM_GROUPS.map(([g,t])=>`<div class="mini" style="margin-top:6px"><b>${t}</b></div><div class="row" style="flex-wrap:wrap;gap:4px;margin-top:2px">${SUMM_CAT.map((c,i)=>[c,i]).filter(([c])=>c.g===g).map(([c,i])=>{const n=S.summons.filter(m=>m.name===(c.def||c.name)&&(c.def||m.src===c.src)).length;return`<button class="b alt sm" data-act="summadd" data-k="${i}" title="${esc(c.src||'')}">${esc(c.label||c.name||c.def)}${n?' ✓'+(n>1?n:''):''}</button>`}).join('')}</div>`).join('')}</div>`}
 
 const spInfo=n=>SPELLINFO[String(n||'').trim().toLowerCase()];
@@ -2246,6 +2277,8 @@ document.addEventListener('click',e=>{if(calloutFor&&!e.target.closest('#callout
  else if(a==='undorest'){if(ui.undo){S=ui.undo;ui.undo=null;save();hideToast();render()}}
  else if(a==='summmv'){const[i,d]=k.split(':').map(Number),j=i+d,a2=S.summons;if(j>=0&&j<a2.length){[a2[i],a2[j]]=[a2[j],a2[i]];save();render()}}
  else if(a==='summpick'){ui.summPick=!ui.summPick;render()}
+ else if(a==='atkcat'){ui.atkCat=!ui.atkCat;render()}
+ else if(a==='atkadd'){const it=(S.items||[]).find(i=>(i.id||i.name)===k),w=it&&weaponFor(it.name);if(w){ui.atkCat=false;const ab=w.r?'dex':w.f&&md('dex')>=md('str')?'dex':w.f?'str':'str',m=md(ab);S.attacks.push({id:SCHEMA.newId(),name:it.name,n:'1',hit:'',calc:{ab,prof:!!w.p,bonus:0},dmg:w.d+(m?sg(m):'')+' '+w.t,dt:WEAPON_TYPE[w.t],rg:weaponRange(w),notes:w.pr});save();render()}}
  else if(a==='summadd'){const c=SUMM_CAT[+k];if(c){let m;if(c.def){const d=DEFAULT.summons.find(x=>x.name===c.def);m=d&&JSON.parse(JSON.stringify(d))}else{m=JSON.parse(JSON.stringify(c));['en','fonte','g'].forEach(f=>delete m[f])}
   if(m){delete m.id;m.id=SCHEMA.newId();S.summons.push(m);save();render()}}}
  else if(a==='djt'){ui.dj=ui.dj||{};ui.dj[k]=!ui.dj[k];render()}
@@ -2621,7 +2654,7 @@ function chipify(h){const W=/^(Suppliche|Evocazioni)/,S=/^Metamagia/;
   const chip=k==='W'?'<span class="cp cw">War</span>':k==='S'?'<span class="cp cs">Str</span>':'<span class="cp cw">War</span><span class="cp cs">Str</span>';
   return'<div class="pt">'+t+'<span class="cps">'+chip+'</span></div>'})}
 </script>
-<script id="appver-js">window.APP_VERSION='2027.01.02-1630 beta'</script><script>(function(){var V=window.APP_VERSION;
+<script id="appver-js">window.APP_VERSION='2027.01.02-1700 beta'</script><script>(function(){var V=window.APP_VERSION;
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',function(){navigator.serviceWorker.register('sw.js')});
 // barra fissa in alto quando c'è una versione più recente
 function bar(){if(document.getElementById('updbar'))return;var d=document.createElement('div');d.id='updbar';d.setAttribute('style','position:fixed;top:0;left:0;right:0;z-index:99999;background:#5b3a8c;color:#fff;padding:10px 12px;display:flex;gap:10px;align-items:center;justify-content:center;font:600 15px system-ui;box-shadow:0 2px 8px #0008;padding-top:max(10px,env(safe-area-inset-top))');d.innerHTML='<span>Nuova versione disponibile</span><button style="font:inherit;padding:6px 14px;border-radius:8px;border:0;background:#fff;color:#2a1450">Ricarica</button>';d.querySelector('button').onclick=function(){location.reload()};document.body.appendChild(d)}

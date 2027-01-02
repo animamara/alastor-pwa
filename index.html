@@ -694,7 +694,7 @@ body.simple .spcall>div:last-child{padding-right:70px}
 .smc::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:var(--fig,none) no-repeat right 10px top 12px/120px 120px;opacity:.16}
 .smc.figimg::before{opacity:.22;background-size:auto 150px;background-position:right 14px top 10px}
 @media print{.smc::before{display:none}}
-.figpk{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:6px;font-size:11px;opacity:.85}.figpk select{font-size:11px;padding:1px 2px;width:auto;flex:0 0 auto}.figpk .b{font-size:11px;padding:2px 7px;min-height:0;width:auto;flex:0 0 auto}
+.figpk{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 6px;margin-top:6px;font-size:11px;opacity:.85;color:#5a4a2a}.figpk .figc{display:flex;align-items:center;gap:4px;margin-left:auto}.figpk select{font-size:11px;padding:1px 2px;width:auto;flex:0 0 auto}.figpk .b{font-size:11px;padding:2px 7px;min-height:0;width:auto;flex:0 0 auto}.figpk .figerr{flex:1 0 100%;color:#9a1c0c;text-align:right}
 </style></head>
 <body><div id="app"></div>
 <script>/* Dati congelati per le migrazioni v1->v16. Generato da tools/dump_frozen.mjs dal file baseline: NON modificare a mano.
@@ -2326,7 +2326,7 @@ const _figUri={};
 function figStyle(m){if(m.img&&/^data:image\/[a-z0-9.+-]+;base64,[A-Za-z0-9+\/=]+$/.test(m.img))return`--fig:url('${m.img}')`;const k=figKey(m);if(!k)return'';
  return`--fig:url('${_figUri[k]||(_figUri[k]='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="#4a4038" d="'+FIG[k].d+'"/></svg>'))}')`}
 function figCredits(){const by={};Object.values(FIG).forEach(v=>(by[v.a]=by[v.a]||[]).push(v.n));return Object.entries(by).map(([a,l])=>`${a} (${l.join(', ')})`).join('; ')}
-function figPicker(m,i){return`<div class="figpk noprint"><span>Figura</span>${Sel(`summons.${i}.fig`,[['','Automatica'],['none','Nessuna'],...Object.entries(FIG).map(([k,v])=>[k,v.n])],{rr:true})}<button class="b alt sm" data-act="summimg" data-k="${i}">${m.img?'Cambia immagine':'Carica immagine'}</button>${m.img?`<button class="b alt sm" data-act="summimgdel" data-k="${i}">Togli</button>`:''}${ui.figErr&&ui.figErr[i]?`<span style="color:#9a1c0c">${esc(ui.figErr[i])}</span>`:''}</div>`}
+function figPicker(m,i){return`<div class="figpk noprint"><span>Figura di sfondo</span><span class="figc">${Sel(`summons.${i}.fig`,[['','Automatica'],['none','Nessuna'],...Object.entries(FIG).map(([k,v])=>[k,v.n])],{rr:true})}<button class="b alt sm" data-act="summimg" data-k="${i}" title="${m.img?'Cambia l\'immagine propria':'Carica un\'immagine propria (resta nei tuoi dati)'}">${m.img?'Immagine ✓':'Immagine…'}</button>${m.img?`<button class="b alt sm" data-act="summimgdel" data-k="${i}" title="Togli l'immagine propria">✕</button>`:''}</span>${ui.figErr&&ui.figErr[i]?`<span class="figerr">${esc(ui.figErr[i])}</span>`:''}</div>`}
 /* Immagine propria di un servitore: ridotta (max 256 px), in grigio, con lo sfondo chiaro collegato ai bordi reso trasparente (riempimento dai bordi: i chiari interni restano). Solo nei dati dell'utente. */
 function figProcess(im,max){const z=Math.min(1,max/Math.max(im.width,im.height)),w=Math.max(1,Math.round(im.width*z)),h=Math.max(1,Math.round(im.height*z)),c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.drawImage(im,0,0,w,h);const d=x.getImageData(0,0,w,h),p=d.data,bg=new Uint8Array(w*h),st=[];
  const lt=i=>Math.min(p[i*4],p[i*4+1],p[i*4+2])>=222&&p[i*4+3]>0||p[i*4+3]<16;
@@ -3077,7 +3077,7 @@ function chipify(h){const W=/^(Suppliche|Evocazioni)/,S=/^Metamagia/;
   const chip=k==='W'?'<span class="cp cw">War</span>':k==='S'?'<span class="cp cs">Str</span>':'<span class="cp cw">War</span><span class="cp cs">Str</span>';
   return'<div class="pt">'+t+'<span class="cps">'+chip+'</span></div>'})}
 </script>
-<script id="appver-js">window.APP_VERSION='2027.01.02-2130 beta'</script><script>(function(){var V=window.APP_VERSION;
+<script id="appver-js">window.APP_VERSION='2027.01.02-2145 beta'</script><script>(function(){var V=window.APP_VERSION;
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',function(){navigator.serviceWorker.register('sw.js')});
 // barra fissa in alto quando c'è una versione più recente
 function bar(){if(document.getElementById('updbar'))return;var d=document.createElement('div');d.id='updbar';d.setAttribute('style','position:fixed;top:0;left:0;right:0;z-index:99999;background:#5b3a8c;color:#fff;padding:10px 12px;display:flex;gap:10px;align-items:center;justify-content:center;font:600 15px system-ui;box-shadow:0 2px 8px #0008;padding-top:max(10px,env(safe-area-inset-top))');d.innerHTML='<span>Nuova versione disponibile</span><button style="font:inherit;padding:6px 14px;border-radius:8px;border:0;background:#fff;color:#2a1450">Ricarica</button>';d.querySelector('button').onclick=function(){location.reload()};document.body.appendChild(d)}

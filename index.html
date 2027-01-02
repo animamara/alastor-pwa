@@ -682,6 +682,8 @@ body.simple.mobsch.fight .page{padding-top:0}
 .inspd:has(.insck:checked) .insic{filter:none}
 body.simple .insp.inspd{min-height:56px;padding:6px 12px;margin-top:0}
 @media print{.inspd{display:none}}
+
+.sheet .cnc{margin:1.5mm 0;gap:4mm;padding:1.2mm 2mm;border:1.6px solid #111;background:#efe9da;-webkit-print-color-adjust:exact;print-color-adjust:exact}.sheet .cnc b{font-size:9pt;letter-spacing:.04em}.sheet .cnb{display:inline-flex;align-items:center;gap:1.5mm;font-weight:bold;font-size:10pt}.sheet .cnb i{display:inline-block;width:7mm;height:7mm;border:1.6px solid #111;background:#fff}
 </style></head>
 <body><div id="app"></div>
 <script>/* Dati congelati per le migrazioni v1->v16. Generato da tools/dump_frozen.mjs dal file baseline: NON modificare a mano.
@@ -2105,7 +2107,8 @@ function viewStampa(){const ps=ui.printState,c=cur(),t=tot();
   <div class="pbx"><div class="pt">Attacchi · Deflagrazione occulta: ${c.beams} raggi</div><table class="pt2"><tr><th>Arma / trucchetto</th><th>N.</th><th>Tiro</th><th>Danno</th><th>Tipo, distanze, note</th></tr>${atk}</table></div>
   <div class="pbx sm" style="font-size:7.8pt"><div class="pt">Tratti e privilegi (riferimento)</div>${featP}</div>
   <div class="pbx"><div class="pt">Durante la partita</div>
-   <div class="sr" style="margin:1.5mm 0">Concentrazione su <span class="wr" style="flex:1;width:auto"></span> Round <span class="wr"></span></div>
+   <div class="sr cnc"><b>CONCENTRAZIONE</b><i class="c" style="width:5mm;height:5mm"></i></div>
+   <div class="sr" style="margin:1.5mm 0">Incantesimo <span class="wr" style="flex:1;width:auto"></span> Round <span class="wr"></span></div>
    <div class="sr" style="margin:1.5mm 0">Condizioni attive <span class="wr" style="flex:1;width:auto"></span></div>
    <div class="sr" style="margin:1.5mm 0">Iniziativa ottenuta ${'<span class="wr"></span>'.repeat(5)}</div>
    <div class="sr" style="margin:1.5mm 0">Affaticamento ${circ(6,0)} <span class="sm">(1 svant. prove · 2 vel. dimezzata · 3 svant. TpC/TS · 4 PF max dimezzati · 5 vel. 0 · 6 morte)</span></div>
@@ -2657,7 +2660,7 @@ function chipify(h){const W=/^(Suppliche|Evocazioni)/,S=/^Metamagia/;
   const chip=k==='W'?'<span class="cp cw">War</span>':k==='S'?'<span class="cp cs">Str</span>':'<span class="cp cw">War</span><span class="cp cs">Str</span>';
   return'<div class="pt">'+t+'<span class="cps">'+chip+'</span></div>'})}
 </script>
-<script id="appver-js">window.APP_VERSION='2027.01.02-1715 beta'</script><script>(function(){var V=window.APP_VERSION;
+<script id="appver-js">window.APP_VERSION='2027.01.02-1800 beta'</script><script>(function(){var V=window.APP_VERSION;
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',function(){navigator.serviceWorker.register('sw.js')});
 // barra fissa in alto quando c'è una versione più recente
 function bar(){if(document.getElementById('updbar'))return;var d=document.createElement('div');d.id='updbar';d.setAttribute('style','position:fixed;top:0;left:0;right:0;z-index:99999;background:#5b3a8c;color:#fff;padding:10px 12px;display:flex;gap:10px;align-items:center;justify-content:center;font:600 15px system-ui;box-shadow:0 2px 8px #0008;padding-top:max(10px,env(safe-area-inset-top))');d.innerHTML='<span>Nuova versione disponibile</span><button style="font:inherit;padding:6px 14px;border-radius:8px;border:0;background:#fff;color:#2a1450">Ricarica</button>';d.querySelector('button').onclick=function(){location.reload()};document.body.appendChild(d)}
